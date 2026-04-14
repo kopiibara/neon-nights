@@ -1,50 +1,68 @@
+import Image from "next/image";
+import Prism from "@/components/prism";
+
 export default function Home() {
   return (
     <main className="bg-[#0a0a0f] text-[#e8e8f0] min-h-screen font-sans">
       {/* Nav */}
-      <nav className="flex items-center justify-between px-10 py-5 border-b border-purple-900/30">
-        <span className="text-[#d580ff] text-lg font-medium tracking-[3px] uppercase">
-          Neon Nights
-        </span>
+      <nav className="flex items-center justify-between px-10 py-5 border-b border-amber-900/30">
+        <div className="flex items-center gap-3">
+          <div className="relative w-10 h-10">
+            <Image
+              src="/images/logo.png"
+              alt="Neon Nights Logo"
+              fill
+              className="object-contain"
+              style={{
+                filter:
+                  "brightness(0) saturate(100%) invert(74%) sepia(58%) saturate(600%) hue-rotate(5deg) brightness(95%)",
+              }}
+            />
+          </div>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 text-lg font-medium tracking-[3px] uppercase">
+            Neon Nights
+          </span>
+        </div>
         <ul className="hidden md:flex gap-8 list-none">
           {["About", "Events", "Gallery", "Contact"].map((item) => (
             <li key={item}>
               <a
                 href={`#${item.toLowerCase()}`}
-                className="text-[13px] text-[#a0a0b8] uppercase tracking-widest hover:text-[#d580ff] transition-colors"
+                className="text-[13px] text-[#a0a0b8] uppercase tracking-widest hover:text-amber-400 transition-colors"
               >
                 {item}
               </a>
             </li>
           ))}
         </ul>
-        <button className="border border-[#d580ff] text-[#d580ff] px-5 py-2 text-[11px] tracking-widest uppercase hover:bg-purple-500/10 transition-colors">
+        <button className="border border-amber-500/60 text-amber-400 px-5 py-2 text-[11px] tracking-widest uppercase hover:bg-amber-500/10 transition-colors">
           Reserve a table
         </button>
       </nav>
 
       {/* Hero */}
-      <section className="relative flex flex-col items-center justify-center text-center min-h-[560px] px-6 py-24 border-b border-purple-900/20 overflow-hidden">
+      <section className="relative flex flex-col items-center justify-center text-center min-h-[560px] px-6 py-24 border-b border-amber-900/20 overflow-hidden">
         <div className="absolute inset-0 bg-[#0a0a0f]" />
-        <div className="absolute w-[500px] h-[500px] rounded-full bg-purple-700/8 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-        <div className="absolute w-[220px] h-[220px] rounded-full bg-pink-600/6 top-1/3 left-1/3" />
+        <Prism />
+        <div className="absolute w-[500px] h-[500px] rounded-full bg-amber-700/10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 blur-3xl" />
+        <div className="absolute w-[220px] h-[220px] rounded-full bg-yellow-600/8 top-1/3 left-1/3 blur-2xl" />
         <div className="relative z-10 max-w-2xl">
-          <p className="text-[11px] tracking-[5px] text-[#d580ff] uppercase mb-6">
+          <p className="text-[11px] tracking-[5px] text-amber-400 uppercase mb-6">
             Est. 2018 — Makati City
           </p>
           <h1 className="text-5xl md:text-6xl font-medium text-white leading-tight tracking-tight mb-5">
             Where the night <br />
-            <span className="text-[#d580ff]">comes alive</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600">comes alive</span>
           </h1>
           <p className="text-[#7878a0] text-base leading-relaxed mb-10 max-w-md mx-auto">
             Premium bar and club experience in the heart of the city. Live
             music, world-class DJs, and an atmosphere unlike any other.
           </p>
           <div className="flex gap-4 justify-center">
-            <button className="bg-[#d580ff] text-[#0a0a0f] px-7 py-3 text-[11px] tracking-widest uppercase font-medium hover:bg-purple-400 transition-colors">
+            <button className="bg-gradient-to-r from-amber-500 to-yellow-600 text-[#0a0a0f] px-7 py-3 text-[11px] tracking-widest uppercase font-medium hover:from-amber-400 hover:to-yellow-500 transition-colors">
               Book a table
             </button>
-            <button className="border border-[#d580ff]/60 text-[#d580ff] px-7 py-3 text-[11px] tracking-widest uppercase hover:bg-purple-500/10 transition-colors">
+            <button className="border border-amber-500/60 text-amber-400 px-7 py-3 text-[11px] tracking-widest uppercase hover:bg-amber-500/10 transition-colors">
               View events
             </button>
           </div>
@@ -52,7 +70,7 @@ export default function Home() {
       </section>
 
       {/* Info bar */}
-      <div className="grid grid-cols-1 md:grid-cols-3 border-b border-purple-900/20">
+      <div className="grid grid-cols-1 md:grid-cols-3 border-b border-amber-900/20">
         {[
           {
             label: "Open hours",
@@ -72,7 +90,7 @@ export default function Home() {
         ].map((item, i) => (
           <div
             key={i}
-            className="px-10 py-8 border-r border-purple-900/20 last:border-r-0"
+            className="px-10 py-8 border-r border-amber-900/20 last:border-r-0"
           >
             <p className="text-[11px] tracking-[3px] uppercase text-[#505070] mb-2">
               {item.label}
@@ -84,9 +102,9 @@ export default function Home() {
       </div>
 
       {/* Experience */}
-      <section id="about" className="px-10 py-16 border-b border-purple-900/20">
-        <div className="w-10 h-px bg-[#d580ff] mb-4" />
-        <p className="text-[11px] tracking-[4px] text-[#d580ff] uppercase mb-3">
+      <section id="about" className="px-10 py-16 border-b border-amber-900/20">
+        <div className="w-10 h-px bg-gradient-to-r from-amber-400 to-yellow-500 mb-4" />
+        <p className="text-[11px] tracking-[4px] text-amber-400 uppercase mb-3">
           The experience
         </p>
         <h2 className="text-3xl font-medium text-white mb-3">
@@ -96,7 +114,7 @@ export default function Home() {
           Neon Nights is designed for those who seek more — premium cocktails,
           immersive sound, and an energy you won't find anywhere else.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-purple-900/20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-amber-900/20">
           {[
             {
               title: "Live performances",
@@ -112,7 +130,7 @@ export default function Home() {
             },
           ].map((card) => (
             <div key={card.title} className="bg-[#0e0e18] p-8">
-              <div className="w-9 h-9 rounded-full bg-purple-500/10 border border-purple-500/30 mb-5" />
+              <div className="w-9 h-9 rounded-full bg-amber-500/10 border border-amber-500/30 mb-5" />
               <h3 className="text-sm font-medium text-[#e0e0f0] mb-2">
                 {card.title}
               </h3>
@@ -127,10 +145,10 @@ export default function Home() {
       {/* Events */}
       <section
         id="events"
-        className="px-10 py-16 border-b border-purple-900/20"
+        className="px-10 py-16 border-b border-amber-900/20"
       >
-        <div className="w-10 h-px bg-[#d580ff] mb-4" />
-        <p className="text-[11px] tracking-[4px] text-[#d580ff] uppercase mb-3">
+        <div className="w-10 h-px bg-gradient-to-r from-amber-400 to-yellow-500 mb-4" />
+        <p className="text-[11px] tracking-[4px] text-amber-400 uppercase mb-3">
           Upcoming
         </p>
         <h2 className="text-3xl font-medium text-white mb-3">
@@ -139,35 +157,35 @@ export default function Home() {
         <p className="text-[#7878a0] text-sm leading-relaxed max-w-lg mb-10">
           Check what's on and secure your spot early — our events sell out fast.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-purple-900/20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-amber-900/20">
           {[
             {
               date: "Fri, Apr 18",
               name: "Bass & Neon",
               detail: "DJ Kristoff · Doors open 9PM",
               tag: "Live DJ",
-              tagColor: "bg-pink-500/10 text-pink-400 border-pink-500/30",
+              tagColor: "bg-amber-500/10 text-amber-400 border-amber-500/30",
             },
             {
               date: "Sat, Apr 19",
               name: "R&B Saturdays",
               detail: "Live Band · Doors open 8PM",
               tag: "Live band",
-              tagColor: "bg-purple-500/10 text-[#d580ff] border-purple-500/25",
+              tagColor: "bg-yellow-500/10 text-yellow-400 border-yellow-500/25",
             },
             {
               date: "Thu, Apr 24",
-              name: "Purple Rain Night",
+              name: "Golden Night",
               detail: "DJ Luna & guests · 10PM start",
               tag: "Live DJ",
-              tagColor: "bg-purple-500/10 text-[#d580ff] border-purple-500/25",
+              tagColor: "bg-amber-500/10 text-amber-400 border-amber-500/25",
             },
             {
               date: "Sat, Apr 26",
               name: "Anniversary Night",
               detail: "Special showcase · All-night event",
               tag: "Special",
-              tagColor: "bg-amber-500/10 text-amber-400 border-amber-500/25",
+              tagColor: "bg-yellow-600/10 text-yellow-500 border-yellow-600/25",
             },
           ].map((event) => (
             <div
@@ -175,7 +193,7 @@ export default function Home() {
               className="bg-[#0e0e18] px-8 py-7 flex items-center justify-between"
             >
               <div>
-                <p className="text-[11px] tracking-[2px] text-[#d580ff] uppercase mb-1">
+                <p className="text-[11px] tracking-[2px] text-amber-400 uppercase mb-1">
                   {event.date}
                 </p>
                 <h4 className="text-sm font-medium text-[#e0e0f0] mb-1">
@@ -196,10 +214,10 @@ export default function Home() {
       {/* Gallery placeholder */}
       <section
         id="gallery"
-        className="px-10 py-16 border-b border-purple-900/20"
+        className="px-10 py-16 border-b border-amber-900/20"
       >
-        <div className="w-10 h-px bg-[#d580ff] mb-4" />
-        <p className="text-[11px] tracking-[4px] text-[#d580ff] uppercase mb-3">
+        <div className="w-10 h-px bg-gradient-to-r from-amber-400 to-yellow-500 mb-4" />
+        <p className="text-[11px] tracking-[4px] text-amber-400 uppercase mb-3">
           Gallery
         </p>
         <h2 className="text-3xl font-medium text-white mb-3">
@@ -210,19 +228,19 @@ export default function Home() {
           people coming back.
         </p>
         <div
-          className="grid gap-px bg-purple-900/20"
+          className="grid gap-px bg-amber-900/20"
           style={{ gridTemplateColumns: "2fr 1fr 1fr", height: "280px" }}
         >
           {[
-            { label: "Main floor", bg: "bg-[#110d1a]" },
-            { label: "The bar", bg: "bg-[#0d1118]" },
-            { label: "VIP lounge", bg: "bg-[#130a18]" },
+            { label: "Main floor", bg: "bg-[#12100a]" },
+            { label: "The bar", bg: "bg-[#100e08]" },
+            { label: "VIP lounge", bg: "bg-[#14100a]" },
           ].map((item) => (
             <div
               key={item.label}
               className={`${item.bg} flex items-center justify-center`}
             >
-              <span className="text-[11px] tracking-[2px] text-purple-500/30 uppercase">
+              <span className="text-[11px] tracking-[2px] text-amber-500/30 uppercase">
                 {item.label}
               </span>
             </div>
@@ -231,7 +249,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="px-10 py-7 flex items-center justify-between border-t border-purple-900/20">
+      <footer className="px-10 py-7 flex items-center justify-between border-t border-amber-900/20">
         <p className="text-[12px] text-[#404058]">
           © 2024 Neon Nights Bar Club. All rights reserved.
         </p>
@@ -240,7 +258,7 @@ export default function Home() {
             <a
               key={s}
               href="#"
-              className="text-[11px] tracking-widest uppercase text-[#505070] hover:text-[#d580ff] transition-colors"
+              className="text-[11px] tracking-widest uppercase text-[#505070] hover:text-amber-400 transition-colors"
             >
               {s}
             </a>
