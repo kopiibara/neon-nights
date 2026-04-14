@@ -7,9 +7,9 @@ export default function Home() {
       {/* Nav */}
       <nav className="flex items-center justify-between px-10 py-5 border-b border-amber-900/30">
         <div className="flex items-center gap-3">
-          <div className="relative w-10 h-10">
+          <div className="relative w-14 h-14">
             <Image
-              src="/images/logo.png"
+              src="/images/logo-gold.png"
               alt="Neon Nights Logo"
               fill
               className="object-contain"
@@ -19,9 +19,6 @@ export default function Home() {
               }}
             />
           </div>
-          <span className="text-transparent bg-clip-text bg-linear-to-r from-amber-400 via-yellow-500 to-amber-600 text-lg font-medium tracking-[3px] uppercase">
-            Neon Nights
-          </span>
         </div>
         <ul className="hidden md:flex gap-8 list-none">
           {["About", "Events", "Gallery", "Contact"].map((item) => (
