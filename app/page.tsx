@@ -30,7 +30,7 @@ export default function Home() {
         <div className="absolute w-[220px] h-[220px] rounded-full bg-pink-600/6 top-1/3 left-1/3" />
         <div className="relative z-10 max-w-2xl">
           <p className="text-[11px] tracking-[5px] text-[#d580ff] uppercase mb-6">
-            Est. 2024 — Davao City
+            Est. 2018 — Makati City
           </p>
           <h1 className="text-5xl md:text-6xl font-medium text-white leading-tight tracking-tight mb-5">
             Where the night <br />
@@ -54,9 +54,21 @@ export default function Home() {
       {/* Info bar */}
       <div className="grid grid-cols-1 md:grid-cols-3 border-b border-purple-900/20">
         {[
-          { label: "Open hours", value: "8PM — 4AM", sub: "Wednesday to Sunday" },
-          { label: "Location", value: "Davao City", sub: "123 Poblacion St., Davao" },
-          { label: "Reservations", value: "+63 912 345 6789", sub: "Or book online" },
+          {
+            label: "Open hours",
+            value: "8PM — 4AM",
+            sub: "Wednesday to Sunday",
+          },
+          {
+            label: "Location",
+            value: "Makati City",
+            sub: "P. Burgos St., Makati City",
+          },
+          {
+            label: "Reservations",
+            value: "+63 912 345 6789",
+            sub: "Or book online",
+          },
         ].map((item, i) => (
           <div
             key={i}
@@ -113,7 +125,10 @@ export default function Home() {
       </section>
 
       {/* Events */}
-      <section id="events" className="px-10 py-16 border-b border-purple-900/20">
+      <section
+        id="events"
+        className="px-10 py-16 border-b border-purple-900/20"
+      >
         <div className="w-10 h-px bg-[#d580ff] mb-4" />
         <p className="text-[11px] tracking-[4px] text-[#d580ff] uppercase mb-3">
           Upcoming
@@ -179,7 +194,10 @@ export default function Home() {
       </section>
 
       {/* Gallery placeholder */}
-      <section id="gallery" className="px-10 py-16 border-b border-purple-900/20">
+      <section
+        id="gallery"
+        className="px-10 py-16 border-b border-purple-900/20"
+      >
         <div className="w-10 h-px bg-[#d580ff] mb-4" />
         <p className="text-[11px] tracking-[4px] text-[#d580ff] uppercase mb-3">
           Gallery
@@ -230,5 +248,5 @@ export default function Home() {
         </div>
       </footer>
     </main>
-  )
+  );
 }
