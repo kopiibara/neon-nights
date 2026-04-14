@@ -19,7 +19,7 @@ export default function Home() {
               }}
             />
           </div>
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 text-lg font-medium tracking-[3px] uppercase">
+          <span className="text-transparent bg-clip-text bg-linear-to-r from-amber-400 via-yellow-500 to-amber-600 text-lg font-medium tracking-[3px] uppercase">
             Neon Nights
           </span>
         </div>
@@ -41,25 +41,27 @@ export default function Home() {
       </nav>
 
       {/* Hero */}
-      <section className="relative flex flex-col items-center justify-center text-center min-h-[560px] px-6 py-24 border-b border-amber-900/20 overflow-hidden">
+      <section className="relative flex flex-col items-center justify-center text-center min-h-140 px-6 py-24 border-b border-amber-900/20 overflow-hidden">
         <div className="absolute inset-0 bg-[#0a0a0f]" />
         <Prism />
-        <div className="absolute w-[500px] h-[500px] rounded-full bg-amber-700/10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 blur-3xl" />
-        <div className="absolute w-[220px] h-[220px] rounded-full bg-yellow-600/8 top-1/3 left-1/3 blur-2xl" />
+        <div className="absolute w-125 h-125 rounded-full bg-amber-700/10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 blur-3xl" />
+        <div className="absolute w-55 h-55 rounded-full bg-yellow-600/8 top-1/3 left-1/3 blur-2xl" />
         <div className="relative z-10 max-w-2xl">
           <p className="text-[11px] tracking-[5px] text-amber-400 uppercase mb-6">
             Est. 2018 — Makati City
           </p>
           <h1 className="text-5xl md:text-6xl font-medium text-white leading-tight tracking-tight mb-5">
             Where the night <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600">comes alive</span>
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-amber-400 via-yellow-500 to-amber-600">
+              comes alive
+            </span>
           </h1>
           <p className="text-[#7878a0] text-base leading-relaxed mb-10 max-w-md mx-auto">
             Premium bar and club experience in the heart of the city. Live
             music, world-class DJs, and an atmosphere unlike any other.
           </p>
           <div className="flex gap-4 justify-center">
-            <button className="bg-gradient-to-r from-amber-500 to-yellow-600 text-[#0a0a0f] px-7 py-3 text-[11px] tracking-widest uppercase font-medium hover:from-amber-400 hover:to-yellow-500 transition-colors">
+            <button className="bg-linear-to-r from-amber-500 to-yellow-600 text-[#0a0a0f] px-7 py-3 text-[11px] tracking-widest uppercase font-medium hover:from-amber-400 hover:to-yellow-500 transition-colors">
               Book a table
             </button>
             <button className="border border-amber-500/60 text-amber-400 px-7 py-3 text-[11px] tracking-widest uppercase hover:bg-amber-500/10 transition-colors">
@@ -103,7 +105,7 @@ export default function Home() {
 
       {/* Experience */}
       <section id="about" className="px-10 py-16 border-b border-amber-900/20">
-        <div className="w-10 h-px bg-gradient-to-r from-amber-400 to-yellow-500 mb-4" />
+        <div className="w-10 h-px bg-linear-to-r from-amber-400 to-yellow-500 mb-4" />
         <p className="text-[11px] tracking-[4px] text-amber-400 uppercase mb-3">
           The experience
         </p>
@@ -112,7 +114,7 @@ export default function Home() {
         </h2>
         <p className="text-[#7878a0] text-sm leading-relaxed max-w-lg mb-10">
           Neon Nights is designed for those who seek more — premium cocktails,
-          immersive sound, and an energy you won't find anywhere else.
+          immersive sound, and an energy you won&apos;t find anywhere else.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-amber-900/20">
           {[
@@ -143,11 +145,8 @@ export default function Home() {
       </section>
 
       {/* Events */}
-      <section
-        id="events"
-        className="px-10 py-16 border-b border-amber-900/20"
-      >
-        <div className="w-10 h-px bg-gradient-to-r from-amber-400 to-yellow-500 mb-4" />
+      <section id="events" className="px-10 py-16 border-b border-amber-900/20">
+        <div className="w-10 h-px bg-linear-to-r from-amber-400 to-yellow-500 mb-4" />
         <p className="text-[11px] tracking-[4px] text-amber-400 uppercase mb-3">
           Upcoming
         </p>
@@ -155,7 +154,8 @@ export default function Home() {
           Events this month
         </h2>
         <p className="text-[#7878a0] text-sm leading-relaxed max-w-lg mb-10">
-          Check what's on and secure your spot early — our events sell out fast.
+          Check what&apos;s on and secure your spot early — our events sell out
+          fast.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-amber-900/20">
           {[
@@ -216,7 +216,7 @@ export default function Home() {
         id="gallery"
         className="px-10 py-16 border-b border-amber-900/20"
       >
-        <div className="w-10 h-px bg-gradient-to-r from-amber-400 to-yellow-500 mb-4" />
+        <div className="w-10 h-px bg-linear-to-r from-amber-400 to-yellow-500 mb-4" />
         <p className="text-[11px] tracking-[4px] text-amber-400 uppercase mb-3">
           Gallery
         </p>
