@@ -157,9 +157,14 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Scroll to explore - Bottom Left */}
-        <div className="absolute bottom-10 left-8 md:left-12 flex flex-col items-start gap-3 z-10">
-          <p className="text-[10px] tracking-[3px] uppercase text-muted font-sans">
+        {/* Scroll to explore - Bottom Left - Clickable */}
+        <button 
+          onClick={() => {
+            document.getElementById('experience-section')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+          className="absolute bottom-10 left-8 md:left-12 flex flex-col items-start gap-3 z-10 group cursor-pointer bg-transparent border-none"
+        >
+          <p className="text-[10px] tracking-[3px] uppercase text-muted font-sans group-hover:text-neon-gold transition-colors">
             Scroll to explore
           </p>
           <svg 
@@ -167,7 +172,7 @@ export default function Home() {
             height="12" 
             viewBox="0 0 12 12" 
             fill="none" 
-            className="text-muted animate-bounce"
+            className="text-muted animate-bounce group-hover:text-neon-gold transition-colors"
           >
             <path 
               d="M6 1V11M6 11L1 6M6 11L11 6" 
@@ -177,51 +182,22 @@ export default function Home() {
               strokeLinejoin="round"
             />
           </svg>
-        </div>
+        </button>
       </section>
 
-      {/* ============================================================
-          VIDEO BACKGROUND SECTION - PEOPLE DANCING / CLUB ATMOSPHERE
-          
-          HOW TO ADD YOUR VIDEO:
-          1. Place your video file in /public/videos/ folder
-             Example: /public/videos/club-dancing.mp4
-          
-          2. Uncomment the <video> tag below and comment out the placeholder div
-          
-          3. Adjust the overlay opacity in "bg-background/50" if needed:
-             - bg-background/40 = lighter (video more visible)
-             - bg-background/60 = darker (text more readable)
-          
-          RECOMMENDED VIDEO SPECS:
-          - Format: MP4 (H.264 codec)
-          - Resolution: 1920x1080 or higher
-          - Duration: 15-30 seconds loop
-          - File size: Under 10MB for fast loading
-      ============================================================ */}
-      <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
+      {/* VIDEO BACKGROUND SECTION */}
+      <section id="experience-section" className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
         
-        {/* ========== VIDEO ELEMENT - UNCOMMENT WHEN READY ==========
+        {/* Video Background */}
         <video
           autoPlay
           loop
           muted
           playsInline
           className="absolute inset-0 w-full h-full object-cover"
-          poster="/images/video-poster.jpg"
         >
-          <source src="/videos/club-dancing.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
+          <source src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/NEON%20NIGHTS%20ADS%202%20HORIZONTAL%20%282%29.mp4" type="video/mp4" />
         </video>
-        ============================================================ */}
-        
-        {/* PLACEHOLDER BACKGROUND - Remove this when video is added */}
-        <div 
-          className="absolute inset-0 bg-gradient-to-br from-neon-purple-deep via-[#0a0520] to-background"
-          style={{
-            backgroundImage: "radial-gradient(ellipse at center, rgba(191,3,251,0.12) 0%, transparent 60%)"
-          }}
-        />
         
         {/* VIDEO OVERLAY - Creates the subtle darkened effect over the video */}
         {/* Adjust bg-background/50 opacity: /40 = lighter, /60 = darker */}
