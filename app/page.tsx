@@ -277,7 +277,7 @@ export default function Home() {
           <div className="flex items-center justify-center gap-8 flex-wrap">
             <div className="text-center">
               <p className="text-4xl md:text-5xl font-bold text-neon-gold font-sans neon-glow-gold">
-                500+
+                400+
               </p>
               <p className="text-[11px] tracking-widest uppercase text-muted mt-2 font-sans">
                 Capacity
@@ -286,7 +286,7 @@ export default function Home() {
             <div className="w-px h-12 bg-neon-gold/20 hidden md:block" />
             <div className="text-center">
               <p className="text-4xl md:text-5xl font-bold text-neon-magenta font-sans neon-glow-magenta">
-                3
+                1
               </p>
               <p className="text-[11px] tracking-widest uppercase text-muted mt-2 font-sans">
                 Dance floors
