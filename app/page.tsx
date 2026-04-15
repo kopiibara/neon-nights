@@ -143,40 +143,54 @@ export default function Home() {
       </section>
 
       {/* ============================================================
-          VIDEO BACKGROUND SECTION
-          To add your background video:
-          1. Add your video file to /public/videos/ (e.g., club-atmosphere.mp4)
-          2. Replace the solid color div below with:
+          VIDEO BACKGROUND SECTION - PEOPLE DANCING / CLUB ATMOSPHERE
           
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover"
-          >
-            <source src="/videos/your-video.mp4" type="video/mp4" />
-          </video>
+          HOW TO ADD YOUR VIDEO:
+          1. Place your video file in /public/videos/ folder
+             Example: /public/videos/club-dancing.mp4
           
-          The overlay div below provides the opacity/gradient effect.
+          2. Uncomment the <video> tag below and comment out the placeholder div
+          
+          3. Adjust the overlay opacity in "bg-background/50" if needed:
+             - bg-background/40 = lighter (video more visible)
+             - bg-background/60 = darker (text more readable)
+          
+          RECOMMENDED VIDEO SPECS:
+          - Format: MP4 (H.264 codec)
+          - Resolution: 1920x1080 or higher
+          - Duration: 15-30 seconds loop
+          - File size: Under 10MB for fast loading
       ============================================================ */}
-      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
-        {/* VIDEO PLACEHOLDER - Replace this div with a <video> tag */}
+      <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
+        
+        {/* ========== VIDEO ELEMENT - UNCOMMENT WHEN READY ==========
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+          poster="/images/video-poster.jpg"
+        >
+          <source src="/videos/club-dancing.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        ============================================================ */}
+        
+        {/* PLACEHOLDER BACKGROUND - Remove this when video is added */}
         <div 
           className="absolute inset-0 bg-gradient-to-br from-neon-purple-deep via-[#0a0520] to-background"
           style={{
-            backgroundImage: "radial-gradient(ellipse at center, rgba(191,3,251,0.15) 0%, transparent 60%)"
+            backgroundImage: "radial-gradient(ellipse at center, rgba(191,3,251,0.12) 0%, transparent 60%)"
           }}
         />
         
-        {/* Opacity overlay for video contrast */}
-        <div 
-          className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background"
-          style={{ opacity: 0.7 }}
-        />
+        {/* VIDEO OVERLAY - Creates the subtle darkened effect over the video */}
+        {/* Adjust bg-background/50 opacity: /40 = lighter, /60 = darker */}
+        <div className="absolute inset-0 bg-background/50" />
         
-        {/* Additional dark overlay for text readability - adjust opacity as needed */}
-        <div className="absolute inset-0 bg-background/40" />
+        {/* Gradient fade edges - blends video into surrounding sections */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-80" />
         
         {/* Animated neon accents */}
         <div className="absolute inset-0 pointer-events-none">
