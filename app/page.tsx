@@ -16,22 +16,60 @@ export default function Home() {
           }}
         />
 
-        {/* Neon ambient glows - CSS only, lightweight */}
+        {/* Animated neon ambient glows */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 35% 45% at 0% 55%, rgba(191,3,251,0.25) 0%, transparent 50%), radial-gradient(ellipse 35% 45% at 100% 55%, rgba(191,3,251,0.18) 0%, transparent 50%), radial-gradient(ellipse 45% 35% at 50% 15%, rgba(241,201,50,0.18) 0%, transparent 55%)",
+              "radial-gradient(ellipse 45% 35% at 50% 15%, rgba(241,201,50,0.18) 0%, transparent 55%)",
+          }}
+        />
+        
+        {/* Left magenta glow - animated */}
+        <div
+          className="absolute w-[600px] h-[600px] pointer-events-none rounded-full"
+          style={{
+            left: "-15%",
+            top: "30%",
+            background: "radial-gradient(circle, rgba(191,3,251,0.3) 0%, transparent 60%)",
+            filter: "blur(40px)",
+            animation: "glow-pulse-left 4s ease-in-out infinite",
+          }}
+        />
+        
+        {/* Right magenta glow - animated */}
+        <div
+          className="absolute w-[500px] h-[500px] pointer-events-none rounded-full"
+          style={{
+            right: "-10%",
+            top: "40%",
+            background: "radial-gradient(circle, rgba(191,3,251,0.25) 0%, transparent 60%)",
+            filter: "blur(50px)",
+            animation: "glow-pulse-right 5s ease-in-out infinite 1s",
           }}
         />
 
-        {/* Central light beam effect - CSS gradient */}
+        {/* Central light beam effect - animated */}
         <div
           className="absolute left-1/2 top-0 -translate-x-1/2 w-[500px] h-full pointer-events-none"
           style={{
             background:
-              "linear-gradient(180deg, rgba(241,201,50,0.12) 0%, rgba(191,3,251,0.08) 40%, transparent 70%)",
+              "linear-gradient(180deg, rgba(241,201,50,0.15) 0%, rgba(191,3,251,0.1) 40%, transparent 70%)",
             filter: "blur(60px)",
+            animation: "glow-breathe 3s ease-in-out infinite",
+          }}
+        />
+        
+        {/* Floating gold orb - top */}
+        <div
+          className="absolute w-[300px] h-[300px] pointer-events-none rounded-full"
+          style={{
+            left: "50%",
+            top: "5%",
+            transform: "translateX(-50%)",
+            background: "radial-gradient(circle, rgba(241,201,50,0.2) 0%, transparent 60%)",
+            filter: "blur(30px)",
+            animation: "glow-float 6s ease-in-out infinite",
           }}
         />
 
