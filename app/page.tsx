@@ -886,6 +886,50 @@ export default function Home() {
           }
         }
       `}</style>
+
+      {/* Chat/Support Button - Fixed Bottom Right */}
+      {/* TODO: Connect to chat functionality */}
+      <button
+        onClick={() => {
+          // Future: Open chat widget
+          console.log("Chat button clicked - connect your chat service here");
+        }}
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center group transition-all duration-300 hover:scale-110"
+        style={{
+          background: "linear-gradient(135deg, #f1c932 0%, #bf03fb 100%)",
+          boxShadow: "0 0 20px rgba(241,201,50,0.3), 0 0 40px rgba(191,3,251,0.2)",
+        }}
+        aria-label="Chat with us"
+      >
+        {/* Chat Icon */}
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          className="text-background"
+        >
+          <path
+            d="M21 11.5C21 16.75 16.75 21 11.5 21C10.15 21 8.85 20.75 7.7 20.25L3 21L3.75 16.3C3.25 15.15 3 13.85 3 12.5C3 7.25 7.25 3 12.5 3C17.75 3 21 6.25 21 11.5Z"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="currentColor"
+          />
+          <path
+            d="M8 10.5H16M8 14H13"
+            stroke="var(--neon-gold)"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+        
+        {/* Hover tooltip */}
+        <span className="absolute right-full mr-3 px-3 py-2 bg-card text-foreground text-xs font-sans rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-neon-gold/20">
+          Chat with us
+        </span>
+      </button>
     </main>
   );
 }
