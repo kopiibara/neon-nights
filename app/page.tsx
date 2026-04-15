@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import LightPillar from "@/components/LightPillar";
 
 export default function Home() {
   return (
@@ -17,40 +16,24 @@ export default function Home() {
           }}
         />
 
-        {/* Neon ambient glows - Enhanced */}
+        {/* Neon ambient glows - CSS only, lightweight */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 40% 50% at 0% 60%, rgba(191,3,251,0.25) 0%, transparent 50%), radial-gradient(ellipse 40% 50% at 100% 60%, rgba(191,3,251,0.20) 0%, transparent 50%), radial-gradient(ellipse 50% 40% at 50% 20%, rgba(241,201,50,0.20) 0%, transparent 60%)",
+              "radial-gradient(ellipse 35% 45% at 0% 55%, rgba(191,3,251,0.25) 0%, transparent 50%), radial-gradient(ellipse 35% 45% at 100% 55%, rgba(191,3,251,0.18) 0%, transparent 50%), radial-gradient(ellipse 45% 35% at 50% 15%, rgba(241,201,50,0.18) 0%, transparent 55%)",
           }}
         />
 
-        {/* LightPillar background - enhanced with brand colors */}
+        {/* Central light beam effect - CSS gradient */}
         <div
+          className="absolute left-1/2 top-0 -translate-x-1/2 w-[500px] h-full pointer-events-none"
           style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            opacity: 0.6,
+            background:
+              "linear-gradient(180deg, rgba(241,201,50,0.12) 0%, rgba(191,3,251,0.08) 40%, transparent 70%)",
+            filter: "blur(60px)",
           }}
-        >
-          <LightPillar
-            topColor="#bf03fb"
-            bottomColor="#f1c932"
-            intensity={1.0}
-            rotationSpeed={0.2}
-            glowAmount={0.003}
-            pillarWidth={3.5}
-            pillarHeight={0.35}
-            noiseIntensity={0.3}
-            pillarRotation={15}
-            interactive={false}
-            mixBlendMode="screen"
-            quality="high"
-          />
-        </div>
+        />
 
         {/* Hero content */}
         <div className="relative z-10 max-w-4xl flex flex-col items-center">
