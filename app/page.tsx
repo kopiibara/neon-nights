@@ -1,5 +1,7 @@
+"use client";
+
 import Image from "next/image";
-import Prism from "@/components/prism";
+import LightPillar from "@/components/LightPillar";
 
 export default function Home() {
   return (
@@ -25,45 +27,88 @@ export default function Home() {
             <li key={item}>
               <a
                 href={`#${item.toLowerCase()}`}
-                className="text-[13px] text-[#a0a0b8] uppercase tracking-widest hover:text-amber-400 transition-colors"
+                className="text-[13px] text-[#a0a0b8] uppercase tracking-widest hover:text-[#f1c932] transition-colors"
               >
                 {item}
               </a>
             </li>
           ))}
         </ul>
-        <button className="border border-amber-500/60 text-amber-400 px-5 py-2 text-[11px] tracking-widest uppercase hover:bg-amber-500/10 transition-colors">
+        <button className="border border-[#f1c932]/50 text-[#f1c932] px-5 py-2 text-[11px] tracking-widest uppercase hover:bg-[#f1c932]/10 transition-colors">
           Reserve a table
         </button>
       </nav>
 
       {/* Hero */}
-      <section className="relative flex flex-col items-center justify-center text-center min-h-140 px-6 py-24 border-b border-amber-900/20 overflow-hidden">
+      <section className="relative flex flex-col items-center justify-center text-center min-h-[80vh] px-6 py-24 border-b border-[#f1c932]/10 overflow-hidden">
+        {/* Dark base */}
         <div className="absolute inset-0 bg-[#0a0a0f]" />
-        <Prism />
-        <div className="absolute w-125 h-125 rounded-full bg-amber-700/10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 blur-3xl" />
-        <div className="absolute w-55 h-55 rounded-full bg-yellow-600/8 top-1/3 left-1/3 blur-2xl" />
+
+        {/* Subtle electric blue/purple ambient glow — brand accent */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 50% at 15% 80%, rgba(56,19,243,0.07) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 85% 20%, rgba(191,3,251,0.05) 0%, transparent 70%)",
+          }}
+        />
+
+        {/* LightPillar background */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+          }}
+        >
+          <LightPillar
+            topColor="#F97316"
+            bottomColor="#f1c932"
+            intensity={1}
+            rotationSpeed={0.3}
+            glowAmount={0.002}
+            pillarWidth={3}
+            pillarHeight={0.4}
+            noiseIntensity={0.5}
+            pillarRotation={25}
+            interactive={false}
+            mixBlendMode="screen"
+            quality="high"
+          />
+        </div>
+
+        {/* Hero content */}
         <div className="relative z-10 max-w-2xl">
-          <p className="text-[11px] tracking-[5px] text-amber-400 uppercase mb-6">
-            Est. 2018 — Makati City
+          <p className="text-[11px] tracking-[5px] text-[#f1c932] uppercase mb-6">
+            Poblacion, Makati City
           </p>
-          <h1 className="text-5xl md:text-6xl font-medium text-white leading-tight tracking-tight mb-5">
+          <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight tracking-tight mb-5">
             Where the night <br />
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-amber-400 via-yellow-500 to-amber-600">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f1c932] via-yellow-400 to-amber-500">
               comes alive
             </span>
           </h1>
           <p className="text-[#7878a0] text-base leading-relaxed mb-10 max-w-md mx-auto">
-            Premium bar and club experience in the heart of the city. Live
-            music, world-class DJs, and an atmosphere unlike any other.
+            Bold. Electric. Exclusive. Neon Nights is Poblacion&apos;s premier
+            nightlife destination — live DJs, craft cocktails, and an energy you
+            have to feel to believe.
           </p>
-          <div className="flex gap-4 justify-center">
-            <button className="bg-linear-to-r from-amber-500 to-yellow-600 text-[#0a0a0f] px-7 py-3 text-[11px] tracking-widest uppercase font-medium hover:from-amber-400 hover:to-yellow-500 transition-colors">
+          <div className="flex gap-4 justify-center flex-wrap">
+            <button className="bg-gradient-to-r from-[#f1c932] to-amber-500 text-[#0a0a0f] px-8 py-3.5 text-[11px] tracking-widest uppercase font-bold hover:from-yellow-300 hover:to-[#f1c932] transition-colors">
               Book a table
             </button>
-            <button className="border border-amber-500/60 text-amber-400 px-7 py-3 text-[11px] tracking-widest uppercase hover:bg-amber-500/10 transition-colors">
+            <button className="border border-[#f1c932]/50 text-[#f1c932] px-8 py-3.5 text-[11px] tracking-widest uppercase hover:bg-[#f1c932]/10 transition-colors">
               View events
             </button>
+          </div>
+
+          {/* Scroll nudge */}
+          <div className="mt-16 flex flex-col items-center gap-2 opacity-30">
+            <div className="w-px h-10 bg-gradient-to-b from-transparent to-[#f1c932]" />
+            <p className="text-[10px] tracking-[4px] uppercase text-[#f1c932]">
+              Scroll
+            </p>
           </div>
         </div>
       </section>
@@ -73,13 +118,13 @@ export default function Home() {
         {[
           {
             label: "Open hours",
-            value: "8PM — 4AM",
+            value: "8PM — 6AM",
             sub: "Wednesday to Sunday",
           },
           {
             label: "Location",
-            value: "Makati City",
-            sub: "P. Burgos St., Makati City",
+            value: "Poblacion, Makati",
+            sub: "2nd Floor, 5021 P. Burgos St.",
           },
           {
             label: "Reservations",
@@ -91,7 +136,7 @@ export default function Home() {
             key={i}
             className="px-10 py-8 border-r border-amber-900/20 last:border-r-0"
           >
-            <p className="text-[11px] tracking-[3px] uppercase text-[#505070] mb-2">
+            <p className="text-[11px] tracking-[3px] uppercase text-[#f1c932]/40 mb-2">
               {item.label}
             </p>
             <p className="text-base font-medium text-[#d0d0e8]">{item.value}</p>
@@ -102,8 +147,8 @@ export default function Home() {
 
       {/* Experience */}
       <section id="about" className="px-10 py-16 border-b border-amber-900/20">
-        <div className="w-10 h-px bg-linear-to-r from-amber-400 to-yellow-500 mb-4" />
-        <p className="text-[11px] tracking-[4px] text-amber-400 uppercase mb-3">
+        <div className="w-10 h-px bg-gradient-to-r from-[#f1c932] to-yellow-500 mb-4" />
+        <p className="text-[11px] tracking-[4px] text-[#f1c932] uppercase mb-3">
           The experience
         </p>
         <h2 className="text-3xl font-medium text-white mb-3">
@@ -129,7 +174,7 @@ export default function Home() {
             },
           ].map((card) => (
             <div key={card.title} className="bg-[#0e0e18] p-8">
-              <div className="w-9 h-9 rounded-full bg-amber-500/10 border border-amber-500/30 mb-5" />
+              <div className="w-9 h-9 rounded-full bg-[#f1c932]/10 border border-[#f1c932]/30 mb-5" />
               <h3 className="text-sm font-medium text-[#e0e0f0] mb-2">
                 {card.title}
               </h3>
@@ -143,8 +188,8 @@ export default function Home() {
 
       {/* Events */}
       <section id="events" className="px-10 py-16 border-b border-amber-900/20">
-        <div className="w-10 h-px bg-linear-to-r from-amber-400 to-yellow-500 mb-4" />
-        <p className="text-[11px] tracking-[4px] text-amber-400 uppercase mb-3">
+        <div className="w-10 h-px bg-gradient-to-r from-[#f1c932] to-yellow-500 mb-4" />
+        <p className="text-[11px] tracking-[4px] text-[#f1c932] uppercase mb-3">
           Upcoming
         </p>
         <h2 className="text-3xl font-medium text-white mb-3">
@@ -161,7 +206,7 @@ export default function Home() {
               name: "Bass & Neon",
               detail: "DJ Kristoff · Doors open 9PM",
               tag: "Live DJ",
-              tagColor: "bg-amber-500/10 text-amber-400 border-amber-500/30",
+              tagColor: "bg-[#f1c932]/10 text-[#f1c932] border-[#f1c932]/30",
             },
             {
               date: "Sat, Apr 19",
@@ -175,7 +220,7 @@ export default function Home() {
               name: "Golden Night",
               detail: "DJ Luna & guests · 10PM start",
               tag: "Live DJ",
-              tagColor: "bg-amber-500/10 text-amber-400 border-amber-500/25",
+              tagColor: "bg-[#f1c932]/10 text-[#f1c932] border-amber-500/25",
             },
             {
               date: "Sat, Apr 26",
@@ -190,7 +235,7 @@ export default function Home() {
               className="bg-[#0e0e18] px-8 py-7 flex items-center justify-between"
             >
               <div>
-                <p className="text-[11px] tracking-[2px] text-amber-400 uppercase mb-1">
+                <p className="text-[11px] tracking-[2px] text-[#f1c932] uppercase mb-1">
                   {event.date}
                 </p>
                 <h4 className="text-sm font-medium text-[#e0e0f0] mb-1">
@@ -208,13 +253,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Gallery placeholder */}
+      {/* Gallery */}
       <section
         id="gallery"
         className="px-10 py-16 border-b border-amber-900/20"
       >
-        <div className="w-10 h-px bg-linear-to-r from-amber-400 to-yellow-500 mb-4" />
-        <p className="text-[11px] tracking-[4px] text-amber-400 uppercase mb-3">
+        <div className="w-10 h-px bg-gradient-to-r from-[#f1c932] to-yellow-500 mb-4" />
+        <p className="text-[11px] tracking-[4px] text-[#f1c932] uppercase mb-3">
           Gallery
         </p>
         <h2 className="text-3xl font-medium text-white mb-3">
@@ -237,7 +282,7 @@ export default function Home() {
               key={item.label}
               className={`${item.bg} flex items-center justify-center`}
             >
-              <span className="text-[11px] tracking-[2px] text-amber-500/30 uppercase">
+              <span className="text-[11px] tracking-[2px] text-[#f1c932]/20 uppercase">
                 {item.label}
               </span>
             </div>
@@ -255,7 +300,7 @@ export default function Home() {
             <a
               key={s}
               href="#"
-              className="text-[11px] tracking-widest uppercase text-[#505070] hover:text-amber-400 transition-colors"
+              className="text-[11px] tracking-widest uppercase text-[#505070] hover:text-[#f1c932] transition-colors"
             >
               {s}
             </a>
