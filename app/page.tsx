@@ -6,89 +6,25 @@ import LightPillar from "@/components/LightPillar";
 export default function Home() {
   return (
     <main className="bg-background text-foreground min-h-screen font-body">
-      {/* Nav */}
-      <nav className="flex items-center justify-between px-6 md:px-10 py-5 border-b border-neon-gold/20 backdrop-blur-sm relative z-50">
-        <div className="flex items-center gap-3">
-          <div className="relative w-14 h-14">
-            <Image
-              src="/images/logo-gold.png"
-              alt="Neon Nights Logo"
-              fill
-              className="object-contain"
-              style={{
-                filter:
-                  "brightness(0) saturate(100%) invert(74%) sepia(58%) saturate(600%) hue-rotate(5deg) brightness(95%)",
-              }}
-            />
-          </div>
-        </div>
-        <ul className="hidden md:flex gap-8 list-none">
-          {["About", "Events", "Gallery", "Contact"].map((item) => (
-            <li key={item}>
-              <a
-                href={`#${item.toLowerCase()}`}
-                className="text-[13px] text-muted uppercase tracking-widest hover:text-neon-gold transition-colors font-sans"
-              >
-                {item}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <button className="border border-neon-gold/50 text-neon-gold px-5 py-2 text-[11px] tracking-widest uppercase hover:bg-neon-gold/10 hover:border-neon-gold transition-all neon-border-gold font-sans font-semibold">
-          Reserve a table
-        </button>
-      </nav>
-
-      {/* Hero */}
-      <section className="relative flex flex-col items-center justify-center text-center min-h-[90vh] px-6 py-24 border-b border-neon-gold/10 overflow-hidden">
+      {/* Hero - Full Viewport */}
+      <section className="relative flex flex-col items-center justify-center text-center min-h-screen px-6 py-24 overflow-hidden">
         {/* Dark base with cosmic gradient */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 80% 60% at 50% 100%, #1d017a 0%, transparent 50%), radial-gradient(ellipse 100% 100% at 50% 50%, #050510 0%, #050510 100%)",
+              "radial-gradient(ellipse 80% 50% at 50% 30%, rgba(241,201,50,0.15) 0%, transparent 50%), radial-gradient(ellipse 100% 100% at 50% 50%, #050510 0%, #050510 100%)",
           }}
         />
 
-        {/* Neon ambient glows */}
+        {/* Neon ambient glows - Enhanced */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 50% 40% at 20% 80%, rgba(191,3,251,0.12) 0%, transparent 60%), radial-gradient(ellipse 40% 35% at 80% 20%, rgba(13,242,197,0.08) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 50% 50%, rgba(56,19,243,0.06) 0%, transparent 70%)",
+              "radial-gradient(ellipse 40% 50% at 0% 60%, rgba(191,3,251,0.25) 0%, transparent 50%), radial-gradient(ellipse 40% 50% at 100% 60%, rgba(191,3,251,0.20) 0%, transparent 50%), radial-gradient(ellipse 50% 40% at 50% 20%, rgba(241,201,50,0.20) 0%, transparent 60%)",
           }}
         />
-
-        {/* Animated laser lines */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div
-            className="absolute w-px h-[200%] bg-gradient-to-b from-transparent via-neon-magenta/30 to-transparent"
-            style={{
-              left: "15%",
-              top: "-50%",
-              transform: "rotate(15deg)",
-              animation: "pulse 3s ease-in-out infinite",
-            }}
-          />
-          <div
-            className="absolute w-px h-[200%] bg-gradient-to-b from-transparent via-neon-cyan/20 to-transparent"
-            style={{
-              right: "20%",
-              top: "-50%",
-              transform: "rotate(-10deg)",
-              animation: "pulse 4s ease-in-out infinite 1s",
-            }}
-          />
-          <div
-            className="absolute w-px h-[200%] bg-gradient-to-b from-transparent via-neon-gold/25 to-transparent"
-            style={{
-              left: "40%",
-              top: "-50%",
-              transform: "rotate(5deg)",
-              animation: "pulse 3.5s ease-in-out infinite 0.5s",
-            }}
-          />
-        </div>
 
         {/* LightPillar background - enhanced with brand colors */}
         <div
@@ -102,13 +38,13 @@ export default function Home() {
           <LightPillar
             topColor="#bf03fb"
             bottomColor="#f1c932"
-            intensity={1.2}
-            rotationSpeed={0.25}
-            glowAmount={0.003}
-            pillarWidth={3.5}
-            pillarHeight={0.35}
-            noiseIntensity={0.4}
-            pillarRotation={20}
+            intensity={1.4}
+            rotationSpeed={0.2}
+            glowAmount={0.004}
+            pillarWidth={4}
+            pillarHeight={0.4}
+            noiseIntensity={0.35}
+            pillarRotation={15}
             interactive={false}
             mixBlendMode="screen"
             quality="high"
@@ -116,41 +52,109 @@ export default function Home() {
         </div>
 
         {/* Hero content */}
-        <div className="relative z-10 max-w-4xl">
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="h-px w-16 bg-gradient-to-r from-transparent via-neon-gold to-neon-gold" />
-            <p className="text-[10px] tracking-[8px] text-neon-gold uppercase font-sans font-semibold">
-              Poblacion&apos;s Hottest Nightclub
-            </p>
-            <div className="h-px w-16 bg-gradient-to-l from-transparent via-neon-gold to-neon-gold" />
-          </div>
-          <h1 className="text-5xl md:text-7xl lg:text-[6rem] font-bold text-white leading-[0.95] tracking-tight mb-8 font-sans">
-            Dance until{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-gold via-neon-orange to-neon-magenta neon-glow-gold">
-              dawn
-            </span>
-          </h1>
-          <p className="text-muted text-base md:text-xl leading-relaxed mb-12 max-w-2xl mx-auto">
-            World-class DJs. Premium bottle service. An atmosphere that pulses 
-            with energy. This is where unforgettable nights begin.
-          </p>
-          <div className="flex gap-5 justify-center flex-wrap">
-            <button className="relative bg-gradient-to-r from-neon-gold to-neon-orange text-background px-10 py-5 text-[12px] tracking-widest uppercase font-bold hover:from-neon-orange hover:to-neon-gold transition-all font-sans group overflow-hidden">
-              <span className="relative z-10">Get on the list</span>
-              <div className="absolute inset-0 bg-gradient-to-r from-neon-magenta to-neon-gold opacity-0 group-hover:opacity-100 transition-opacity" />
-            </button>
-            <button className="border border-neon-cyan/50 text-neon-cyan px-10 py-5 text-[12px] tracking-widest uppercase hover:bg-neon-cyan/10 hover:border-neon-cyan transition-all font-sans font-medium">
-              See what&apos;s on
-            </button>
+        <div className="relative z-10 max-w-4xl flex flex-col items-center">
+          {/* NN Logo */}
+          <div className="relative w-24 h-24 md:w-32 md:h-32 mb-10">
+            <Image
+              src="/images/logo-gold.png"
+              alt="Neon Nights Logo"
+              fill
+              className="object-contain"
+              style={{
+                filter:
+                  "brightness(0) saturate(100%) invert(74%) sepia(58%) saturate(600%) hue-rotate(5deg) brightness(95%)",
+              }}
+            />
           </div>
 
-          {/* Scroll nudge */}
-          <div className="mt-20 flex flex-col items-center gap-2">
-            <div className="w-px h-12 bg-gradient-to-b from-transparent via-neon-gold to-neon-magenta animate-pulse" />
-            <p className="text-[10px] tracking-[4px] uppercase text-neon-gold/60 font-sans">
-              Scroll
-            </p>
+          {/* Open Tonight Badge */}
+          <div 
+            className="inline-flex items-center gap-3 px-6 py-3 mb-10 border border-neon-gold/40 rounded-full"
+            style={{
+              background: "rgba(241,201,50,0.08)",
+              boxShadow: "0 0 30px rgba(241,201,50,0.15)"
+            }}
+          >
+            <span 
+              className="w-2 h-2 rounded-full bg-neon-gold"
+              style={{
+                boxShadow: "0 0 10px rgba(241,201,50,0.8)",
+                animation: "pulse-dot 2s ease-in-out infinite"
+              }}
+            />
+            <span className="text-[11px] tracking-[4px] text-neon-gold uppercase font-sans font-semibold">
+              Open tonight • 10PM - 4AM
+            </span>
           </div>
+
+          {/* Headline with Neon Glow */}
+          <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-bold leading-[1.05] tracking-tight mb-8 font-sans">
+            <span 
+              className="block text-neon-gold"
+              style={{
+                textShadow: "0 0 40px rgba(241,201,50,0.4), 0 0 80px rgba(241,201,50,0.2)"
+              }}
+            >
+              Where The
+            </span>
+            <span 
+              className="block text-neon-magenta"
+              style={{
+                textShadow: "0 0 40px rgba(191,3,251,0.5), 0 0 80px rgba(191,3,251,0.3), 0 0 120px rgba(191,3,251,0.2)"
+              }}
+            >
+              Night Comes Alive
+            </span>
+          </h1>
+
+          {/* Subtitle */}
+          <p className="text-muted text-base md:text-lg leading-relaxed mb-12 max-w-xl mx-auto">
+            Experience the ultimate nightlife destination at Poblacion, Makati. 
+            World-class DJs, premium cocktails, and an electric atmosphere that ignites your soul.
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="flex gap-5 justify-center flex-wrap">
+            <button 
+              className="relative bg-neon-gold text-background px-10 py-4 text-[12px] tracking-widest uppercase font-bold font-sans rounded-sm overflow-hidden group"
+              style={{
+                boxShadow: "0 0 30px rgba(241,201,50,0.3)"
+              }}
+            >
+              <span className="relative z-10">Reserve VIP Table</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-neon-orange to-neon-gold opacity-0 group-hover:opacity-100 transition-opacity" />
+            </button>
+            <button 
+              className="border-2 border-neon-magenta/60 text-neon-magenta px-10 py-4 text-[12px] tracking-widest uppercase font-sans font-semibold rounded-sm hover:bg-neon-magenta/10 hover:border-neon-magenta transition-all"
+              style={{
+                boxShadow: "0 0 20px rgba(191,3,251,0.15)"
+              }}
+            >
+              View Events
+            </button>
+          </div>
+        </div>
+
+        {/* Scroll to explore - Bottom Left */}
+        <div className="absolute bottom-10 left-8 md:left-12 flex flex-col items-start gap-3 z-10">
+          <p className="text-[10px] tracking-[3px] uppercase text-muted font-sans">
+            Scroll to explore
+          </p>
+          <svg 
+            width="12" 
+            height="12" 
+            viewBox="0 0 12 12" 
+            fill="none" 
+            className="text-muted animate-bounce"
+          >
+            <path 
+              d="M6 1V11M6 11L1 6M6 11L11 6" 
+              stroke="currentColor" 
+              strokeWidth="1.5" 
+              strokeLinecap="round" 
+              strokeLinejoin="round"
+            />
+          </svg>
         </div>
       </section>
 
@@ -839,6 +843,17 @@ export default function Home() {
           }
           50% {
             opacity: 0.8;
+          }
+        }
+        @keyframes pulse-dot {
+          0%,
+          100% {
+            opacity: 1;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 0.5;
+            transform: scale(1.2);
           }
         }
         @keyframes float {
