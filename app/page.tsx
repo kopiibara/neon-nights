@@ -130,9 +130,11 @@ export default function Home() {
           </h1>
 
           {/* Subtitle */}
-          <p className="text-muted text-base md:text-lg leading-relaxed mb-12 max-w-xl mx-auto">
+          <p className="text-base md:text-lg leading-relaxed mb-12 max-w-xl mx-auto text-gray-300">
             Experience the ultimate nightlife destination at Poblacion, Makati. 
-            World-class DJs, premium cocktails, and an electric atmosphere that ignites your soul.
+            <span className="text-neon-cyan"> World-class DJs</span>, 
+            <span className="text-neon-gold"> premium cocktails</span>, and an electric atmosphere that 
+            <span className="text-neon-magenta"> ignites your soul</span>.
           </p>
 
           {/* CTA Buttons */}
