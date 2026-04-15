@@ -24,26 +24,28 @@ export default function Home() {
               "radial-gradient(ellipse 45% 35% at 50% 15%, rgba(241,201,50,0.18) 0%, transparent 55%)",
           }}
         />
-        
+
         {/* Left magenta glow - animated */}
         <div
           className="absolute w-[600px] h-[600px] pointer-events-none rounded-full"
           style={{
             left: "-15%",
             top: "30%",
-            background: "radial-gradient(circle, rgba(191,3,251,0.3) 0%, transparent 60%)",
+            background:
+              "radial-gradient(circle, rgba(191,3,251,0.3) 0%, transparent 60%)",
             filter: "blur(40px)",
             animation: "glow-pulse-left 4s ease-in-out infinite",
           }}
         />
-        
+
         {/* Right magenta glow - animated */}
         <div
           className="absolute w-[500px] h-[500px] pointer-events-none rounded-full"
           style={{
             right: "-10%",
             top: "40%",
-            background: "radial-gradient(circle, rgba(191,3,251,0.25) 0%, transparent 60%)",
+            background:
+              "radial-gradient(circle, rgba(191,3,251,0.25) 0%, transparent 60%)",
             filter: "blur(50px)",
             animation: "glow-pulse-right 5s ease-in-out infinite 1s",
           }}
@@ -59,7 +61,7 @@ export default function Home() {
             animation: "glow-breathe 3s ease-in-out infinite",
           }}
         />
-        
+
         {/* Floating gold orb - top */}
         <div
           className="absolute w-[300px] h-[300px] pointer-events-none rounded-full"
@@ -67,7 +69,8 @@ export default function Home() {
             left: "50%",
             top: "5%",
             transform: "translateX(-50%)",
-            background: "radial-gradient(circle, rgba(241,201,50,0.2) 0%, transparent 60%)",
+            background:
+              "radial-gradient(circle, rgba(241,201,50,0.2) 0%, transparent 60%)",
             filter: "blur(30px)",
             animation: "glow-float 6s ease-in-out infinite",
           }}
@@ -90,39 +93,41 @@ export default function Home() {
           </div>
 
           {/* Open Tonight Badge */}
-          <div 
+          <div
             className="inline-flex items-center gap-3 px-6 py-3 mb-10 border border-neon-gold/40 rounded-full"
             style={{
               background: "rgba(241,201,50,0.08)",
-              boxShadow: "0 0 30px rgba(241,201,50,0.15)"
+              boxShadow: "0 0 30px rgba(241,201,50,0.15)",
             }}
           >
-            <span 
+            <span
               className="w-2 h-2 rounded-full bg-neon-gold"
               style={{
                 boxShadow: "0 0 10px rgba(241,201,50,0.8)",
-                animation: "pulse-dot 2s ease-in-out infinite"
+                animation: "pulse-dot 2s ease-in-out infinite",
               }}
             />
             <span className="text-[11px] tracking-[4px] text-neon-gold uppercase font-sans font-semibold">
-              Open tonight • 10PM - 4AM
+              Open tonight • 8PM - 4AM
             </span>
           </div>
 
           {/* Headline with Neon Glow */}
           <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-bold leading-[1.05] tracking-tight mb-8 font-sans">
-            <span 
+            <span
               className="block text-neon-gold"
               style={{
-                textShadow: "0 0 40px rgba(241,201,50,0.4), 0 0 80px rgba(241,201,50,0.2)"
+                textShadow:
+                  "0 0 40px rgba(241,201,50,0.4), 0 0 80px rgba(241,201,50,0.2)",
               }}
             >
               Where The
             </span>
-            <span 
+            <span
               className="block text-neon-magenta"
               style={{
-                textShadow: "0 0 40px rgba(191,3,251,0.5), 0 0 80px rgba(191,3,251,0.3), 0 0 120px rgba(191,3,251,0.2)"
+                textShadow:
+                  "0 0 40px rgba(191,3,251,0.5), 0 0 80px rgba(191,3,251,0.3), 0 0 120px rgba(191,3,251,0.2)",
               }}
             >
               Night Comes Alive
@@ -131,27 +136,28 @@ export default function Home() {
 
           {/* Subtitle */}
           <p className="text-base md:text-lg leading-relaxed mb-12 max-w-xl mx-auto text-gray-300">
-            Experience the ultimate nightlife destination at Poblacion, Makati. 
-            <span className="text-neon-cyan"> World-class DJs</span>, 
-            <span className="text-neon-gold"> premium cocktails</span>, and an electric atmosphere that 
+            Experience the ultimate nightlife destination at Poblacion, Makati.
+            <span className="text-neon-cyan"> World-class DJs</span>,
+            <span className="text-neon-gold"> premium cocktails</span>, and an
+            electric atmosphere that
             <span className="text-neon-magenta"> ignites your soul</span>.
           </p>
 
           {/* CTA Buttons */}
           <div className="flex gap-5 justify-center flex-wrap">
-            <button 
+            <button
               className="relative bg-neon-gold text-background px-10 py-4 text-[12px] tracking-widest uppercase font-bold font-sans rounded-sm overflow-hidden group"
               style={{
-                boxShadow: "0 0 30px rgba(241,201,50,0.3)"
+                boxShadow: "0 0 30px rgba(241,201,50,0.3)",
               }}
             >
               <span className="relative z-10">Reserve Table</span>
               <div className="absolute inset-0 bg-gradient-to-r from-neon-orange to-neon-gold opacity-0 group-hover:opacity-100 transition-opacity" />
             </button>
-            <button 
+            <button
               className="border-2 border-neon-magenta/60 text-neon-magenta px-10 py-4 text-[12px] tracking-widest uppercase font-sans font-semibold rounded-sm hover:bg-neon-magenta/10 hover:border-neon-magenta transition-all"
               style={{
-                boxShadow: "0 0 20px rgba(191,3,251,0.15)"
+                boxShadow: "0 0 20px rgba(191,3,251,0.15)",
               }}
             >
               View Events
@@ -160,27 +166,29 @@ export default function Home() {
         </div>
 
         {/* Scroll to explore - Bottom Left - Clickable */}
-        <button 
+        <button
           onClick={() => {
-            document.getElementById('experience-section')?.scrollIntoView({ behavior: 'smooth' });
+            document
+              .getElementById("experience-section")
+              ?.scrollIntoView({ behavior: "smooth" });
           }}
           className="absolute bottom-10 left-8 md:left-12 flex flex-col items-start gap-3 z-10 group cursor-pointer bg-transparent border-none"
         >
           <p className="text-[10px] tracking-[3px] uppercase text-muted font-sans group-hover:text-neon-gold transition-colors">
             Scroll to explore
           </p>
-          <svg 
-            width="12" 
-            height="12" 
-            viewBox="0 0 12 12" 
-            fill="none" 
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
             className="text-muted animate-bounce group-hover:text-neon-gold transition-colors"
           >
-            <path 
-              d="M6 1V11M6 11L1 6M6 11L11 6" 
-              stroke="currentColor" 
-              strokeWidth="1.5" 
-              strokeLinecap="round" 
+            <path
+              d="M6 1V11M6 11L1 6M6 11L11 6"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
               strokeLinejoin="round"
             />
           </svg>
@@ -188,8 +196,10 @@ export default function Home() {
       </section>
 
       {/* VIDEO BACKGROUND SECTION */}
-      <section id="experience-section" className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
-        
+      <section
+        id="experience-section"
+        className="relative min-h-[80vh] flex items-center justify-center overflow-hidden"
+      >
         {/* Video Background */}
         <video
           autoPlay
@@ -198,30 +208,35 @@ export default function Home() {
           playsInline
           className="absolute inset-0 w-full h-full object-cover"
         >
-          <source src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/NEON%20NIGHTS%20ADS%202%20HORIZONTAL%20%282%29.mp4" type="video/mp4" />
+          <source
+            src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/NEON%20NIGHTS%20ADS%202%20HORIZONTAL%20%282%29.mp4"
+            type="video/mp4"
+          />
         </video>
-        
+
         {/* VIDEO OVERLAY - Creates the subtle darkened effect over the video */}
         {/* Adjust bg-background/50 opacity: /40 = lighter, /60 = darker */}
         <div className="absolute inset-0 bg-background/50" />
-        
+
         {/* Gradient fade edges - blends video into surrounding sections */}
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-80" />
-        
+
         {/* Animated neon accents */}
         <div className="absolute inset-0 pointer-events-none">
-          <div 
+          <div
             className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-[100px]"
             style={{
-              background: "radial-gradient(circle, rgba(241,201,50,0.2) 0%, transparent 70%)",
-              animation: "float 8s ease-in-out infinite"
+              background:
+                "radial-gradient(circle, rgba(241,201,50,0.2) 0%, transparent 70%)",
+              animation: "float 8s ease-in-out infinite",
             }}
           />
-          <div 
+          <div
             className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-[80px]"
             style={{
-              background: "radial-gradient(circle, rgba(191,3,251,0.15) 0%, transparent 70%)",
-              animation: "float 6s ease-in-out infinite reverse"
+              background:
+                "radial-gradient(circle, rgba(191,3,251,0.15) 0%, transparent 70%)",
+              animation: "float 6s ease-in-out infinite reverse",
             }}
           />
         </div>
@@ -229,58 +244,72 @@ export default function Home() {
         {/* Content overlay */}
         <div className="relative z-10 text-center px-6 max-w-4xl">
           <div className="mb-8">
-            <span 
+            <span
               className="inline-block text-[10px] tracking-[6px] uppercase text-neon-gold border border-neon-gold/30 px-6 py-2 font-sans font-semibold"
-              style={{ 
-                boxShadow: "0 0 20px rgba(241,201,50,0.2), inset 0 0 20px rgba(241,201,50,0.05)"
+              style={{
+                boxShadow:
+                  "0 0 20px rgba(241,201,50,0.2), inset 0 0 20px rgba(241,201,50,0.05)",
               }}
             >
               Feel the energy
             </span>
           </div>
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 font-sans leading-tight">
-            Where every night is{" "}
-            <br className="hidden md:block" />
-            <span 
+            Where every night is <br className="hidden md:block" />
+            <span
               className="relative inline-block"
               style={{
-                background: "linear-gradient(90deg, #f1c932 0%, #ff5400 25%, #bf03fb 50%, #0df2c5 75%, #f1c932 100%)",
+                background:
+                  "linear-gradient(90deg, #f1c932 0%, #ff5400 25%, #bf03fb 50%, #0df2c5 75%, #f1c932 100%)",
                 backgroundSize: "200% auto",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
-                animation: "shine 4s linear infinite"
+                animation: "shine 4s linear infinite",
               }}
             >
               legendary
             </span>
           </h2>
           <p className="text-muted text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10">
-            Step into the heartbeat of Manila nightlife. Feel the bass drop. Lose yourself 
-            in the lights. Create memories that last forever.
+            Step into the heartbeat of Manila nightlife. Feel the bass drop.
+            Lose yourself in the lights. Create memories that last forever.
           </p>
           <div className="flex items-center justify-center gap-8 flex-wrap">
             <div className="text-center">
-              <p className="text-4xl md:text-5xl font-bold text-neon-gold font-sans neon-glow-gold">500+</p>
-              <p className="text-[11px] tracking-widest uppercase text-muted mt-2 font-sans">Capacity</p>
+              <p className="text-4xl md:text-5xl font-bold text-neon-gold font-sans neon-glow-gold">
+                500+
+              </p>
+              <p className="text-[11px] tracking-widest uppercase text-muted mt-2 font-sans">
+                Capacity
+              </p>
             </div>
             <div className="w-px h-12 bg-neon-gold/20 hidden md:block" />
             <div className="text-center">
-              <p className="text-4xl md:text-5xl font-bold text-neon-magenta font-sans neon-glow-magenta">3</p>
-              <p className="text-[11px] tracking-widest uppercase text-muted mt-2 font-sans">Dance floors</p>
+              <p className="text-4xl md:text-5xl font-bold text-neon-magenta font-sans neon-glow-magenta">
+                3
+              </p>
+              <p className="text-[11px] tracking-widest uppercase text-muted mt-2 font-sans">
+                Dance floors
+              </p>
             </div>
             <div className="w-px h-12 bg-neon-gold/20 hidden md:block" />
             <div className="text-center">
-              <p className="text-4xl md:text-5xl font-bold text-neon-cyan font-sans neon-glow-cyan">6AM</p>
-              <p className="text-[11px] tracking-widest uppercase text-muted mt-2 font-sans">Last call</p>
+              <p className="text-4xl md:text-5xl font-bold text-neon-cyan font-sans neon-glow-cyan">
+                6AM
+              </p>
+              <p className="text-[11px] tracking-widest uppercase text-muted mt-2 font-sans">
+                Last call
+              </p>
             </div>
           </div>
         </div>
 
         {/* Bottom edge glow */}
-        <div 
+        <div
           className="absolute bottom-0 left-0 right-0 h-32"
           style={{
-            background: "linear-gradient(to top, var(--background) 0%, transparent 100%)"
+            background:
+              "linear-gradient(to top, var(--background) 0%, transparent 100%)",
           }}
         />
       </section>
@@ -290,7 +319,7 @@ export default function Home() {
         {[
           {
             label: "Open hours",
-            value: "10PM — 6AM",
+            value: "8PM — 6AM",
             sub: "Wednesday to Sunday",
             accent: "neon-gold",
           },
@@ -333,18 +362,22 @@ export default function Home() {
       {/* VIP Experience Section */}
       <section className="relative px-6 md:px-10 py-24 border-b border-neon-gold/10 overflow-hidden">
         {/* Decorative background */}
-        <div 
+        <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse 60% 60% at 80% 20%, rgba(241,201,50,0.06) 0%, transparent 50%)"
+            background:
+              "radial-gradient(ellipse 60% 60% at 80% 20%, rgba(241,201,50,0.06) 0%, transparent 50%)",
           }}
         />
-        
+
         <div className="relative z-10 max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
               <div className="inline-flex items-center gap-3 mb-6">
-                <div className="w-2 h-2 rounded-full bg-neon-gold" style={{ boxShadow: "0 0 10px rgba(241,201,50,0.8)" }} />
+                <div
+                  className="w-2 h-2 rounded-full bg-neon-gold"
+                  style={{ boxShadow: "0 0 10px rgba(241,201,50,0.8)" }}
+                />
                 <p className="text-[11px] tracking-[5px] text-neon-gold uppercase font-sans font-semibold">
                   VIP Experience
                 </p>
@@ -356,17 +389,18 @@ export default function Home() {
                 </span>
               </h2>
               <p className="text-muted text-base md:text-lg leading-relaxed mb-8">
-                Skip the line. Get the best seats in the house. Our VIP tables come with 
-                dedicated service, premium spirits, and an unmatched view of the action.
+                Skip the line. Get the best seats in the house. Our VIP tables
+                come with dedicated service, premium spirits, and an unmatched
+                view of the action.
               </p>
-              
+
               {/* VIP Features */}
               <div className="space-y-4 mb-10">
                 {[
                   "Priority entry — no waiting in line",
                   "Dedicated VIP host all night",
                   "Premium bottle packages starting at P15,000",
-                  "Best views of the DJ booth and dance floor"
+                  "Best views of the DJ booth and dance floor",
                 ].map((feature, i) => (
                   <div key={i} className="flex items-center gap-4">
                     <div className="w-6 h-px bg-gradient-to-r from-neon-gold to-transparent" />
@@ -374,50 +408,57 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              
+
               <button className="group relative border-2 border-neon-gold text-neon-gold px-8 py-4 text-[12px] tracking-widest uppercase font-sans font-bold overflow-hidden transition-all hover:text-background">
                 <span className="relative z-10">Book VIP table</span>
                 <div className="absolute inset-0 bg-neon-gold transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300" />
               </button>
             </div>
-            
+
             {/* VIP Visual */}
             <div className="relative">
-              <div 
+              <div
                 className="aspect-[4/5] bg-card border border-neon-gold/20 relative overflow-hidden"
                 style={{
-                  boxShadow: "0 0 60px rgba(241,201,50,0.1)"
+                  boxShadow: "0 0 60px rgba(241,201,50,0.1)",
                 }}
               >
                 {/* Placeholder gradient - replace with actual VIP lounge image */}
-                <div 
+                <div
                   className="absolute inset-0"
                   style={{
-                    background: "linear-gradient(135deg, rgba(241,201,50,0.1) 0%, rgba(191,3,251,0.1) 50%, rgba(13,242,197,0.1) 100%)"
+                    background:
+                      "linear-gradient(135deg, rgba(241,201,50,0.1) 0%, rgba(191,3,251,0.1) 50%, rgba(13,242,197,0.1) 100%)",
                   }}
                 />
-                
+
                 {/* Gold corner accents */}
                 <div className="absolute top-0 left-0 w-16 h-px bg-neon-gold" />
                 <div className="absolute top-0 left-0 h-16 w-px bg-neon-gold" />
                 <div className="absolute bottom-0 right-0 w-16 h-px bg-neon-gold" />
                 <div className="absolute bottom-0 right-0 h-16 w-px bg-neon-gold" />
-                
+
                 {/* Content overlay */}
                 <div className="absolute inset-0 flex items-end p-8">
                   <div>
-                    <p className="text-[10px] tracking-[4px] text-neon-gold uppercase font-sans mb-2">Starting from</p>
-                    <p className="text-4xl font-bold text-white font-sans">P15,000</p>
-                    <p className="text-sm text-muted mt-1">per table • includes 1 bottle</p>
+                    <p className="text-[10px] tracking-[4px] text-neon-gold uppercase font-sans mb-2">
+                      Starting from
+                    </p>
+                    <p className="text-4xl font-bold text-white font-sans">
+                      P15,000
+                    </p>
+                    <p className="text-sm text-muted mt-1">
+                      per table • includes 1 bottle
+                    </p>
                   </div>
                 </div>
               </div>
-              
+
               {/* Floating badge */}
-              <div 
+              <div
                 className="absolute -top-4 -right-4 bg-neon-gold text-background px-6 py-3 font-sans font-bold text-sm"
                 style={{
-                  boxShadow: "0 0 30px rgba(241,201,50,0.4)"
+                  boxShadow: "0 0 30px rgba(241,201,50,0.4)",
                 }}
               >
                 LIMITED SPOTS
@@ -540,7 +581,7 @@ export default function Home() {
             Upcoming events
           </h2>
           <p className="text-muted text-sm md:text-lg leading-relaxed max-w-xl mb-14">
-            Our events sell out fast. Get on the list early and secure your spot 
+            Our events sell out fast. Get on the list early and secure your spot
             for the hottest nights in Poblacion.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -549,7 +590,7 @@ export default function Home() {
                 date: "Fri, Apr 18",
                 name: "Neon Fridays",
                 detail: "DJ Kristoff spinning house & techno",
-                time: "Doors 10PM",
+                time: "Doors 8PM",
                 tag: "Resident DJ",
                 tagColor:
                   "bg-neon-magenta/15 text-neon-magenta border-neon-magenta/40",
@@ -560,14 +601,13 @@ export default function Home() {
                 detail: "Live band + DJ after-party",
                 time: "Doors 9PM",
                 tag: "Live music",
-                tagColor:
-                  "bg-neon-cyan/15 text-neon-cyan border-neon-cyan/40",
+                tagColor: "bg-neon-cyan/15 text-neon-cyan border-neon-cyan/40",
               },
               {
                 date: "Thu, Apr 24",
                 name: "Midnight Heat",
                 detail: "R&B, hip-hop, and everything smooth",
-                time: "Doors 10PM",
+                time: "Doors 8PM",
                 tag: "Special night",
                 tagColor:
                   "bg-neon-orange/15 text-neon-orange border-neon-orange/40",
@@ -576,10 +616,9 @@ export default function Home() {
                 date: "Sat, Apr 26",
                 name: "Glow Party",
                 detail: "UV lights, neon paint, pure chaos",
-                time: "Doors 10PM • Dress code: WHITE",
+                time: "Doors 8PM • Dress code: WHITE",
                 tag: "Signature event",
-                tagColor:
-                  "bg-neon-gold/15 text-neon-gold border-neon-gold/40",
+                tagColor: "bg-neon-gold/15 text-neon-gold border-neon-gold/40",
               },
             ].map((event) => (
               <div
@@ -594,7 +633,9 @@ export default function Home() {
                     {event.name}
                   </h4>
                   <p className="text-[13px] text-muted mb-1">{event.detail}</p>
-                  <p className="text-[12px] text-muted-foreground">{event.time}</p>
+                  <p className="text-[12px] text-muted-foreground">
+                    {event.time}
+                  </p>
                 </div>
                 <span
                   className={`text-[10px] tracking-widest px-5 py-2 uppercase border font-sans font-medium whitespace-nowrap ${event.tagColor}`}
@@ -604,11 +645,11 @@ export default function Home() {
               </div>
             ))}
           </div>
-          
+
           {/* View all events link */}
           <div className="mt-10 text-center">
-            <a 
-              href="#" 
+            <a
+              href="#"
               className="inline-flex items-center gap-3 text-[12px] tracking-widest uppercase text-neon-gold hover:text-neon-orange transition-colors font-sans font-medium"
             >
               <span>View full calendar</span>
@@ -643,7 +684,10 @@ export default function Home() {
           <p className="text-muted text-sm md:text-lg leading-relaxed max-w-xl mb-10">
             The lights. The crowd. The energy. Get a taste of what awaits you.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5" style={{ minHeight: "400px" }}>
+          <div
+            className="grid grid-cols-1 md:grid-cols-3 gap-5"
+            style={{ minHeight: "400px" }}
+          >
             {[
               {
                 label: "The dance floor",
@@ -706,7 +750,7 @@ export default function Home() {
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-10 font-sans">
             Dress to impress
           </h2>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
             <div className="bg-card/60 border border-neon-gold/20 p-8">
               <h3 className="text-lg font-semibold text-neon-gold mb-4 font-sans">
@@ -727,7 +771,7 @@ export default function Home() {
                 </li>
               </ul>
             </div>
-            
+
             <div className="bg-card/60 border border-neon-magenta/20 p-8">
               <h3 className="text-lg font-semibold text-neon-magenta mb-4 font-sans">
                 Leave at home
@@ -748,15 +792,19 @@ export default function Home() {
               </ul>
             </div>
           </div>
-          
+
           <p className="mt-8 text-[13px] text-muted-foreground">
-            Management reserves the right to refuse entry. 21+ only with valid ID.
+            Management reserves the right to refuse entry. 21+ only with valid
+            ID.
           </p>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section id="contact" className="px-6 md:px-10 py-28 relative overflow-hidden">
+      <section
+        id="contact"
+        className="px-6 md:px-10 py-28 relative overflow-hidden"
+      >
         {/* Background effects */}
         <div
           className="absolute inset-0 pointer-events-none"
@@ -772,25 +820,26 @@ export default function Home() {
           </p>
           <h2 className="text-4xl md:text-6xl font-bold text-white mb-8 font-sans leading-tight">
             Ready to{" "}
-            <span 
+            <span
               className="relative inline-block text-transparent bg-clip-text"
               style={{
                 background: "linear-gradient(90deg, #f1c932, #ff5400, #bf03fb)",
                 WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent"
+                WebkitTextFillColor: "transparent",
               }}
             >
               feel alive?
             </span>
           </h2>
           <p className="text-muted text-lg md:text-xl leading-relaxed mb-12">
-            Reserve your spot now. The best nights don&apos;t wait — and neither should you.
+            Reserve your spot now. The best nights don&apos;t wait — and neither
+            should you.
           </p>
           <div className="flex gap-5 justify-center flex-wrap">
-            <button 
+            <button
               className="relative bg-neon-gold text-background px-12 py-5 text-[13px] tracking-widest uppercase font-bold font-sans overflow-hidden group"
               style={{
-                boxShadow: "0 0 40px rgba(241,201,50,0.3)"
+                boxShadow: "0 0 40px rgba(241,201,50,0.3)",
               }}
             >
               <span className="relative z-10">Reserve a table</span>
@@ -800,14 +849,20 @@ export default function Home() {
               Contact us
             </button>
           </div>
-          
+
           {/* Contact info */}
           <div className="mt-16 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 text-[13px] text-muted">
-            <a href="tel:+639123456789" className="hover:text-neon-gold transition-colors">
+            <a
+              href="tel:+639123456789"
+              className="hover:text-neon-gold transition-colors"
+            >
               +63 912 345 6789
             </a>
             <span className="hidden md:block text-neon-gold/30">|</span>
-            <a href="mailto:vip@neonnights.ph" className="hover:text-neon-gold transition-colors">
+            <a
+              href="mailto:vip@neonnights.ph"
+              className="hover:text-neon-gold transition-colors"
+            >
               vip@neonnights.ph
             </a>
             <span className="hidden md:block text-neon-gold/30">|</span>
@@ -899,7 +954,8 @@ export default function Home() {
         className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center group transition-all duration-300 hover:scale-110"
         style={{
           background: "linear-gradient(135deg, #f1c932 0%, #bf03fb 100%)",
-          boxShadow: "0 0 20px rgba(241,201,50,0.3), 0 0 40px rgba(191,3,251,0.2)",
+          boxShadow:
+            "0 0 20px rgba(241,201,50,0.3), 0 0 40px rgba(191,3,251,0.2)",
         }}
         aria-label="Chat with us"
       >
@@ -926,7 +982,7 @@ export default function Home() {
             strokeLinecap="round"
           />
         </svg>
-        
+
         {/* Hover tooltip */}
         <span className="absolute right-full mr-3 px-3 py-2 bg-card text-foreground text-xs font-sans rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-neon-gold/20">
           Chat with us
