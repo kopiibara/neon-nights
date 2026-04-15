@@ -209,7 +209,7 @@ export default function Home() {
           className="absolute inset-0 w-full h-full object-cover"
         >
           <source
-            src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/NEON%20NIGHTS%20ADS%202%20HORIZONTAL%20%282%29.mp4"
+            src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-video.mp4"
             type="video/mp4"
           />
         </video>
