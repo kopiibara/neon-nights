@@ -33,17 +33,18 @@ export default function Home() {
             inset: 0,
             width: "100%",
             height: "100%",
+            opacity: 0.6,
           }}
         >
           <LightPillar
             topColor="#bf03fb"
             bottomColor="#f1c932"
-            intensity={1.4}
+            intensity={1.0}
             rotationSpeed={0.2}
-            glowAmount={0.004}
-            pillarWidth={4}
-            pillarHeight={0.4}
-            noiseIntensity={0.35}
+            glowAmount={0.003}
+            pillarWidth={3.5}
+            pillarHeight={0.35}
+            noiseIntensity={0.3}
             pillarRotation={15}
             interactive={false}
             mixBlendMode="screen"
@@ -121,7 +122,7 @@ export default function Home() {
                 boxShadow: "0 0 30px rgba(241,201,50,0.3)"
               }}
             >
-              <span className="relative z-10">Reserve VIP Table</span>
+              <span className="relative z-10">Reserve Table</span>
               <div className="absolute inset-0 bg-gradient-to-r from-neon-orange to-neon-gold opacity-0 group-hover:opacity-100 transition-opacity" />
             </button>
             <button 
