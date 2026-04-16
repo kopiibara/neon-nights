@@ -286,19 +286,19 @@ export default function Home() {
             <div className="w-px h-12 bg-neon-gold/20 hidden md:block" />
             <div className="text-center">
               <p className="text-4xl md:text-5xl font-bold text-neon-magenta font-sans neon-glow-magenta">
-                1
+                7
               </p>
               <p className="text-[11px] tracking-widest uppercase text-muted mt-2 font-sans">
-                Dance floors
+                Nights
               </p>
             </div>
             <div className="w-px h-12 bg-neon-gold/20 hidden md:block" />
             <div className="text-center">
               <p className="text-4xl md:text-5xl font-bold text-neon-cyan font-sans neon-glow-cyan">
-                6AM
+                100%
               </p>
               <p className="text-[11px] tracking-widest uppercase text-muted mt-2 font-sans">
-                Last call
+                Vibes
               </p>
             </div>
           </div>
@@ -949,7 +949,7 @@ export default function Home() {
       <button
         onClick={() => {
           // Future: Open chat widget
-          console.log("Chat button clicked - connect your chat service here");
+          window.open("https://wa.me/message/6BZOPGTKH55YA1");
         }}
         className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center group transition-all duration-300 hover:scale-110"
         style={{
