@@ -331,8 +331,8 @@ export default function Home() {
           },
           {
             label: "Reservations",
-            value: "+63 912 345 6789",
-            sub: "VIP & bottle service",
+            value: "+639 566 186 896",
+            sub: "Contact us",
             accent: "neon-magenta",
           },
         ].map((item, i) => (
@@ -853,17 +853,17 @@ export default function Home() {
           {/* Contact info */}
           <div className="mt-16 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 text-[13px] text-muted">
             <a
-              href="tel:+639123456789"
+              href="tel:+639566186896"
               className="hover:text-neon-gold transition-colors"
             >
-              +63 912 345 6789
+              +63 956 618 6896
             </a>
             <span className="hidden md:block text-neon-gold/30">|</span>
             <a
-              href="mailto:vip@neonnights.ph"
+              href="mailto:vip@neonnights@apcreativecorp.com"
               className="hover:text-neon-gold transition-colors"
             >
-              vip@neonnights.ph
+              neonnights@apcreativecorp.com
             </a>
             <span className="hidden md:block text-neon-gold/30">|</span>
             <span>5021 P. Burgos St., Poblacion, Makati</span>
@@ -891,13 +891,26 @@ export default function Home() {
           </p>
         </div>
         <div className="flex gap-8">
-          {["Instagram", "Facebook", "TikTok"].map((s) => (
+          {[
+            {
+              name: "Instagram",
+              link: "https://www.instagram.com/neonnightsbarclub",
+            },
+            {
+              name: "Facebook",
+              link: "https://www.facebook.com/neonnightsbarclub",
+            },
+            {
+              name: "Tiktok",
+              link: "https://www.tiktok.com/@neonnightsbarclub",
+            },
+          ].map((s) => (
             <a
-              key={s}
-              href="#"
+              key={s.name}
+              href={s.link}
               className="text-[11px] tracking-widest uppercase text-muted hover:text-neon-gold transition-colors font-sans"
             >
-              {s}
+              {s.name}
             </a>
           ))}
         </div>
