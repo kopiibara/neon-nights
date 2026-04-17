@@ -107,11 +107,14 @@ export default function Home() {
 
         {/* Strobe beam 1 */}
         <div
-          className="hero-beam absolute left-1/4 top-0 w-[120px] h-full pointer-events-none"
+          className="hero-beam absolute left-1/4 top-0 w-[140px] md:w-[170px] h-full pointer-events-none"
           style={{
             background:
-              "linear-gradient(180deg, rgba(191,3,251,0.6) 0%, transparent 60%)",
+              "linear-gradient(180deg, rgba(191,3,251,0.95) 0%, rgba(191,3,251,0.12) 55%, transparent 75%)",
             filter: "blur(30px)",
+            opacity: 0.9,
+            mixBlendMode: "screen",
+            boxShadow: "0 0 80px rgba(191,3,251,0.28)",
             animation:
               "strobe-beam 18s ease-in-out infinite, beam-breathe 7.5s ease-in-out infinite",
             transformOrigin: "top center",
@@ -120,11 +123,14 @@ export default function Home() {
 
         {/* Strobe beam 2 */}
         <div
-          className="hero-beam absolute left-1/2 top-0 w-[100px] h-full pointer-events-none"
+          className="hero-beam absolute left-1/2 top-0 w-[125px] md:w-[155px] h-full pointer-events-none"
           style={{
             background:
-              "linear-gradient(180deg, rgba(0,242,197,0.5) 0%, transparent 55%)",
+              "linear-gradient(180deg, rgba(0,242,197,0.9) 0%, rgba(0,242,197,0.12) 55%, transparent 75%)",
             filter: "blur(25px)",
+            opacity: 0.85,
+            mixBlendMode: "screen",
+            boxShadow: "0 0 80px rgba(0,242,197,0.22)",
             animation:
               "strobe-beam 22s ease-in-out infinite 4s, beam-breathe 9.25s ease-in-out infinite 1.5s",
             transformOrigin: "top center",
@@ -133,11 +139,14 @@ export default function Home() {
 
         {/* Strobe beam 3 */}
         <div
-          className="hero-beam absolute left-3/4 top-0 w-[110px] h-full pointer-events-none"
+          className="hero-beam absolute left-3/4 top-0 w-[135px] md:w-[165px] h-full pointer-events-none"
           style={{
             background:
-              "linear-gradient(180deg, rgba(241,201,50,0.5) 0%, transparent 50%)",
+              "linear-gradient(180deg, rgba(241,201,50,0.9) 0%, rgba(241,201,50,0.12) 55%, transparent 75%)",
             filter: "blur(28px)",
+            opacity: 0.85,
+            mixBlendMode: "screen",
+            boxShadow: "0 0 85px rgba(241,201,50,0.2)",
             animation:
               "strobe-beam 26s ease-in-out infinite 8s, beam-breathe 11s ease-in-out infinite 3.25s",
             transformOrigin: "top center",
@@ -1422,31 +1431,29 @@ export default function Home() {
         /* ── STROBE BEAMS ── */
         @keyframes strobe-beam {
           0% {
-            opacity: 0.04;
+            opacity: 0.12;
           }
           45% {
-            opacity: 0.08;
+            opacity: 0.2;
           }
           60% {
-            opacity: 0.11;
+            opacity: 0.28;
           }
           75% {
-            opacity: 0.07;
+            opacity: 0.18;
           }
           100% {
-            opacity: 0.04;
+            opacity: 0.12;
           }
         }
 
         @keyframes beam-breathe {
           0%,
           100% {
-            transform: scaleX(0.98);
-            filter: blur(26px);
+            transform: scaleX(0.96);
           }
           50% {
-            transform: scaleX(1.05);
-            filter: blur(30px);
+            transform: scaleX(1.06);
           }
         }
 
