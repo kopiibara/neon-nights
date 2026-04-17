@@ -379,28 +379,29 @@ export default function Home() {
                   style={{ boxShadow: "0 0 10px rgba(241,201,50,0.8)" }}
                 />
                 <p className="text-[11px] tracking-[5px] text-neon-gold uppercase font-sans font-semibold">
-                  VIP Experience
+                  Bottle Packages
                 </p>
               </div>
               <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 font-sans leading-tight">
                 Elevate your night with{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-gold to-neon-orange">
-                  bottle service
+                <span className="text-transparent bg-clip-text bg-linear-to-r from-neon-gold to-neon-orange">
+                  premium packages
                 </span>
               </h2>
               <p className="text-muted text-base md:text-lg leading-relaxed mb-8">
-                Skip the line. Get the best seats in the house. Our VIP tables
-                come with dedicated service, premium spirits, and an unmatched
-                view of the action.
+                Every package is built to keep the night going — choose your
+                spirit, and we&apos;ll pair it with mixers, fries, and peanuts
+                so all you have to do is enjoy. Six curated packages to match
+                every vibe and budget.
               </p>
 
-              {/* VIP Features */}
+              {/* Package inclusions */}
               <div className="space-y-4 mb-10">
                 {[
-                  "Priority entry — no waiting in line",
-                  "Dedicated VIP host all night",
-                  "Premium bottle packages starting at P15,000",
-                  "Best views of the DJ booth and dance floor",
+                  "Choose from Jose Cuervo, Patron, Johnnie Walker, Absolut & more",
+                  "Every package includes soda water, Red Bull or Coke",
+                  "Comes with crispy french fries & plated peanuts",
+                  "Mineral water included to keep you going all night",
                 ].map((feature, i) => (
                   <div key={i} className="flex items-center gap-4">
                     <div className="w-6 h-px bg-gradient-to-r from-neon-gold to-transparent" />
@@ -410,7 +411,7 @@ export default function Home() {
               </div>
 
               <button className="group relative border-2 border-neon-gold text-neon-gold px-8 py-4 text-[12px] tracking-widest uppercase font-sans font-bold overflow-hidden transition-all hover:text-background">
-                <span className="relative z-10">Book VIP table</span>
+                <span className="relative z-10">View all packages</span>
                 <div className="absolute inset-0 bg-neon-gold transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300" />
               </button>
             </div>
@@ -418,19 +419,18 @@ export default function Home() {
             {/* VIP Visual */}
             <div className="relative">
               <div
-                className="aspect-[4/5] bg-card border border-neon-gold/20 relative overflow-hidden"
+                className="aspect-4/5 bg-card border border-neon-gold/20 relative overflow-hidden"
                 style={{
                   boxShadow: "0 0 60px rgba(241,201,50,0.1)",
                 }}
               >
-                {/* Placeholder gradient - replace with actual VIP lounge image */}
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, rgba(241,201,50,0.1) 0%, rgba(191,3,251,0.1) 50%, rgba(13,242,197,0.1) 100%)",
-                  }}
+                <Image
+                  src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/drinks-menu-1.jpg"
+                  alt="Bottle Packages Menu"
+                  fill
+                  className="object-cover object-top group-hover:scale-105"
                 />
+                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent" />
 
                 {/* Gold corner accents */}
                 <div className="absolute top-0 left-0 w-16 h-px bg-neon-gold" />
@@ -442,13 +442,13 @@ export default function Home() {
                 <div className="absolute inset-0 flex items-end p-8">
                   <div>
                     <p className="text-[10px] tracking-[4px] text-neon-gold uppercase font-sans mb-2">
-                      Starting from
+                      Packages starting from
                     </p>
                     <p className="text-4xl font-bold text-white font-sans">
-                      P15,000
+                      ₱5,199
                     </p>
                     <p className="text-sm text-muted mt-1">
-                      per table • includes 1 bottle
+                      bottle + mixers + food inclusions
                     </p>
                   </div>
                 </div>
@@ -461,7 +461,7 @@ export default function Home() {
                   boxShadow: "0 0 30px rgba(241,201,50,0.4)",
                 }}
               >
-                LIMITED SPOTS
+                6 PACKAGES
               </div>
             </div>
           </div>
@@ -587,38 +587,13 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {[
               {
-                date: "Fri, Apr 18",
-                name: "Neon Fridays",
-                detail: "DJ Kristoff spinning house & techno",
+                date: "Fri, Apr 15",
+                name: "NeonChella",
+                detail: "DJ EJ",
                 time: "Doors 8PM",
                 tag: "Resident DJ",
                 tagColor:
                   "bg-neon-magenta/15 text-neon-magenta border-neon-magenta/40",
-              },
-              {
-                date: "Sat, Apr 19",
-                name: "Electric Saturdays",
-                detail: "Live band + DJ after-party",
-                time: "Doors 9PM",
-                tag: "Live music",
-                tagColor: "bg-neon-cyan/15 text-neon-cyan border-neon-cyan/40",
-              },
-              {
-                date: "Thu, Apr 24",
-                name: "Midnight Heat",
-                detail: "R&B, hip-hop, and everything smooth",
-                time: "Doors 8PM",
-                tag: "Special night",
-                tagColor:
-                  "bg-neon-orange/15 text-neon-orange border-neon-orange/40",
-              },
-              {
-                date: "Sat, Apr 26",
-                name: "Glow Party",
-                detail: "UV lights, neon paint, pure chaos",
-                time: "Doors 8PM • Dress code: WHITE",
-                tag: "Signature event",
-                tagColor: "bg-neon-gold/15 text-neon-gold border-neon-gold/40",
               },
             ].map((event) => (
               <div
@@ -688,51 +663,62 @@ export default function Home() {
             className="grid grid-cols-1 md:grid-cols-3 gap-5"
             style={{ minHeight: "400px" }}
           >
-            {[
-              {
-                label: "The dance floor",
-                accent: "neon-magenta",
-                gradient: "from-neon-magenta/20 to-transparent",
-              },
-              {
-                label: "Cocktail bar",
-                accent: "neon-gold",
-                gradient: "from-neon-gold/20 to-transparent",
-              },
-              {
-                label: "VIP lounge",
-                accent: "neon-cyan",
-                gradient: "from-neon-cyan/20 to-transparent",
-              },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className={`relative bg-card border border-${item.accent}/20 hover:border-${item.accent}/50 flex items-end justify-start p-8 transition-all group cursor-pointer overflow-hidden min-h-[280px] md:min-h-full`}
-              >
-                {/* Gradient overlay */}
-                <div
-                  className={`absolute inset-0 bg-gradient-to-t ${item.gradient} opacity-0 group-hover:opacity-100 transition-opacity`}
-                />
-                {/* Neon corner accents */}
-                <div
-                  className={`absolute top-0 left-0 w-12 h-px bg-${item.accent}/40 group-hover:bg-${item.accent} transition-colors`}
-                />
-                <div
-                  className={`absolute top-0 left-0 h-12 w-px bg-${item.accent}/40 group-hover:bg-${item.accent} transition-colors`}
-                />
-                <div
-                  className={`absolute bottom-0 right-0 w-12 h-px bg-${item.accent}/40 group-hover:bg-${item.accent} transition-colors`}
-                />
-                <div
-                  className={`absolute bottom-0 right-0 h-12 w-px bg-${item.accent}/40 group-hover:bg-${item.accent} transition-colors`}
-                />
-                <span
-                  className={`relative z-10 text-[13px] tracking-[3px] text-${item.accent}/60 group-hover:text-${item.accent} uppercase font-sans font-semibold transition-colors`}
-                >
-                  {item.label}
-                </span>
-              </div>
-            ))}
+            {/* Bar Lounge */}
+            <div className="relative border border-neon-gold/20 hover:border-neon-gold/50 flex items-end justify-start p-8 transition-all group cursor-pointer overflow-hidden min-h-[320px] md:min-h-full">
+              <Image
+                src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/bar-lounge.jpeg"
+                alt="Bar Lounge"
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-neon-gold/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute top-0 left-0 w-12 h-px bg-neon-gold/40 group-hover:bg-neon-gold transition-colors" />
+              <div className="absolute top-0 left-0 h-12 w-px bg-neon-gold/40 group-hover:bg-neon-gold transition-colors" />
+              <div className="absolute bottom-0 right-0 w-12 h-px bg-neon-gold/40 group-hover:bg-neon-gold transition-colors" />
+              <div className="absolute bottom-0 right-0 h-12 w-px bg-neon-gold/40 group-hover:bg-neon-gold transition-colors" />
+              <span className="relative z-10 text-[13px] tracking-[3px] text-neon-gold/70 group-hover:text-neon-gold uppercase font-sans font-semibold transition-colors">
+                Bar Lounge
+              </span>
+            </div>
+
+            {/* Dance Floor */}
+            <div className="relative border border-neon-magenta/20 hover:border-neon-magenta/50 flex items-end justify-start p-8 transition-all group cursor-pointer overflow-hidden min-h-[320px] md:min-h-full">
+              <Image
+                src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/dance-floor.jpg"
+                alt="Dance Floor"
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-neon-magenta/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute top-0 left-0 w-12 h-px bg-neon-magenta/40 group-hover:bg-neon-magenta transition-colors" />
+              <div className="absolute top-0 left-0 h-12 w-px bg-neon-magenta/40 group-hover:bg-neon-magenta transition-colors" />
+              <div className="absolute bottom-0 right-0 w-12 h-px bg-neon-magenta/40 group-hover:bg-neon-magenta transition-colors" />
+              <div className="absolute bottom-0 right-0 h-12 w-px bg-neon-magenta/40 group-hover:bg-neon-magenta transition-colors" />
+              <span className="relative z-10 text-[13px] tracking-[3px] text-neon-magenta/70 group-hover:text-neon-magenta uppercase font-sans font-semibold transition-colors">
+                Dance Floor
+              </span>
+            </div>
+
+            {/* Beer Pong */}
+            <div className="relative border border-neon-cyan/20 hover:border-neon-cyan/50 flex items-end justify-start p-8 transition-all group cursor-pointer overflow-hidden min-h-[320px] md:min-h-full">
+              <Image
+                src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/beer-pong.jpg"
+                alt="Beer Pong"
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-neon-cyan/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute top-0 left-0 w-12 h-px bg-neon-cyan/40 group-hover:bg-neon-cyan transition-colors" />
+              <div className="absolute top-0 left-0 h-12 w-px bg-neon-cyan/40 group-hover:bg-neon-cyan transition-colors" />
+              <div className="absolute bottom-0 right-0 w-12 h-px bg-neon-cyan/40 group-hover:bg-neon-cyan transition-colors" />
+              <div className="absolute bottom-0 right-0 h-12 w-px bg-neon-cyan/40 group-hover:bg-neon-cyan transition-colors" />
+              <span className="relative z-10 text-[13px] tracking-[3px] text-neon-cyan/70 group-hover:text-neon-cyan uppercase font-sans font-semibold transition-colors">
+                Beer Pong
+              </span>
+            </div>
           </div>
         </div>
       </section>
