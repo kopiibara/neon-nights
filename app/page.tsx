@@ -1,85 +1,130 @@
 "use client";
 
 import Image from "next/image";
+import { Poppins } from "next/font/google";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-poppins",
+});
 
 export default function Home() {
   return (
-    <main className="bg-background text-foreground min-h-screen font-body">
+    <main
+      className={`bg-background text-foreground min-h-screen ${poppins.variable} font-[var(--font-poppins),sans-serif]`}
+    >
       {/* Hero - Full Viewport */}
       <section className="relative flex flex-col items-center justify-center text-center min-h-screen px-6 py-24 overflow-hidden">
-        {/* Dark base with cosmic gradient */}
+        {/* Dark base */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 80% 50% at 50% 30%, rgba(241,201,50,0.15) 0%, transparent 50%), radial-gradient(ellipse 100% 100% at 50% 50%, #050510 0%, #050510 100%)",
+              "radial-gradient(ellipse 80% 50% at 50% 30%, rgba(241,201,50,0.1) 0%, transparent 50%), #050510",
           }}
         />
 
-        {/* Animated neon ambient glows */}
+        {/* Dancing orb 1 - magenta */}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="absolute w-[700px] h-[700px] pointer-events-none rounded-full"
           style={{
+            left: "-20%",
+            top: "10%",
             background:
-              "radial-gradient(ellipse 45% 35% at 50% 15%, rgba(241,201,50,0.18) 0%, transparent 55%)",
+              "radial-gradient(circle, rgba(191,3,251,0.5) 0%, transparent 60%)",
+            filter: "blur(50px)",
+            animation: "dance-orb-1 1.8s ease-in-out infinite",
           }}
         />
 
-        {/* Left magenta glow - animated */}
+        {/* Dancing orb 2 - cyan */}
         <div
           className="absolute w-[600px] h-[600px] pointer-events-none rounded-full"
           style={{
-            left: "-15%",
-            top: "30%",
+            right: "-15%",
+            top: "5%",
             background:
-              "radial-gradient(circle, rgba(191,3,251,0.3) 0%, transparent 60%)",
-            filter: "blur(40px)",
-            animation: "glow-pulse-left 4s ease-in-out infinite",
+              "radial-gradient(circle, rgba(0,242,197,0.45) 0%, transparent 60%)",
+            filter: "blur(45px)",
+            animation: "dance-orb-2 1.4s ease-in-out infinite",
           }}
         />
 
-        {/* Right magenta glow - animated */}
+        {/* Dancing orb 3 - gold */}
         <div
           className="absolute w-[500px] h-[500px] pointer-events-none rounded-full"
           style={{
-            right: "-10%",
-            top: "40%",
+            left: "30%",
+            bottom: "5%",
             background:
-              "radial-gradient(circle, rgba(191,3,251,0.25) 0%, transparent 60%)",
-            filter: "blur(50px)",
-            animation: "glow-pulse-right 5s ease-in-out infinite 1s",
+              "radial-gradient(circle, rgba(241,201,50,0.4) 0%, transparent 60%)",
+            filter: "blur(40px)",
+            animation: "dance-orb-3 2.1s ease-in-out infinite",
           }}
         />
 
-        {/* Central light beam effect - animated */}
+        {/* Dancing orb 4 - orange */}
         <div
-          className="absolute left-1/2 top-0 -translate-x-1/2 w-[500px] h-full pointer-events-none"
+          className="absolute w-[400px] h-[400px] pointer-events-none rounded-full"
           style={{
+            right: "20%",
+            bottom: "20%",
             background:
-              "linear-gradient(180deg, rgba(241,201,50,0.15) 0%, rgba(191,3,251,0.1) 40%, transparent 70%)",
-            filter: "blur(60px)",
-            animation: "glow-breathe 3s ease-in-out infinite",
+              "radial-gradient(circle, rgba(255,84,0,0.4) 0%, transparent 60%)",
+            filter: "blur(35px)",
+            animation: "dance-orb-4 1.6s ease-in-out infinite",
           }}
         />
 
-        {/* Floating gold orb - top */}
+        {/* Strobe beam 1 */}
         <div
-          className="absolute w-[300px] h-[300px] pointer-events-none rounded-full"
+          className="absolute left-1/4 top-0 w-[120px] h-full pointer-events-none"
           style={{
-            left: "50%",
-            top: "5%",
-            transform: "translateX(-50%)",
             background:
-              "radial-gradient(circle, rgba(241,201,50,0.2) 0%, transparent 60%)",
+              "linear-gradient(180deg, rgba(191,3,251,0.6) 0%, transparent 60%)",
             filter: "blur(30px)",
-            animation: "glow-float 6s ease-in-out infinite",
+            animation: "strobe-beam 0.9s steps(1) infinite",
+            transformOrigin: "top center",
+          }}
+        />
+
+        {/* Strobe beam 2 */}
+        <div
+          className="absolute left-1/2 top-0 w-[100px] h-full pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(0,242,197,0.5) 0%, transparent 55%)",
+            filter: "blur(25px)",
+            animation: "strobe-beam 0.7s steps(1) infinite 0.3s",
+            transformOrigin: "top center",
+          }}
+        />
+
+        {/* Strobe beam 3 */}
+        <div
+          className="absolute left-3/4 top-0 w-[110px] h-full pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(241,201,50,0.5) 0%, transparent 50%)",
+            filter: "blur(28px)",
+            animation: "strobe-beam 1.1s steps(1) infinite 0.6s",
+            transformOrigin: "top center",
+          }}
+        />
+
+        {/* Rapid color flash overlay - subtle strobe */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            animation: "color-flash 0.5s steps(1) infinite",
           }}
         />
 
         {/* Hero content */}
         <div className="relative z-10 max-w-4xl flex flex-col items-center">
           {/* NN Logo */}
-          <div className="relative w-24 h-24 md:w-32 md:h-32 mb-10">
+          <div className="relative w-24 h-24 md:w-32 md:h-32 mb-4">
             <Image
               src="/images/logo-gold.png"
               alt="Neon Nights Logo"
@@ -91,6 +136,23 @@ export default function Home() {
               }}
             />
           </div>
+
+          {/* Neon Nights wordmark */}
+          <p
+            className="text-sm md:text-base tracking-[6px] uppercase font-bold mb-8"
+            style={{
+              fontFamily: "var(--font-poppins), sans-serif",
+              background:
+                "linear-gradient(90deg, #f1c932, #ff5400, #bf03fb, #0df2c5, #f1c932)",
+              backgroundSize: "200% auto",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              textShadow: "none",
+              animation: "shine 3s linear infinite",
+            }}
+          >
+            Neon Nights
+          </p>
 
           {/* Open Tonight Badge */}
           <div
@@ -112,57 +174,68 @@ export default function Home() {
             </span>
           </div>
 
-          {/* Headline with Neon Glow */}
-          <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-bold leading-[1.05] tracking-tight mb-8 font-sans">
+          {/* Headline */}
+          <h1
+            className="text-5xl flex flex-col md:flex-row md:text-7xl lg:text-[5.5rem] font-black leading-[1.1] tracking-tight mb-8"
+            style={{ fontFamily: "var(--font-poppins), sans-serif" }}
+          >
             <span
-              className="block text-neon-gold"
+              className=""
               style={{
+                color: "#0df2c5",
                 textShadow:
-                  "0 0 40px rgba(241,201,50,0.4), 0 0 80px rgba(241,201,50,0.2)",
+                  "0 0 30px rgba(0,242,197,0.8), 0 0 60px rgba(0,242,197,0.4), 0 0 100px rgba(0,242,197,0.2)",
+                animation: "neon-flicker-cyan 4s infinite",
               }}
             >
-              Where The
+              Eat.
             </span>
+            &nbsp;
             <span
-              className="block text-neon-magenta"
+              className=""
               style={{
+                color: "#bf03fb",
                 textShadow:
-                  "0 0 40px rgba(191,3,251,0.5), 0 0 80px rgba(191,3,251,0.3), 0 0 120px rgba(191,3,251,0.2)",
+                  "0 0 30px rgba(191,3,251,0.8), 0 0 60px rgba(191,3,251,0.5), 0 0 100px rgba(191,3,251,0.3)",
+                animation: "neon-flicker-magenta 3.5s infinite 0.5s",
               }}
             >
-              Night Comes Alive
+              Sleep.
+            </span>
+            &nbsp;
+            <span
+              className=""
+              style={{
+                color: "#f1c932",
+                textShadow:
+                  "0 0 30px rgba(241,201,50,0.9), 0 0 60px rgba(241,201,50,0.5), 0 0 100px rgba(241,201,50,0.3)",
+                animation: "neon-flicker-gold 2.8s infinite 1s",
+              }}
+            >
+              Rave.
+            </span>
+            &nbsp;
+            <span
+              className=""
+              style={{
+                color: "#ff5400",
+                textShadow:
+                  "0 0 30px rgba(255,84,0,0.9), 0 0 60px rgba(255,84,0,0.5), 0 0 100px rgba(255,84,0,0.3)",
+                animation: "neon-flicker-orange 3.2s infinite 1.5s",
+              }}
+            >
+              Repeat.
             </span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-base md:text-lg leading-relaxed mb-12 max-w-xl mx-auto text-gray-300">
+          {/* <p className="text-base md:text-lg leading-relaxed mb-12 max-w-xl mx-auto text-gray-300">
             Experience the ultimate nightlife destination at Poblacion, Makati.
             <span className="text-neon-cyan"> World-class DJs</span>,
             <span className="text-neon-gold"> premium cocktails</span>, and an
             electric atmosphere that
             <span className="text-neon-magenta"> ignites your soul</span>.
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex gap-5 justify-center flex-wrap">
-            <button
-              className="relative bg-neon-gold text-background px-10 py-4 text-[12px] tracking-widest uppercase font-bold font-sans rounded-sm overflow-hidden group"
-              style={{
-                boxShadow: "0 0 30px rgba(241,201,50,0.3)",
-              }}
-            >
-              <span className="relative z-10">Reserve Table</span>
-              <div className="absolute inset-0 bg-gradient-to-r from-neon-orange to-neon-gold opacity-0 group-hover:opacity-100 transition-opacity" />
-            </button>
-            <button
-              className="border-2 border-neon-magenta/60 text-neon-magenta px-10 py-4 text-[12px] tracking-widest uppercase font-sans font-semibold rounded-sm hover:bg-neon-magenta/10 hover:border-neon-magenta transition-all"
-              style={{
-                boxShadow: "0 0 20px rgba(191,3,251,0.15)",
-              }}
-            >
-              View Events
-            </button>
-          </div>
+          </p> */}
         </div>
 
         {/* Scroll to explore - Bottom Left - Clickable */}
@@ -172,7 +245,7 @@ export default function Home() {
               .getElementById("experience-section")
               ?.scrollIntoView({ behavior: "smooth" });
           }}
-          className="absolute bottom-10 left-8 md:left-12 flex flex-col items-start gap-3 z-10 group cursor-pointer bg-transparent border-none"
+          className=" absolute bottom-10 left-8 md:left-12 flex flex-col items-start gap-3 z-10 group cursor-pointer bg-transparent border-none"
         >
           <p className="text-[10px] tracking-[3px] uppercase text-muted font-sans group-hover:text-neon-gold transition-colors">
             Scroll to explore
@@ -195,7 +268,209 @@ export default function Home() {
         </button>
       </section>
 
-      {/* VIDEO BACKGROUND SECTION */}
+      {/* ── PARTY CTA SECTION ── */}
+      <section className="relative py-20 px-6 overflow-hidden">
+        {/* Party background base */}
+        <div className="absolute inset-0" style={{ background: "#07071a" }} />
+
+        {/* Animated party orbs */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div
+            className="absolute w-[500px] h-[500px] rounded-full"
+            style={{
+              left: "-10%",
+              top: "-20%",
+              background:
+                "radial-gradient(circle, rgba(191,3,251,0.25) 0%, transparent 60%)",
+              filter: "blur(60px)",
+              animation: "party-orb-a 2s ease-in-out infinite",
+            }}
+          />
+          <div
+            className="absolute w-[400px] h-[400px] rounded-full"
+            style={{
+              right: "-5%",
+              top: "-10%",
+              background:
+                "radial-gradient(circle, rgba(0,242,197,0.2) 0%, transparent 60%)",
+              filter: "blur(50px)",
+              animation: "party-orb-b 1.7s ease-in-out infinite 0.4s",
+            }}
+          />
+          <div
+            className="absolute w-[600px] h-[600px] rounded-full"
+            style={{
+              left: "30%",
+              bottom: "-30%",
+              background:
+                "radial-gradient(circle, rgba(241,201,50,0.18) 0%, transparent 60%)",
+              filter: "blur(70px)",
+              animation: "party-orb-c 2.3s ease-in-out infinite 0.8s",
+            }}
+          />
+          <div
+            className="absolute w-[350px] h-[350px] rounded-full"
+            style={{
+              right: "20%",
+              bottom: "-5%",
+              background:
+                "radial-gradient(circle, rgba(255,84,0,0.22) 0%, transparent 60%)",
+              filter: "blur(45px)",
+              animation: "party-orb-a 1.9s ease-in-out infinite 1.2s",
+            }}
+          />
+
+          {/* Dot grid overlay */}
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px)",
+              backgroundSize: "30px 30px",
+            }}
+          />
+
+          {/* Scanline shimmer */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.015) 3px, rgba(255,255,255,0.015) 4px)",
+            }}
+          />
+        </div>
+
+        {/* Top border neon line */}
+        <div
+          className="absolute top-0 left-0 right-0 h-px"
+          style={{
+            background:
+              "linear-gradient(90deg, transparent, #bf03fb, #f1c932, #0df2c5, #ff5400, transparent)",
+            animation: "border-chase 2s linear infinite",
+          }}
+        />
+        <div
+          className="absolute bottom-0 left-0 right-0 h-px"
+          style={{
+            background:
+              "linear-gradient(90deg, transparent, #ff5400, #0df2c5, #f1c932, #bf03fb, transparent)",
+            animation: "border-chase 2s linear infinite reverse",
+          }}
+        />
+
+        <div className="relative z-10 max-w-5xl mx-auto text-center">
+          <p
+            className="text-[10px] tracking-[6px] uppercase font-semibold mb-3"
+            style={{
+              fontFamily: "var(--font-poppins), sans-serif",
+              color: "#0df2c5",
+              textShadow: "0 0 15px rgba(0,242,197,0.6)",
+            }}
+          >
+            Make your move
+          </p>
+          <h2
+            className="text-3xl md:text-5xl font-black mb-3"
+            style={{
+              fontFamily: "var(--font-poppins), sans-serif",
+              color: "#fff",
+              letterSpacing: "-0.02em",
+            }}
+          >
+            The night doesn&apos;t wait —{" "}
+            <span
+              style={{
+                background:
+                  "linear-gradient(90deg,#f1c932,#ff5400,#bf03fb,#0df2c5)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundSize: "200% auto",
+                animation: "shine 2.5s linear infinite",
+              }}
+            >
+              neither should you.
+            </span>
+          </h2>
+          <p
+            className="text-sm text-gray-400 mb-12"
+            style={{ fontFamily: "var(--font-poppins), sans-serif" }}
+          >
+            Reserve a table, catch the latest events, host an event, or partner
+            with us.
+          </p>
+
+          {/* 4 CTA Buttons */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+            {/* Reserve Table */}
+            <button
+              className="group relative border-2 overflow-hidden px-6 py-5 text-[11px] tracking-widest uppercase font-bold transition-all duration-300"
+              style={{
+                fontFamily: "var(--font-poppins), sans-serif",
+                borderColor: "#f1c932",
+                color: "#f1c932",
+                boxShadow:
+                  "0 0 20px rgba(241,201,50,0.2), inset 0 0 20px rgba(241,201,50,0.05)",
+              }}
+            >
+              <span className="relative z-10 group-hover:text-black transition-colors duration-300">
+                Reserve Table
+              </span>
+              <div className="absolute inset-0 bg-[#f1c932] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out" />
+            </button>
+
+            {/* View Events */}
+            <button
+              className="group relative border-2 overflow-hidden px-6 py-5 text-[11px] tracking-widest uppercase font-bold transition-all duration-300"
+              style={{
+                fontFamily: "var(--font-poppins), sans-serif",
+                borderColor: "#bf03fb",
+                color: "#bf03fb",
+                boxShadow:
+                  "0 0 20px rgba(191,3,251,0.2), inset 0 0 20px rgba(191,3,251,0.05)",
+              }}
+            >
+              <span className="relative z-10 group-hover:text-white transition-colors duration-300">
+                View Events
+              </span>
+              <div className="absolute inset-0 bg-[#bf03fb] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out" />
+            </button>
+
+            {/* Reserve for Events */}
+            <button
+              className="group relative border-2 overflow-hidden px-6 py-5 text-[11px] tracking-widest uppercase font-bold transition-all duration-300"
+              style={{
+                fontFamily: "var(--font-poppins), sans-serif",
+                borderColor: "#0df2c5",
+                color: "#0df2c5",
+                boxShadow:
+                  "0 0 20px rgba(0,242,197,0.2), inset 0 0 20px rgba(0,242,197,0.05)",
+              }}
+            >
+              <span className="relative z-10 group-hover:text-black transition-colors duration-300">
+                Reserve for Events
+              </span>
+              <div className="absolute inset-0 bg-[#0df2c5] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out" />
+            </button>
+
+            {/* Sponsorships */}
+            <button
+              className="group relative border-2 overflow-hidden px-6 py-5 text-[11px] tracking-widest uppercase font-bold transition-all duration-300"
+              style={{
+                fontFamily: "var(--font-poppins), sans-serif",
+                borderColor: "#ff5400",
+                color: "#ff5400",
+                boxShadow:
+                  "0 0 20px rgba(255,84,0,0.2), inset 0 0 20px rgba(255,84,0,0.05)",
+              }}
+            >
+              <span className="relative z-10 group-hover:text-white transition-colors duration-300">
+                Sponsorships
+              </span>
+              <div className="absolute inset-0 bg-[#ff5400] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out" />
+            </button>
+          </div>
+        </div>
+      </section>
       <section
         id="experience-section"
         className="relative min-h-[80vh] flex items-center justify-center overflow-hidden"
@@ -939,6 +1214,242 @@ export default function Home() {
           }
           100% {
             background-position: 200% center;
+          }
+        }
+
+        /* ── DANCING ORB ANIMATIONS ── */
+        @keyframes dance-orb-1 {
+          0% {
+            transform: translate(0, 0) scale(1);
+            opacity: 0.4;
+          }
+          20% {
+            transform: translate(80px, -60px) scale(1.3);
+            opacity: 0.8;
+          }
+          40% {
+            transform: translate(-40px, 80px) scale(0.9);
+            opacity: 0.3;
+          }
+          60% {
+            transform: translate(120px, 40px) scale(1.5);
+            opacity: 0.9;
+          }
+          80% {
+            transform: translate(-20px, -100px) scale(1.1);
+            opacity: 0.5;
+          }
+          100% {
+            transform: translate(0, 0) scale(1);
+            opacity: 0.4;
+          }
+        }
+        @keyframes dance-orb-2 {
+          0% {
+            transform: translate(0, 0) scale(1);
+            opacity: 0.5;
+          }
+          25% {
+            transform: translate(-90px, 50px) scale(1.4);
+            opacity: 0.2;
+          }
+          50% {
+            transform: translate(50px, -70px) scale(0.8);
+            opacity: 0.7;
+          }
+          75% {
+            transform: translate(-60px, -40px) scale(1.2);
+            opacity: 0.9;
+          }
+          100% {
+            transform: translate(0, 0) scale(1);
+            opacity: 0.5;
+          }
+        }
+        @keyframes dance-orb-3 {
+          0% {
+            transform: translate(0, 0) scale(1);
+            opacity: 0.4;
+          }
+          30% {
+            transform: translate(60px, -80px) scale(1.3);
+            opacity: 0.7;
+          }
+          60% {
+            transform: translate(-80px, 50px) scale(0.9);
+            opacity: 0.3;
+          }
+          90% {
+            transform: translate(30px, 90px) scale(1.2);
+            opacity: 0.8;
+          }
+          100% {
+            transform: translate(0, 0) scale(1);
+            opacity: 0.4;
+          }
+        }
+        @keyframes dance-orb-4 {
+          0% {
+            transform: translate(0, 0) scale(1);
+            opacity: 0.5;
+          }
+          33% {
+            transform: translate(-50px, -70px) scale(1.4);
+            opacity: 0.9;
+          }
+          66% {
+            transform: translate(70px, 60px) scale(0.8);
+            opacity: 0.3;
+          }
+          100% {
+            transform: translate(0, 0) scale(1);
+            opacity: 0.5;
+          }
+        }
+
+        /* ── STROBE BEAMS ── */
+        @keyframes strobe-beam {
+          0%,
+          10%,
+          30%,
+          50%,
+          70%,
+          90% {
+            opacity: 0;
+          }
+          5%,
+          20%,
+          40%,
+          55%,
+          75%,
+          95% {
+            opacity: 1;
+          }
+        }
+
+        /* ── COLOR FLASH ── */
+        @keyframes color-flash {
+          0% {
+            background: rgba(191, 3, 251, 0.04);
+          }
+          16% {
+            background: rgba(0, 242, 197, 0.04);
+          }
+          33% {
+            background: rgba(241, 201, 50, 0.04);
+          }
+          50% {
+            background: rgba(255, 84, 0, 0.04);
+          }
+          66% {
+            background: rgba(191, 3, 251, 0.06);
+          }
+          83% {
+            background: rgba(0, 242, 197, 0.02);
+          }
+          100% {
+            background: rgba(191, 3, 251, 0.04);
+          }
+        }
+
+        /* ── NEON TEXT FLICKERS ── */
+        @keyframes neon-flicker-cyan {
+          0%,
+          19%,
+          21%,
+          23%,
+          25%,
+          54%,
+          56%,
+          100% {
+            opacity: 1;
+          }
+          20%,
+          24%,
+          55% {
+            opacity: 0.5;
+          }
+        }
+        @keyframes neon-flicker-magenta {
+          0%,
+          18%,
+          22%,
+          60%,
+          100% {
+            opacity: 1;
+          }
+          19%,
+          21%,
+          59%,
+          61% {
+            opacity: 0.4;
+          }
+        }
+        @keyframes neon-flicker-gold {
+          0%,
+          30%,
+          33%,
+          70%,
+          100% {
+            opacity: 1;
+          }
+          31%,
+          32%,
+          71% {
+            opacity: 0.6;
+          }
+        }
+        @keyframes neon-flicker-orange {
+          0%,
+          45%,
+          47%,
+          80%,
+          100% {
+            opacity: 1;
+          }
+          46%,
+          79%,
+          81% {
+            opacity: 0.45;
+          }
+        }
+
+        /* ── PARTY SECTION ORBS ── */
+        @keyframes party-orb-a {
+          0%,
+          100% {
+            transform: translate(0, 0) scale(1);
+          }
+          50% {
+            transform: translate(60px, -40px) scale(1.2);
+          }
+        }
+        @keyframes party-orb-b {
+          0%,
+          100% {
+            transform: translate(0, 0) scale(1);
+          }
+          50% {
+            transform: translate(-50px, 50px) scale(0.85);
+          }
+        }
+        @keyframes party-orb-c {
+          0%,
+          100% {
+            transform: translate(0, 0) scale(1);
+          }
+          50% {
+            transform: translate(40px, 30px) scale(1.15);
+          }
+        }
+
+        /* ── TOP/BOTTOM BORDER CHASE ── */
+        @keyframes border-chase {
+          0% {
+            background-position: -100% 0;
+          }
+          100% {
+            background-position: 200% 0;
           }
         }
       `}</style>
