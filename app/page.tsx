@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Poppins } from "next/font/google";
+import { useMemo, useState } from "react";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -10,6 +11,33 @@ const poppins = Poppins({
 });
 
 export default function Home() {
+  const menuImages = useMemo(() => {
+    const base =
+      "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-menu";
+    // Menu #4 does not exist (skip `nn-menu-4.jpg`)
+    return [
+      `${base}.jpg`,
+      `${base}-2.jpg`,
+      `${base}-3.jpg`,
+      `${base}-5.jpg`,
+      `${base}-6.jpg`,
+      `${base}-7.jpg`,
+      `${base}-8.jpg`,
+      `${base}-9.jpg`,
+      `${base}-10.jpg`,
+      `${base}-11.jpg`,
+    ];
+  }, []);
+
+  const [menuIndex, setMenuIndex] = useState(0);
+
+  const nextMenu = () =>
+    setMenuIndex((i) => (i + 1) % Math.max(1, menuImages.length));
+  const prevMenu = () =>
+    setMenuIndex((i) =>
+      (i - 1 + Math.max(1, menuImages.length)) % Math.max(1, menuImages.length),
+    );
+
   return (
     <main
       className={`bg-background text-foreground min-h-screen ${poppins.variable} font-[var(--font-poppins),sans-serif]`}
@@ -34,7 +62,7 @@ export default function Home() {
             background:
               "radial-gradient(circle, rgba(191,3,251,0.5) 0%, transparent 60%)",
             filter: "blur(50px)",
-            animation: "dance-orb-1 1.8s ease-in-out infinite",
+            animation: "dance-orb-1 10s ease-in-out infinite",
           }}
         />
 
@@ -47,7 +75,7 @@ export default function Home() {
             background:
               "radial-gradient(circle, rgba(0,242,197,0.45) 0%, transparent 60%)",
             filter: "blur(45px)",
-            animation: "dance-orb-2 1.4s ease-in-out infinite",
+            animation: "dance-orb-2 12s ease-in-out infinite",
           }}
         />
 
@@ -60,7 +88,7 @@ export default function Home() {
             background:
               "radial-gradient(circle, rgba(241,201,50,0.4) 0%, transparent 60%)",
             filter: "blur(40px)",
-            animation: "dance-orb-3 2.1s ease-in-out infinite",
+            animation: "dance-orb-3 14s ease-in-out infinite",
           }}
         />
 
@@ -73,51 +101,54 @@ export default function Home() {
             background:
               "radial-gradient(circle, rgba(255,84,0,0.4) 0%, transparent 60%)",
             filter: "blur(35px)",
-            animation: "dance-orb-4 1.6s ease-in-out infinite",
+            animation: "dance-orb-4 16s ease-in-out infinite",
           }}
         />
 
         {/* Strobe beam 1 */}
         <div
-          className="absolute left-1/4 top-0 w-[120px] h-full pointer-events-none"
+          className="hero-beam absolute left-1/4 top-0 w-[120px] h-full pointer-events-none"
           style={{
             background:
               "linear-gradient(180deg, rgba(191,3,251,0.6) 0%, transparent 60%)",
             filter: "blur(30px)",
-            animation: "strobe-beam 0.9s steps(1) infinite",
+            animation:
+              "strobe-beam 18s ease-in-out infinite, beam-breathe 7.5s ease-in-out infinite",
             transformOrigin: "top center",
           }}
         />
 
         {/* Strobe beam 2 */}
         <div
-          className="absolute left-1/2 top-0 w-[100px] h-full pointer-events-none"
+          className="hero-beam absolute left-1/2 top-0 w-[100px] h-full pointer-events-none"
           style={{
             background:
               "linear-gradient(180deg, rgba(0,242,197,0.5) 0%, transparent 55%)",
             filter: "blur(25px)",
-            animation: "strobe-beam 0.7s steps(1) infinite 0.3s",
+            animation:
+              "strobe-beam 22s ease-in-out infinite 4s, beam-breathe 9.25s ease-in-out infinite 1.5s",
             transformOrigin: "top center",
           }}
         />
 
         {/* Strobe beam 3 */}
         <div
-          className="absolute left-3/4 top-0 w-[110px] h-full pointer-events-none"
+          className="hero-beam absolute left-3/4 top-0 w-[110px] h-full pointer-events-none"
           style={{
             background:
               "linear-gradient(180deg, rgba(241,201,50,0.5) 0%, transparent 50%)",
             filter: "blur(28px)",
-            animation: "strobe-beam 1.1s steps(1) infinite 0.6s",
+            animation:
+              "strobe-beam 26s ease-in-out infinite 8s, beam-breathe 11s ease-in-out infinite 3.25s",
             transformOrigin: "top center",
           }}
         />
 
         {/* Rapid color flash overlay - subtle strobe */}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="hero-flash absolute inset-0 pointer-events-none"
           style={{
-            animation: "color-flash 0.5s steps(1) infinite",
+            animation: "color-flash 30s ease-in-out infinite",
           }}
         />
 
@@ -166,7 +197,7 @@ export default function Home() {
               className="w-2 h-2 rounded-full bg-neon-gold"
               style={{
                 boxShadow: "0 0 10px rgba(241,201,50,0.8)",
-                animation: "pulse-dot 2s ease-in-out infinite",
+                animation: "pulse-dot 6s ease-in-out infinite",
               }}
             />
             <span className="text-[11px] tracking-[4px] text-neon-gold uppercase font-sans font-semibold">
@@ -185,7 +216,7 @@ export default function Home() {
                 color: "#0df2c5",
                 textShadow:
                   "0 0 30px rgba(0,242,197,0.8), 0 0 60px rgba(0,242,197,0.4), 0 0 100px rgba(0,242,197,0.2)",
-                animation: "neon-flicker-cyan 4s infinite",
+                animation: "neon-flicker-cyan 11s infinite",
               }}
             >
               Eat.
@@ -197,7 +228,7 @@ export default function Home() {
                 color: "#bf03fb",
                 textShadow:
                   "0 0 30px rgba(191,3,251,0.8), 0 0 60px rgba(191,3,251,0.5), 0 0 100px rgba(191,3,251,0.3)",
-                animation: "neon-flicker-magenta 3.5s infinite 0.5s",
+                animation: "neon-flicker-magenta 12s infinite 2s",
               }}
             >
               Sleep.
@@ -209,7 +240,7 @@ export default function Home() {
                 color: "#f1c932",
                 textShadow:
                   "0 0 30px rgba(241,201,50,0.9), 0 0 60px rgba(241,201,50,0.5), 0 0 100px rgba(241,201,50,0.3)",
-                animation: "neon-flicker-gold 2.8s infinite 1s",
+                animation: "neon-flicker-gold 13s infinite 3.5s",
               }}
             >
               Rave.
@@ -221,7 +252,7 @@ export default function Home() {
                 color: "#ff5400",
                 textShadow:
                   "0 0 30px rgba(255,84,0,0.9), 0 0 60px rgba(255,84,0,0.5), 0 0 100px rgba(255,84,0,0.3)",
-                animation: "neon-flicker-orange 3.2s infinite 1.5s",
+                animation: "neon-flicker-orange 14s infinite 5s",
               }}
             >
               Repeat.
@@ -242,20 +273,20 @@ export default function Home() {
         <button
           onClick={() => {
             document
-              .getElementById("experience-section")
+              .getElementById("make-your-move")
               ?.scrollIntoView({ behavior: "smooth" });
           }}
-          className=" absolute bottom-10 left-8 md:left-12 flex flex-col items-start gap-3 z-10 group cursor-pointer bg-transparent border-none"
+          className="mt-16 bottom-10 left-8 md:left-12 flex flex-col items-start gap-3 z-10 group cursor-pointer bg-transparent border-none"
         >
-          <p className="text-[10px] tracking-[3px] uppercase text-muted font-sans group-hover:text-neon-gold transition-colors">
+          <p className="text-[14px] tracking-[3px] uppercase text-muted font-sans group-hover:text-neon-gold transition-colors">
             Scroll to explore
           </p>
           <svg
-            width="12"
-            height="12"
+            width="14"
+            height="14"
             viewBox="0 0 12 12"
             fill="none"
-            className="text-muted animate-bounce group-hover:text-neon-gold transition-colors"
+            className="mx-auto text-muted animate-bounce group-hover:text-neon-gold transition-colors"
           >
             <path
               d="M6 1V11M6 11L1 6M6 11L11 6"
@@ -269,7 +300,10 @@ export default function Home() {
       </section>
 
       {/* ── PARTY CTA SECTION ── */}
-      <section className="relative py-20 px-6 overflow-hidden">
+      <section
+        id="make-your-move"
+        className="relative min-h-[90vh] py-20 px-6 overflow-hidden flex"
+      >
         {/* Party background base */}
         <div className="absolute inset-0" style={{ background: "#07071a" }} />
 
@@ -358,7 +392,7 @@ export default function Home() {
           }}
         />
 
-        <div className="relative z-10 max-w-5xl mx-auto text-center">
+        <div className="relative z-10 max-w-5xl mx-auto text-center flex flex-col justify-center flex-1">
           <p
             className="text-[10px] tracking-[6px] uppercase font-semibold mb-3"
             style={{
@@ -392,7 +426,7 @@ export default function Home() {
             </span>
           </h2>
           <p
-            className="text-sm text-gray-400 mb-12"
+            className="text-sm text-gray-400 mb-10"
             style={{ fontFamily: "var(--font-poppins), sans-serif" }}
           >
             Reserve a table, catch the latest events, host an event, or partner
@@ -400,16 +434,16 @@ export default function Home() {
           </p>
 
           {/* 4 CTA Buttons */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-4 w-full max-w-5xl mx-auto md:min-h-[44vh]">
             {/* Reserve Table */}
             <button
-              className="group relative border-2 overflow-hidden px-6 py-5 text-[11px] tracking-widest uppercase font-bold transition-all duration-300"
+              className="group relative border-2 overflow-hidden w-full h-full px-7 py-6 md:py-7 text-[13px] md:text-sm tracking-[0.2em] uppercase font-extrabold transition-all duration-300"
               style={{
                 fontFamily: "var(--font-poppins), sans-serif",
                 borderColor: "#f1c932",
                 color: "#f1c932",
                 boxShadow:
-                  "0 0 20px rgba(241,201,50,0.2), inset 0 0 20px rgba(241,201,50,0.05)",
+                  "0 0 42px rgba(241,201,50,0.45), inset 0 0 22px rgba(241,201,50,0.1)",
               }}
             >
               <span className="relative z-10 group-hover:text-black transition-colors duration-300">
@@ -420,7 +454,7 @@ export default function Home() {
 
             {/* View Events */}
             <button
-              className="group relative border-2 overflow-hidden px-6 py-5 text-[11px] tracking-widest uppercase font-bold transition-all duration-300"
+              className="group relative border-2 overflow-hidden w-full h-full px-6 py-6 md:py-7 text-[12px] md:text-sm tracking-[0.2em] uppercase font-bold transition-all duration-300"
               style={{
                 fontFamily: "var(--font-poppins), sans-serif",
                 borderColor: "#bf03fb",
@@ -437,7 +471,7 @@ export default function Home() {
 
             {/* Reserve for Events */}
             <button
-              className="group relative border-2 overflow-hidden px-6 py-5 text-[11px] tracking-widest uppercase font-bold transition-all duration-300"
+              className="group relative border-2 overflow-hidden w-full h-full px-6 py-6 md:py-7 text-[12px] md:text-sm tracking-[0.2em] uppercase font-bold transition-all duration-300"
               style={{
                 fontFamily: "var(--font-poppins), sans-serif",
                 borderColor: "#0df2c5",
@@ -454,7 +488,7 @@ export default function Home() {
 
             {/* Sponsorships */}
             <button
-              className="group relative border-2 overflow-hidden px-6 py-5 text-[11px] tracking-widest uppercase font-bold transition-all duration-300"
+              className="group relative border-2 overflow-hidden w-full h-full px-6 py-6 md:py-7 text-[12px] md:text-sm tracking-[0.2em] uppercase font-bold transition-all duration-300"
               style={{
                 fontFamily: "var(--font-poppins), sans-serif",
                 borderColor: "#ff5400",
@@ -595,7 +629,7 @@ export default function Home() {
           {
             label: "Open hours",
             value: "8PM — 6AM",
-            sub: "Wednesday to Sunday",
+            sub: "Monday to Sunday",
             accent: "neon-gold",
           },
           {
@@ -684,60 +718,138 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-
-              <button className="group relative border-2 border-neon-gold text-neon-gold px-8 py-4 text-[12px] tracking-widest uppercase font-sans font-bold overflow-hidden transition-all hover:text-background">
-                <span className="relative z-10">View all packages</span>
-                <div className="absolute inset-0 bg-neon-gold transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300" />
-              </button>
             </div>
 
             {/* VIP Visual */}
             <div className="relative">
-              <div
-                className="aspect-4/5 bg-card border border-neon-gold/20 relative overflow-hidden"
-                style={{
-                  boxShadow: "0 0 60px rgba(241,201,50,0.1)",
-                }}
-              >
-                <Image
-                  src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/drinks-menu-1.jpg"
-                  alt="Bottle Packages Menu"
-                  fill
-                  className="object-cover object-top group-hover:scale-105"
+              <div className="aspect-4/5 relative overflow-hidden">
+                {/* Glass carousel container */}
+                <div
+                  className="absolute inset-0 border border-white/10"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)",
+                    boxShadow:
+                      "0 0 70px rgba(191,3,251,0.10), 0 0 70px rgba(241,201,50,0.06)",
+                    backdropFilter: "blur(10px)",
+                  }}
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent" />
 
-                {/* Gold corner accents */}
-                <div className="absolute top-0 left-0 w-16 h-px bg-neon-gold" />
-                <div className="absolute top-0 left-0 h-16 w-px bg-neon-gold" />
-                <div className="absolute bottom-0 right-0 w-16 h-px bg-neon-gold" />
-                <div className="absolute bottom-0 right-0 h-16 w-px bg-neon-gold" />
-
-                {/* Content overlay */}
-                <div className="absolute inset-0 flex items-end p-8">
-                  <div>
-                    <p className="text-[10px] tracking-[4px] text-neon-gold uppercase font-sans mb-2">
-                      Packages starting from
-                    </p>
-                    <p className="text-4xl font-bold text-white font-sans">
-                      ₱5,199
-                    </p>
-                    <p className="text-sm text-muted mt-1">
-                      bottle + mixers + food inclusions
-                    </p>
+                {/* Cards (stacked, blurred behind) */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  {/* Prev */}
+                  <div
+                    className="absolute hidden md:block w-[78%] h-[88%] rounded-xl overflow-hidden border border-white/10"
+                    style={{
+                      transform: "translateX(-38%) scale(0.9) rotate(-6deg)",
+                      opacity: 0.5,
+                      filter: "blur(2px) saturate(0.9)",
+                      transition: "transform 450ms ease, opacity 450ms ease",
+                    }}
+                  >
+                    <Image
+                      src={
+                        menuImages[
+                          (menuIndex - 1 + menuImages.length) %
+                            menuImages.length
+                        ]
+                      }
+                      alt="Menu preview previous"
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/20" />
                   </div>
+
+                  {/* Next */}
+                  <div
+                    className="absolute hidden md:block w-[78%] h-[88%] rounded-xl overflow-hidden border border-white/10"
+                    style={{
+                      transform: "translateX(38%) scale(0.9) rotate(6deg)",
+                      opacity: 0.5,
+                      filter: "blur(2px) saturate(0.9)",
+                      transition: "transform 450ms ease, opacity 450ms ease",
+                    }}
+                  >
+                    <Image
+                      src={menuImages[(menuIndex + 1) % menuImages.length]}
+                      alt="Menu preview next"
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/20" />
+                  </div>
+
+                  {/* Current */}
+                  <div
+                    className="relative w-[86%] h-[92%] rounded-2xl overflow-hidden border"
+                    style={{
+                      borderColor: "rgba(241,201,50,0.24)",
+                      boxShadow:
+                        "0 0 90px rgba(241,201,50,0.10), 0 0 90px rgba(13,242,197,0.07)",
+                      transition: "transform 450ms ease",
+                    }}
+                  >
+                    <Image
+                      src={menuImages[menuIndex]}
+                      alt={`Menu image ${menuIndex + 1}`}
+                      fill
+                      unoptimized
+                      className="object-contain bg-black/25"
+                      sizes="(max-width: 1024px) 90vw, 520px"
+                    />
+                    <div className="absolute inset-0 pointer-events-none bg-linear-to-b from-white/0 via-white/0 to-black/30" />
+                  </div>
+                </div>
+
+                {/* Controls */}
+                <button
+                  type="button"
+                  onClick={prevMenu}
+                  aria-label="Previous menu image"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full border border-white/15 bg-black/35 hover:bg-black/55 text-white/90 transition-colors"
+                  style={{ boxShadow: "0 0 18px rgba(191,3,251,0.12)" }}
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  onClick={nextMenu}
+                  aria-label="Next menu image"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full border border-white/15 bg-black/35 hover:bg-black/55 text-white/90 transition-colors"
+                  style={{ boxShadow: "0 0 18px rgba(13,242,197,0.12)" }}
+                >
+                  →
+                </button>
+
+                {/* Dots */}
+                <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex gap-2">
+                  {menuImages.map((_, i) => {
+                    const active = i === menuIndex;
+                    return (
+                      <button
+                        key={i}
+                        type="button"
+                        aria-label={`Go to menu image ${i + 1}`}
+                        onClick={() => setMenuIndex(i)}
+                        className="h-2 w-2 rounded-full transition-all"
+                        style={{
+                          background: active
+                            ? "rgba(241,201,50,0.95)"
+                            : "rgba(255,255,255,0.35)",
+                          boxShadow: active
+                            ? "0 0 12px rgba(241,201,50,0.45)"
+                            : "none",
+                          transform: active ? "scale(1.15)" : "scale(1)",
+                        }}
+                      />
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Floating badge */}
-              <div
-                className="absolute -top-4 -right-4 bg-neon-gold text-background px-6 py-3 font-sans font-bold text-sm"
-                style={{
-                  boxShadow: "0 0 30px rgba(241,201,50,0.4)",
-                }}
-              >
-                6 PACKAGES
-              </div>
             </div>
           </div>
         </div>
@@ -1196,7 +1308,7 @@ export default function Home() {
           }
           50% {
             opacity: 0.5;
-            transform: scale(1.2);
+            transform: scale(1.12);
           }
         }
         @keyframes float {
@@ -1224,19 +1336,19 @@ export default function Home() {
             opacity: 0.4;
           }
           20% {
-            transform: translate(80px, -60px) scale(1.3);
+            transform: translate(32px, -24px) scale(1.18);
             opacity: 0.8;
           }
           40% {
-            transform: translate(-40px, 80px) scale(0.9);
+            transform: translate(-18px, 28px) scale(0.95);
             opacity: 0.3;
           }
           60% {
-            transform: translate(120px, 40px) scale(1.5);
+            transform: translate(42px, 18px) scale(1.22);
             opacity: 0.9;
           }
           80% {
-            transform: translate(-20px, -100px) scale(1.1);
+            transform: translate(-12px, -34px) scale(1.08);
             opacity: 0.5;
           }
           100% {
@@ -1250,16 +1362,16 @@ export default function Home() {
             opacity: 0.5;
           }
           25% {
-            transform: translate(-90px, 50px) scale(1.4);
-            opacity: 0.2;
+            transform: translate(-34px, 20px) scale(1.18);
+            opacity: 0.4;
           }
           50% {
-            transform: translate(50px, -70px) scale(0.8);
-            opacity: 0.7;
+            transform: translate(18px, -26px) scale(0.94);
+            opacity: 0.65;
           }
           75% {
-            transform: translate(-60px, -40px) scale(1.2);
-            opacity: 0.9;
+            transform: translate(-22px, -14px) scale(1.08);
+            opacity: 0.75;
           }
           100% {
             transform: translate(0, 0) scale(1);
@@ -1272,16 +1384,16 @@ export default function Home() {
             opacity: 0.4;
           }
           30% {
-            transform: translate(60px, -80px) scale(1.3);
-            opacity: 0.7;
+            transform: translate(22px, -28px) scale(1.16);
+            opacity: 0.65;
           }
           60% {
-            transform: translate(-80px, 50px) scale(0.9);
-            opacity: 0.3;
+            transform: translate(-28px, 18px) scale(0.95);
+            opacity: 0.35;
           }
           90% {
-            transform: translate(30px, 90px) scale(1.2);
-            opacity: 0.8;
+            transform: translate(12px, 32px) scale(1.1);
+            opacity: 0.7;
           }
           100% {
             transform: translate(0, 0) scale(1);
@@ -1294,11 +1406,11 @@ export default function Home() {
             opacity: 0.5;
           }
           33% {
-            transform: translate(-50px, -70px) scale(1.4);
+            transform: translate(-18px, -24px) scale(1.18);
             opacity: 0.9;
           }
           66% {
-            transform: translate(70px, 60px) scale(0.8);
+            transform: translate(24px, 20px) scale(0.92);
             opacity: 0.3;
           }
           100% {
@@ -1309,46 +1421,64 @@ export default function Home() {
 
         /* ── STROBE BEAMS ── */
         @keyframes strobe-beam {
-          0%,
-          10%,
-          30%,
-          50%,
-          70%,
-          90% {
-            opacity: 0;
+          0% {
+            opacity: 0.04;
           }
-          5%,
-          20%,
-          40%,
-          55%,
-          75%,
-          95% {
-            opacity: 1;
+          45% {
+            opacity: 0.08;
+          }
+          60% {
+            opacity: 0.11;
+          }
+          75% {
+            opacity: 0.07;
+          }
+          100% {
+            opacity: 0.04;
+          }
+        }
+
+        @keyframes beam-breathe {
+          0%,
+          100% {
+            transform: scaleX(0.98);
+            filter: blur(26px);
+          }
+          50% {
+            transform: scaleX(1.05);
+            filter: blur(30px);
           }
         }
 
         /* ── COLOR FLASH ── */
         @keyframes color-flash {
           0% {
-            background: rgba(191, 3, 251, 0.04);
+            background: rgba(191, 3, 251, 0.01);
           }
           16% {
-            background: rgba(0, 242, 197, 0.04);
+            background: rgba(0, 242, 197, 0.01);
           }
           33% {
-            background: rgba(241, 201, 50, 0.04);
+            background: rgba(241, 201, 50, 0.01);
           }
           50% {
-            background: rgba(255, 84, 0, 0.04);
+            background: rgba(255, 84, 0, 0.01);
           }
           66% {
-            background: rgba(191, 3, 251, 0.06);
+            background: rgba(191, 3, 251, 0.015);
           }
           83% {
-            background: rgba(0, 242, 197, 0.02);
+            background: rgba(0, 242, 197, 0.008);
           }
           100% {
-            background: rgba(191, 3, 251, 0.04);
+            background: rgba(191, 3, 251, 0.01);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .hero-beam,
+          .hero-flash {
+            animation: none !important;
           }
         }
 
@@ -1498,6 +1628,8 @@ export default function Home() {
           Chat with us
         </span>
       </button>
+
+      
     </main>
   );
 }
