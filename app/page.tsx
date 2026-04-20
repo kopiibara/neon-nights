@@ -13,6 +13,12 @@ const poppins = Poppins({
 const brandLogoUrl =
   "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/N%20logo.png";
 
+const floorPlanReservationUrl =
+  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/floor-plan-reservation.jpg";
+
+const reservationFormUrl =
+  "https://forms.gle/L2HAnfeNrXTKkHJn9";
+
 export default function Home() {
   const menuImages = useMemo(() => {
     const base =
@@ -176,29 +182,42 @@ export default function Home() {
           </p> */}
         </div>
 
-        {/* Scroll to explore - Bottom Left - Clickable */}
+        {/* Scroll hint — low contrast; gradient text so it reads softer than the slogan */}
         <button
+          type="button"
           onClick={() => {
             document
               .getElementById("make-your-move")
               ?.scrollIntoView({ behavior: "smooth" });
           }}
-          className="mt-16 bottom-10 left-8 md:left-12 flex flex-col items-start gap-3 z-10 group cursor-pointer bg-transparent border-none"
+          className="mt-16 bottom-10 left-8 md:left-12 z-10 flex flex-col items-start gap-2 border-none bg-transparent opacity-[0.58] transition-opacity duration-500 hover:opacity-[0.88] focus-visible:opacity-100 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-neon-gold/40"
+          aria-label="Scroll to next section"
         >
-          <p className="text-[14px] tracking-[3px] uppercase text-muted font-sans group-hover:text-neon-gold transition-colors">
+          <p
+            className="whitespace-nowrap text-left text-[9px] font-sans font-medium uppercase tracking-[0.32em] text-muted/90 md:text-[10px] md:tracking-[0.36em]"
+            style={{
+              /* Left→right: barely softer start, full phrase stays readable (no transparent end) */
+              backgroundImage:
+                "linear-gradient(90deg, rgba(168,168,198,0.92) 0%, rgba(130,130,165,0.78) 45%, rgba(118,118,155,0.72) 100%)",
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              color: "transparent",
+            }}
+          >
             Scroll to explore
           </p>
           <svg
-            width="14"
-            height="14"
+            width="12"
+            height="12"
             viewBox="0 0 12 12"
             fill="none"
-            className="mx-auto text-muted animate-bounce group-hover:text-neon-gold transition-colors"
+            className="self-center text-muted/55"
+            aria-hidden
           >
             <path
               d="M6 1V11M6 11L1 6M6 11L11 6"
               stroke="currentColor"
-              strokeWidth="1.5"
+              strokeWidth="1.35"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -343,8 +362,11 @@ export default function Home() {
           {/* 4 CTA Buttons */}
           <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-4 w-full max-w-5xl mx-auto md:min-h-[44vh]">
             {/* Reserve Table */}
-            <button
-              className="group relative border-2 overflow-hidden w-full h-full px-7 py-6 md:py-7 text-[13px] md:text-sm tracking-[0.2em] uppercase font-extrabold transition-all duration-300"
+            <a
+              href={reservationFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative flex w-full items-center justify-center overflow-hidden border-2 px-7 py-6 text-center text-[13px] font-extrabold uppercase tracking-[0.2em] transition-all duration-300 md:py-7 md:text-sm"
               style={{
                 fontFamily: "var(--font-poppins), sans-serif",
                 borderColor: "#f1c932",
@@ -353,15 +375,22 @@ export default function Home() {
                   "0 0 42px rgba(241,201,50,0.45), inset 0 0 22px rgba(241,201,50,0.1)",
               }}
             >
-              <span className="relative z-10 group-hover:text-black transition-colors duration-300">
+              <span className="relative z-10 transition-colors duration-300 group-hover:text-black">
                 Reserve Table
               </span>
-              <div className="absolute inset-0 bg-[#f1c932] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out" />
-            </button>
+              <div className="absolute inset-0 -translate-x-full transform bg-[#f1c932] transition-transform duration-500 ease-out group-hover:translate-x-0" />
+            </a>
 
-            {/* View Events */}
+            {/* View Events → Upcoming events */}
             <button
-              className="group relative border-2 overflow-hidden w-full h-full px-6 py-6 md:py-7 text-[12px] md:text-sm tracking-[0.2em] uppercase font-bold transition-all duration-300"
+              type="button"
+              aria-label="View upcoming events"
+              onClick={() => {
+                document
+                  .getElementById("events")
+                  ?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="group relative w-full overflow-hidden border-2 px-6 py-6 text-[12px] font-bold uppercase tracking-[0.2em] transition-all duration-300 md:h-full md:py-7 md:text-sm"
               style={{
                 fontFamily: "var(--font-poppins), sans-serif",
                 borderColor: "#bf03fb",
@@ -370,10 +399,10 @@ export default function Home() {
                   "0 0 20px rgba(191,3,251,0.2), inset 0 0 20px rgba(191,3,251,0.05)",
               }}
             >
-              <span className="relative z-10 group-hover:text-white transition-colors duration-300">
+              <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
                 View Events
               </span>
-              <div className="absolute inset-0 bg-[#bf03fb] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out" />
+              <div className="absolute inset-0 -translate-x-full transform bg-[#bf03fb] transition-transform duration-500 ease-out group-hover:translate-x-0" />
             </button>
 
             {/* Reserve for Events */}
@@ -758,6 +787,174 @@ export default function Home() {
               </div>
 
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Floor plan & reservations */}
+      <section
+        id="floor-plan"
+        className="relative border-b border-neon-gold/10 bg-card/25 px-6 py-24 md:px-10"
+      >
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 50% 40% at 50% 0%, rgba(241,201,50,0.07) 0%, transparent 55%), radial-gradient(ellipse 40% 50% at 100% 100%, rgba(13,242,197,0.05) 0%, transparent 45%)",
+          }}
+        />
+
+        <div className="relative z-10 mx-auto max-w-6xl">
+          <div className="mb-2 h-px w-20 bg-gradient-to-r from-neon-gold via-neon-orange to-neon-magenta" />
+          <p className="mb-3 font-sans text-[11px] font-semibold uppercase tracking-[5px] text-neon-gold">
+            Plan your table
+          </p>
+          <h2 className="mb-4 font-sans text-3xl font-bold text-white md:text-5xl">
+            Floor plan &amp; reservation details
+          </h2>
+          <p className="mb-10 max-w-3xl text-sm leading-relaxed text-muted md:text-base">
+            Explore the layout of Neon Nights — dance floor, DJ booth, lounge
+            couches, games, and bar — then match your crew size to the right
+            spot. All minimums and capacities on the chart are in{" "}
+            <strong className="text-card-foreground">Philippine Pesos (PHP)</strong>
+            ; confirm the latest rates when you book.
+          </p>
+
+          <div className="relative mb-14 overflow-hidden rounded-2xl border border-neon-gold/25 bg-black/40 shadow-[0_0_60px_rgba(241,201,50,0.08),0_0_80px_rgba(13,242,197,0.05)]">
+            <Image
+              src={floorPlanReservationUrl}
+              alt="Neon Nights Makati — floor plan map with table codes (T1–T26), bar stools (B1–B13), billiard and beer pong areas, and reservation pricing"
+              width={2400}
+              height={1350}
+              className="h-auto w-full"
+              sizes="(max-width: 768px) 100vw, 1152px"
+            />
+            <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/5" />
+          </div>
+
+          <div className="mb-12 grid gap-10 md:grid-cols-2">
+            <div>
+              <h3 className="mb-4 font-sans text-lg font-semibold text-neon-cyan">
+                Reading the map
+              </h3>
+              <ul className="space-y-3 text-[14px] leading-relaxed text-muted">
+                <li className="flex gap-3">
+                  <span
+                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-cyan"
+                    style={{ boxShadow: "0 0 10px rgba(13,242,197,0.7)" }}
+                  />
+                  <span>
+                    <strong className="text-card-foreground">Dance floor &amp; DJ booth</strong>{" "}
+                    sit at the heart of the room — lounge tables{" "}
+                    <strong className="text-card-foreground">T1–T26</strong> curve around
+                    them and continue along the perimeter walls for a full view of
+                    the night.
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span
+                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-gold"
+                    style={{ boxShadow: "0 0 10px rgba(241,201,50,0.7)" }}
+                  />
+                  <span>
+                    <strong className="text-card-foreground">Bar &amp; cocktail seating</strong>{" "}
+                    uses stool codes like{" "}
+                    <strong className="text-card-foreground">B1–B13</strong> along the bar
+                    rails — ideal for walk-up drinks and lighter stays.
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span
+                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-magenta"
+                    style={{ boxShadow: "0 0 10px rgba(191,3,251,0.7)" }}
+                  />
+                  <span>
+                    <strong className="text-card-foreground">Billiard, beer pong &amp; shisha</strong>{" "}
+                    zones are marked on the left and lower plan — perfect add-ons
+                    before you hit the floor or between DJ sets.
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white/40" />
+                  <span>
+                    <strong className="text-card-foreground">Entrance, stairs, restrooms &amp; storage</strong>{" "}
+                    are labeled for orientation; staff can help you pick the best
+                    route for bottle service and large groups.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="mb-4 font-sans text-lg font-semibold text-neon-gold">
+                Reservation snapshot
+              </h3>
+              <ul className="space-y-3 text-[14px] leading-relaxed text-muted">
+                <li className="flex gap-3">
+                  <span className="font-sans text-neon-gold">●</span>
+                  <span>
+                    <strong className="text-card-foreground">Table couches:</strong>{" "}
+                    mix of 5–7 guest booths and linked{" "}
+                    <strong className="text-card-foreground">12 PAX</strong> combinations
+                    (e.g. paired tables) with tiered minimums from PHP 5,000 up to
+                    PHP 15,000 on the chart — match the code on the map to the list.
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="font-sans text-neon-gold">●</span>
+                  <span>
+                    <strong className="text-card-foreground">Billiard &amp; beer pong:</strong>{" "}
+                    smaller 2 PAX billiard slots, mid-size groups, and large
+                    combined beer-pong blocks — each block shows PAX and minimum on
+                    the graphic.
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="font-sans text-neon-gold">●</span>
+                  <span>
+                    <strong className="text-card-foreground">Cocktail tables &amp; bar chairs:</strong>{" "}
+                    cocktail tables for up to ~4 guests (per-chart minimum); bar
+                    chairs as marked with{" "}
+                    <strong className="text-card-foreground">no consumable minimum</strong>{" "}
+                    on the plan.
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="font-sans text-neon-gold">●</span>
+                  <span>
+                    <strong className="text-card-foreground">Hours on plan:</strong> Monday–Sunday,{" "}
+                    <strong className="text-card-foreground">8:00 PM – 6:00 AM</strong> next
+                    day — same night-owl window as the rest of the site.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="flex flex-col items-start justify-between gap-6 border-t border-white/10 pt-10 md:flex-row md:items-center">
+            <div className="text-[13px] leading-relaxed text-muted">
+              <p className="mb-1 font-sans text-[11px] uppercase tracking-[3px] text-neon-gold/80">
+                Bookings &amp; inquiries
+              </p>
+              <a
+                href="tel:+639566186896"
+                className="font-sans text-lg font-semibold text-neon-gold transition-colors hover:text-neon-orange"
+              >
+                +639 566 186 896
+              </a>
+              <p className="mt-2 max-w-md text-[12px] text-muted-foreground">
+                5021 P. Burgos St., Brgy. Poblacion, Makati City — same number for
+                table holds, packages, and general questions.
+              </p>
+            </div>
+            <a
+              href={reservationFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center justify-center border border-neon-gold/50 bg-neon-gold/10 px-8 py-3 font-sans text-[12px] font-semibold uppercase tracking-[0.2em] text-neon-gold transition-colors hover:border-neon-gold hover:bg-neon-gold/20"
+            >
+              Reserve a table
+            </a>
           </div>
         </div>
       </section>
@@ -1193,11 +1390,17 @@ export default function Home() {
                 <li className="flex items-start gap-3">
                   <span className="text-neon-magenta mt-1">✓</span>
                   <span>
-                    Birthdays, reunions, or a bigger crew? Reserve a table so you
-                    have a home base — use{" "}
-                    <strong className="text-card-foreground">Reserve a table</strong>{" "}
-                    below or message us and we&apos;ll help you choose the right
-                    spot.
+                    Birthdays, reunions, or a bigger crew?{" "}
+                    <a
+                      href={reservationFormUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-card-foreground underline decoration-neon-magenta/35 underline-offset-2 transition-colors hover:text-neon-gold"
+                    >
+                      Reserve a table
+                    </a>{" "}
+                    via our form (opens in a new tab) so you have a home base — or
+                    message us and we&apos;ll help you choose the right spot.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
@@ -1267,15 +1470,18 @@ export default function Home() {
             should you.
           </p>
           <div className="flex gap-5 justify-center flex-wrap">
-            <button
-              className="relative bg-neon-gold text-background px-12 py-5 text-[13px] tracking-widest uppercase font-bold font-sans overflow-hidden group"
+            <a
+              href={reservationFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative inline-block overflow-hidden bg-neon-gold px-12 py-5 font-sans text-[13px] font-bold uppercase tracking-widest text-background"
               style={{
                 boxShadow: "0 0 40px rgba(241,201,50,0.3)",
               }}
             >
               <span className="relative z-10">Reserve a table</span>
-              <div className="absolute inset-0 bg-gradient-to-r from-neon-orange to-neon-magenta opacity-0 group-hover:opacity-100 transition-opacity" />
-            </button>
+              <div className="absolute inset-0 bg-gradient-to-r from-neon-orange to-neon-magenta opacity-0 transition-opacity group-hover:opacity-100" />
+            </a>
             <button className="border-2 border-neon-gold/50 text-neon-gold px-12 py-5 text-[13px] tracking-widest uppercase hover:bg-neon-gold/10 hover:border-neon-gold transition-all font-sans font-medium">
               Contact us
             </button>
@@ -1287,7 +1493,7 @@ export default function Home() {
               href="tel:+639566186896"
               className="hover:text-neon-gold transition-colors"
             >
-              +63 956 618 6896
+              +639 566 186 896
             </a>
             <span className="hidden md:block text-neon-gold/30">|</span>
             <a
