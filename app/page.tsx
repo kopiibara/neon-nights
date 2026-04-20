@@ -1482,9 +1482,14 @@ export default function Home() {
               <span className="relative z-10">Reserve a table</span>
               <div className="absolute inset-0 bg-gradient-to-r from-neon-orange to-neon-magenta opacity-0 transition-opacity group-hover:opacity-100" />
             </a>
-            <button className="border-2 border-neon-gold/50 text-neon-gold px-12 py-5 text-[13px] tracking-widest uppercase hover:bg-neon-gold/10 hover:border-neon-gold transition-all font-sans font-medium">
+            <a
+              href="https://wa.me/message/6BZOPGTKH55YA1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-2 border-neon-gold/50 text-neon-gold px-12 py-5 text-[13px] tracking-widest uppercase hover:bg-neon-gold/10 hover:border-neon-gold transition-all font-sans font-medium"
+            >
               Contact us
-            </button>
+            </a>
           </div>
 
           {/* Contact info */}
