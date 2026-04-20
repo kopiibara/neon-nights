@@ -1509,7 +1509,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="px-6 md:px-10 py-10 flex flex-col md:flex-row items-center justify-between gap-6 border-t border-neon-gold/20 bg-card/30">
+      <footer className="relative px-6 md:px-10 py-10 flex flex-col md:flex-row items-center justify-between gap-6 border-t border-neon-gold/20 bg-card/30">
         <div className="flex items-center gap-4">
           <Image
             src={brandLogoUrl}
@@ -1523,7 +1523,7 @@ export default function Home() {
             © 2024 Neon Nights. All rights reserved.
           </p>
         </div>
-        <div className="flex gap-8">
+        <div className="flex justify-center gap-8 md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
           {[
             {
               name: "Instagram",
@@ -1541,6 +1541,8 @@ export default function Home() {
             <a
               key={s.name}
               href={s.link}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-[11px] tracking-widest uppercase text-muted hover:text-neon-gold transition-colors font-sans"
             >
               {s.name}
