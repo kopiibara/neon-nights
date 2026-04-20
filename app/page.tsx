@@ -10,6 +10,9 @@ const poppins = Poppins({
   variable: "--font-poppins",
 });
 
+const brandLogoUrl =
+  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/N%20logo.png";
+
 export default function Home() {
   const menuImages = useMemo(() => {
     const base =
@@ -53,146 +56,41 @@ export default function Home() {
           }}
         />
 
-        {/* Dancing orb 1 - magenta */}
+        {/* Soft static wash (replaces multiple animated side orbs for lighter paint) */}
         <div
-          className="absolute w-[700px] h-[700px] pointer-events-none rounded-full"
+          className="absolute w-[min(90vw,720px)] aspect-square pointer-events-none rounded-full left-1/2 top-[18%] -translate-x-1/2"
           style={{
-            left: "-20%",
-            top: "10%",
             background:
-              "radial-gradient(circle, rgba(191,3,251,0.5) 0%, transparent 60%)",
-            filter: "blur(50px)",
-            animation: "dance-orb-1 10s ease-in-out infinite",
+              "radial-gradient(circle, rgba(241,201,50,0.12) 0%, rgba(191,3,251,0.08) 35%, transparent 65%)",
+            filter: "blur(48px)",
           }}
         />
 
-        {/* Dancing orb 2 - cyan */}
+        {/* Single centered vertical beam — static (no strobe / breathe) */}
         <div
-          className="absolute w-[600px] h-[600px] pointer-events-none rounded-full"
-          style={{
-            right: "-15%",
-            top: "5%",
-            background:
-              "radial-gradient(circle, rgba(0,242,197,0.45) 0%, transparent 60%)",
-            filter: "blur(45px)",
-            animation: "dance-orb-2 12s ease-in-out infinite",
-          }}
-        />
-
-        {/* Dancing orb 3 - gold */}
-        <div
-          className="absolute w-[500px] h-[500px] pointer-events-none rounded-full"
-          style={{
-            left: "30%",
-            bottom: "5%",
-            background:
-              "radial-gradient(circle, rgba(241,201,50,0.4) 0%, transparent 60%)",
-            filter: "blur(40px)",
-            animation: "dance-orb-3 14s ease-in-out infinite",
-          }}
-        />
-
-        {/* Dancing orb 4 - orange */}
-        <div
-          className="absolute w-[400px] h-[400px] pointer-events-none rounded-full"
-          style={{
-            right: "20%",
-            bottom: "20%",
-            background:
-              "radial-gradient(circle, rgba(255,84,0,0.4) 0%, transparent 60%)",
-            filter: "blur(35px)",
-            animation: "dance-orb-4 16s ease-in-out infinite",
-          }}
-        />
-
-        {/* Strobe beam 1 */}
-        <div
-          className="hero-beam absolute left-1/4 top-0 w-[140px] md:w-[170px] h-full pointer-events-none"
+          className="hero-beam absolute left-1/2 top-0 h-full w-[100px] md:w-[130px] pointer-events-none -translate-x-1/2"
           style={{
             background:
-              "linear-gradient(180deg, rgba(191,3,251,0.95) 0%, rgba(191,3,251,0.12) 55%, transparent 75%)",
-            filter: "blur(30px)",
-            opacity: 0.9,
+              "linear-gradient(180deg, rgba(0,242,197,0.42) 0%, rgba(191,3,251,0.18) 38%, rgba(241,201,50,0.1) 58%, transparent 78%)",
+            filter: "blur(22px)",
+            opacity: 0.72,
             mixBlendMode: "screen",
-            boxShadow: "0 0 80px rgba(191,3,251,0.28)",
-            animation:
-              "strobe-beam 18s ease-in-out infinite, beam-breathe 7.5s ease-in-out infinite",
             transformOrigin: "top center",
-          }}
-        />
-
-        {/* Strobe beam 2 */}
-        <div
-          className="hero-beam absolute left-1/2 top-0 w-[125px] md:w-[155px] h-full pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(0,242,197,0.9) 0%, rgba(0,242,197,0.12) 55%, transparent 75%)",
-            filter: "blur(25px)",
-            opacity: 0.85,
-            mixBlendMode: "screen",
-            boxShadow: "0 0 80px rgba(0,242,197,0.22)",
-            animation:
-              "strobe-beam 22s ease-in-out infinite 4s, beam-breathe 9.25s ease-in-out infinite 1.5s",
-            transformOrigin: "top center",
-          }}
-        />
-
-        {/* Strobe beam 3 */}
-        <div
-          className="hero-beam absolute left-3/4 top-0 w-[135px] md:w-[165px] h-full pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(241,201,50,0.9) 0%, rgba(241,201,50,0.12) 55%, transparent 75%)",
-            filter: "blur(28px)",
-            opacity: 0.85,
-            mixBlendMode: "screen",
-            boxShadow: "0 0 85px rgba(241,201,50,0.2)",
-            animation:
-              "strobe-beam 26s ease-in-out infinite 8s, beam-breathe 11s ease-in-out infinite 3.25s",
-            transformOrigin: "top center",
-          }}
-        />
-
-        {/* Rapid color flash overlay - subtle strobe */}
-        <div
-          className="hero-flash absolute inset-0 pointer-events-none"
-          style={{
-            animation: "color-flash 30s ease-in-out infinite",
           }}
         />
 
         {/* Hero content */}
         <div className="relative z-10 max-w-4xl flex flex-col items-center">
-          {/* NN Logo */}
-          <div className="relative w-24 h-24 md:w-32 md:h-32 mb-4">
-            <Image
-              src="/images/logo-gold.png"
-              alt="Neon Nights Logo"
-              fill
-              className="object-contain"
-              style={{
-                filter:
-                  "brightness(0) saturate(100%) invert(74%) sepia(58%) saturate(600%) hue-rotate(5deg) brightness(95%)",
-              }}
-            />
-          </div>
-
-          {/* Neon Nights wordmark */}
-          <p
-            className="text-sm md:text-base tracking-[6px] uppercase font-bold mb-8"
-            style={{
-              fontFamily: "var(--font-poppins), sans-serif",
-              background:
-                "linear-gradient(90deg, #f1c932, #ff5400, #bf03fb, #0df2c5, #f1c932)",
-              backgroundSize: "200% auto",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              textShadow: "none",
-              animation: "shine 3s linear infinite",
-            }}
-          >
-            Neon Nights
-          </p>
+          {/* Brand lockup — width capped; height follows cropped asset */}
+          <Image
+            src={brandLogoUrl}
+            alt="Neon Nights"
+            width={800}
+            height={200}
+            className="mx-auto mb-8 h-auto w-[min(64vw,200px)] max-w-full sm:w-[min(58vw,240px)] md:w-[280px]"
+            sizes="(max-width: 640px) 64vw, (max-width: 768px) 58vw, 280px"
+            priority
+          />
 
           {/* Open Tonight Badge */}
           <div
@@ -225,7 +123,7 @@ export default function Home() {
                 color: "#0df2c5",
                 textShadow:
                   "0 0 30px rgba(0,242,197,0.8), 0 0 60px rgba(0,242,197,0.4), 0 0 100px rgba(0,242,197,0.2)",
-                animation: "neon-flicker-cyan 11s infinite",
+                animation: "neon-flicker-cyan 4.5s infinite",
               }}
             >
               Eat.
@@ -237,7 +135,7 @@ export default function Home() {
                 color: "#bf03fb",
                 textShadow:
                   "0 0 30px rgba(191,3,251,0.8), 0 0 60px rgba(191,3,251,0.5), 0 0 100px rgba(191,3,251,0.3)",
-                animation: "neon-flicker-magenta 12s infinite 2s",
+                animation: "neon-flicker-magenta 4.75s infinite 0.8s",
               }}
             >
               Sleep.
@@ -249,7 +147,7 @@ export default function Home() {
                 color: "#f1c932",
                 textShadow:
                   "0 0 30px rgba(241,201,50,0.9), 0 0 60px rgba(241,201,50,0.5), 0 0 100px rgba(241,201,50,0.3)",
-                animation: "neon-flicker-gold 13s infinite 3.5s",
+                animation: "neon-flicker-gold 5s infinite 1.6s",
               }}
             >
               Rave.
@@ -261,7 +159,7 @@ export default function Home() {
                 color: "#ff5400",
                 textShadow:
                   "0 0 30px rgba(255,84,0,0.9), 0 0 60px rgba(255,84,0,0.5), 0 0 100px rgba(255,84,0,0.3)",
-                animation: "neon-flicker-orange 14s infinite 5s",
+                animation: "neon-flicker-orange 5.25s infinite 2.4s",
               }}
             >
               Repeat.
@@ -954,6 +852,123 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Testimonials */}
+      <section
+        id="testimonials"
+        className="px-6 md:px-10 py-24 border-b border-neon-gold/10 relative overflow-hidden bg-card/20"
+      >
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 55% 45% at 100% 0%, rgba(13,242,197,0.07) 0%, transparent 50%), radial-gradient(ellipse 45% 45% at 0% 100%, rgba(191,3,251,0.06) 0%, transparent 50%)",
+          }}
+        />
+
+        <div className="relative z-10">
+          <div className="w-20 h-px bg-gradient-to-r from-neon-cyan via-neon-magenta to-neon-gold mb-6" />
+          <p className="text-[11px] tracking-[5px] text-neon-cyan uppercase mb-3 font-sans font-semibold">
+            Voices from the floor
+          </p>
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 font-sans">
+            What our guests are saying
+          </h2>
+          <p className="text-muted text-sm md:text-lg leading-relaxed max-w-2xl mb-14">
+            Real nights, real energy — hear from people who&apos;ve lived the
+            Neon Nights experience in Poblacion.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                quote:
+                  "Very fun here, there is a show almost every hour with so many kinds of dances ! It's the first time I see midget dancing and they were so good! Thanks to Jaja who helped us have a great time and the DJ kept playing 90s hit songs 😂 However it took a while to get the bills sorted... The food was alright!!!! The lights were great!!!!",
+                name: "Lamamao R.",
+                tag: "Guest · Sep 2025",
+                accent: "gold" as const,
+                border: "border-neon-gold/25 hover:border-neon-gold/50",
+                glow: "0 0 40px rgba(241,201,50,0.08)",
+                star: "rgba(241,201,50,0.95)",
+              },
+              {
+                quote:
+                  "They serve fast and gently and they have a good music and the dance floor it was really cool that was a good thing in neon and also the billiards table we really enjoy it!",
+                name: "Jade A.",
+                tag: "Guest · Mar 2026",
+                accent: "magenta" as const,
+                border: "border-neon-magenta/25 hover:border-neon-magenta/50",
+                glow: "0 0 40px rgba(191,3,251,0.1)",
+                star: "rgba(191,3,251,0.95)",
+              },
+              {
+                quote:
+                  `It's great to celebrate occasions at this bar. It's enjoyable to watch the amazing performances. Their servers/waiters are also impressive because of their good service. Especially their marshals, I really feel very safe. They make us feel very welcome in their club because of their care and attention to us. That's where I also met marshal decs, he is very kind and humble.`,
+                name: "Russel D.",
+                tag: "Regular · Jan 2026",
+                accent: "cyan" as const,
+                border: "border-neon-cyan/25 hover:border-neon-cyan/50",
+                glow: "0 0 40px rgba(13,242,197,0.09)",
+                star: "rgba(13,242,197,0.95)",
+              },
+            ].map((t) => (
+              <blockquote
+                key={t.name}
+                className={`relative flex flex-col bg-card/85 backdrop-blur-sm border p-8 md:p-9 transition-all ${t.border}`}
+                style={{ boxShadow: t.glow }}
+              >
+                <div
+                  className="absolute top-0 left-8 right-8 h-px opacity-70"
+                  style={{
+                    background:
+                      t.accent === "gold"
+                        ? "linear-gradient(90deg, transparent, rgba(241,201,50,0.7), transparent)"
+                        : t.accent === "magenta"
+                          ? "linear-gradient(90deg, transparent, rgba(191,3,251,0.65), transparent)"
+                          : "linear-gradient(90deg, transparent, rgba(13,242,197,0.65), transparent)",
+                  }}
+                />
+                <div className="mb-5 flex gap-1" aria-hidden>
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <span
+                      key={i}
+                      className="text-[15px] leading-none"
+                      style={{
+                        color: t.star,
+                        textShadow: `0 0 12px ${t.star}`,
+                      }}
+                    >
+                      ★
+                    </span>
+                  ))}
+                </div>
+                <p className="text-[15px] md:text-base text-card-foreground leading-relaxed mb-8 grow font-sans">
+                  &ldquo;{t.quote}&rdquo;
+                </p>
+                <footer className="border-t border-white/10 pt-6">
+                  <cite className="not-italic block text-sm font-semibold text-white font-sans tracking-tight">
+                    {t.name}
+                  </cite>
+                  <p className="mt-1 text-[11px] tracking-[2px] uppercase text-muted font-sans">
+                    {t.tag}
+                  </p>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+
+          <div className="mt-12 flex justify-end">
+            <a
+              href="https://share.google/gQ0GH6MOlNQ14Trce"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-neon-cyan/35 bg-card/90 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-neon-cyan shadow-[0_0_24px_rgba(13,242,197,0.15)] backdrop-blur-sm transition-all hover:border-neon-cyan/70 hover:text-white hover:shadow-[0_0_28px_rgba(13,242,197,0.28)] font-sans"
+            >
+              See Google Reviews
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Events */}
       <section
         id="events"
@@ -1119,65 +1134,99 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Dress Code & House Rules */}
+      {/* Night logistics — hours, tables & entry */}
       <section className="px-6 md:px-10 py-24 border-b border-neon-gold/10 relative overflow-hidden bg-card/30">
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-3 mb-6">
             <div className="w-8 h-px bg-neon-gold" />
             <p className="text-[11px] tracking-[5px] text-neon-gold uppercase font-sans font-semibold">
-              Before you arrive
+              While you&apos;re planning
             </p>
             <div className="w-8 h-px bg-neon-gold" />
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-10 font-sans">
-            Dress to impress
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-sans">
+            Hours, tables & the little things
           </h2>
+          <p className="text-muted text-sm md:text-base leading-relaxed max-w-2xl mx-auto mb-10">
+            A quick snapshot of how the night runs, how to lock in a table, and
+            what helps you get through the door without a hitch — so you can spend
+            less time wondering and more time on the floor.
+          </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
             <div className="bg-card/60 border border-neon-gold/20 p-8">
               <h3 className="text-lg font-semibold text-neon-gold mb-4 font-sans">
-                What to wear
+                When we&apos;re open & how the room builds
               </h3>
               <ul className="space-y-3 text-[14px] text-muted">
                 <li className="flex items-start gap-3">
                   <span className="text-neon-gold mt-1">✓</span>
-                  <span>Smart casual to dressy — look sharp</span>
+                  <span>
+                    Doors are <strong className="text-card-foreground">8PM — 6AM</strong>{" "}
+                    — we keep the lights low and the energy high until sunrise.
+                  </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-neon-gold mt-1">✓</span>
-                  <span>Collared shirts, blazers, stylish tops</span>
+                  <span>
+                    DJs and the dance floor usually pick up as the night goes on.
+                    Drop in early for cocktails and conversation, or arrive later
+                    when the room is full tilt.
+                  </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-neon-gold mt-1">✓</span>
-                  <span>Heels, clean sneakers, dress shoes</span>
+                  <span>
+                    Planning a long one? Grab water or a non-alcoholic option at
+                    the bar anytime — our bartenders are happy to mix something
+                    refreshing.
+                  </span>
                 </li>
               </ul>
             </div>
 
             <div className="bg-card/60 border border-neon-magenta/20 p-8">
               <h3 className="text-lg font-semibold text-neon-magenta mb-4 font-sans">
-                Leave at home
+                Tables, groups & entry
               </h3>
               <ul className="space-y-3 text-[14px] text-muted">
                 <li className="flex items-start gap-3">
-                  <span className="text-neon-magenta mt-1">✗</span>
-                  <span>Flip-flops, sandals, sportswear</span>
+                  <span className="text-neon-magenta mt-1">✓</span>
+                  <span>
+                    Birthdays, reunions, or a bigger crew? Reserve a table so you
+                    have a home base — use{" "}
+                    <strong className="text-card-foreground">Reserve a table</strong>{" "}
+                    below or message us and we&apos;ll help you choose the right
+                    spot.
+                  </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-neon-magenta mt-1">✗</span>
-                  <span>Ripped jeans, tank tops, jerseys</span>
+                  <span className="text-neon-magenta mt-1">✓</span>
+                  <span>
+                    Corporate nights, brand launches, or private blocks — tell us
+                    your headcount and vibe; we&apos;ll walk you through packages
+                    and timing.
+                  </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-neon-magenta mt-1">✗</span>
-                  <span>Caps, beanies, or hats inside the club</span>
+                  <span className="text-neon-magenta mt-1">✓</span>
+                  <span>
+                    Neon Nights is <strong className="text-card-foreground">21+</strong>.
+                    Please bring a valid government ID so we can check you in at
+                    the door.
+                  </span>
                 </li>
               </ul>
             </div>
           </div>
 
-          <p className="mt-8 text-[13px] text-muted-foreground">
-            Management reserves the right to refuse entry. 21+ only with valid
-            ID.
+          <p className="mt-8 text-[13px] text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            Find us at{" "}
+            <strong className="text-card-foreground">
+              5021 P. Burgos St., Poblacion, Makati
+            </strong>
+            . If anything about your visit is unclear, tap{" "}
+            <strong className="text-card-foreground">Contact us</strong> — we&apos;re here to help you.
           </p>
         </div>
       </section>
@@ -1256,18 +1305,14 @@ export default function Home() {
       {/* Footer */}
       <footer className="px-6 md:px-10 py-10 flex flex-col md:flex-row items-center justify-between gap-6 border-t border-neon-gold/20 bg-card/30">
         <div className="flex items-center gap-4">
-          <div className="relative w-10 h-10">
-            <Image
-              src="/images/logo-gold.png"
-              alt="Neon Nights Logo"
-              fill
-              className="object-contain"
-              style={{
-                filter:
-                  "brightness(0) saturate(100%) invert(74%) sepia(58%) saturate(600%) hue-rotate(5deg) brightness(95%)",
-              }}
-            />
-          </div>
+          <Image
+            src={brandLogoUrl}
+            alt="Neon Nights"
+            width={800}
+            height={200}
+            className="h-10 w-auto shrink-0 sm:h-11"
+            sizes="120px"
+          />
           <p className="text-[12px] text-muted-foreground">
             © 2024 Neon Nights. All rights reserved.
           </p>
@@ -1338,154 +1383,9 @@ export default function Home() {
           }
         }
 
-        /* ── DANCING ORB ANIMATIONS ── */
-        @keyframes dance-orb-1 {
-          0% {
-            transform: translate(0, 0) scale(1);
-            opacity: 0.4;
-          }
-          20% {
-            transform: translate(32px, -24px) scale(1.18);
-            opacity: 0.8;
-          }
-          40% {
-            transform: translate(-18px, 28px) scale(0.95);
-            opacity: 0.3;
-          }
-          60% {
-            transform: translate(42px, 18px) scale(1.22);
-            opacity: 0.9;
-          }
-          80% {
-            transform: translate(-12px, -34px) scale(1.08);
-            opacity: 0.5;
-          }
-          100% {
-            transform: translate(0, 0) scale(1);
-            opacity: 0.4;
-          }
-        }
-        @keyframes dance-orb-2 {
-          0% {
-            transform: translate(0, 0) scale(1);
-            opacity: 0.5;
-          }
-          25% {
-            transform: translate(-34px, 20px) scale(1.18);
-            opacity: 0.4;
-          }
-          50% {
-            transform: translate(18px, -26px) scale(0.94);
-            opacity: 0.65;
-          }
-          75% {
-            transform: translate(-22px, -14px) scale(1.08);
-            opacity: 0.75;
-          }
-          100% {
-            transform: translate(0, 0) scale(1);
-            opacity: 0.5;
-          }
-        }
-        @keyframes dance-orb-3 {
-          0% {
-            transform: translate(0, 0) scale(1);
-            opacity: 0.4;
-          }
-          30% {
-            transform: translate(22px, -28px) scale(1.16);
-            opacity: 0.65;
-          }
-          60% {
-            transform: translate(-28px, 18px) scale(0.95);
-            opacity: 0.35;
-          }
-          90% {
-            transform: translate(12px, 32px) scale(1.1);
-            opacity: 0.7;
-          }
-          100% {
-            transform: translate(0, 0) scale(1);
-            opacity: 0.4;
-          }
-        }
-        @keyframes dance-orb-4 {
-          0% {
-            transform: translate(0, 0) scale(1);
-            opacity: 0.5;
-          }
-          33% {
-            transform: translate(-18px, -24px) scale(1.18);
-            opacity: 0.9;
-          }
-          66% {
-            transform: translate(24px, 20px) scale(0.92);
-            opacity: 0.3;
-          }
-          100% {
-            transform: translate(0, 0) scale(1);
-            opacity: 0.5;
-          }
-        }
-
-        /* ── STROBE BEAMS ── */
-        @keyframes strobe-beam {
-          0% {
-            opacity: 0.12;
-          }
-          45% {
-            opacity: 0.2;
-          }
-          60% {
-            opacity: 0.28;
-          }
-          75% {
-            opacity: 0.18;
-          }
-          100% {
-            opacity: 0.12;
-          }
-        }
-
-        @keyframes beam-breathe {
-          0%,
-          100% {
-            transform: scaleX(0.96);
-          }
-          50% {
-            transform: scaleX(1.06);
-          }
-        }
-
-        /* ── COLOR FLASH ── */
-        @keyframes color-flash {
-          0% {
-            background: rgba(191, 3, 251, 0.01);
-          }
-          16% {
-            background: rgba(0, 242, 197, 0.01);
-          }
-          33% {
-            background: rgba(241, 201, 50, 0.01);
-          }
-          50% {
-            background: rgba(255, 84, 0, 0.01);
-          }
-          66% {
-            background: rgba(191, 3, 251, 0.015);
-          }
-          83% {
-            background: rgba(0, 242, 197, 0.008);
-          }
-          100% {
-            background: rgba(191, 3, 251, 0.01);
-          }
-        }
-
         @media (prefers-reduced-motion: reduce) {
-          .hero-beam,
-          .hero-flash {
-            animation: none !important;
+          .hero-beam {
+            opacity: 0.35 !important;
           }
         }
 
@@ -1592,10 +1492,9 @@ export default function Home() {
       `}</style>
 
       {/* Chat/Support Button - Fixed Bottom Right */}
-      {/* TODO: Connect to chat functionality */}
       <button
+        type="button"
         onClick={() => {
-          // Future: Open chat widget
           window.open("https://wa.me/message/6BZOPGTKH55YA1");
         }}
         className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center group transition-all duration-300 hover:scale-110"
@@ -1606,7 +1505,6 @@ export default function Home() {
         }}
         aria-label="Chat with us"
       >
-        {/* Chat Icon */}
         <svg
           width="24"
           height="24"
@@ -1630,13 +1528,11 @@ export default function Home() {
           />
         </svg>
 
-        {/* Hover tooltip */}
         <span className="absolute right-full mr-3 px-3 py-2 bg-card text-foreground text-xs font-sans rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-neon-gold/20">
           Chat with us
         </span>
       </button>
 
-      
     </main>
   );
 }
