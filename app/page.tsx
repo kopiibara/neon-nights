@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Poppins } from "next/font/google";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -43,6 +43,18 @@ export default function Home() {
   }, []);
 
   const [menuIndex, setMenuIndex] = useState(0);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+
+    const el = document.getElementById(hash.slice(1));
+    if (!el) return;
+
+    requestAnimationFrame(() => {
+      el.scrollIntoView({ behavior: "smooth" });
+    });
+  }, []);
 
   const nextMenu = () =>
     setMenuIndex((i) => (i + 1) % Math.max(1, menuImages.length));
