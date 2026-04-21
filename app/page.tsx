@@ -14,7 +14,7 @@ const brandLogoUrl =
   "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/N%20logo.png";
 
 const floorPlanReservationUrl =
-  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/floor-plan-reservation.jpg";
+  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/Neon%20Nights%20Floor%20Plan%202026.jpg";
 
 const reservationFormUrl =
   "https://forms.gle/L2HAnfeNrXTKkHJn9";
@@ -1098,6 +1098,7 @@ export default function Home() {
                   "Very fun here, there is a show almost every hour with so many kinds of dances ! It's the first time I see midget dancing and they were so good! Thanks to Jaja who helped us have a great time and the DJ kept playing 90s hit songs 😂 However it took a while to get the bills sorted... The food was alright!!!! The lights were great!!!!",
                 name: "Lamamao R.",
                 tag: "Guest · Sep 2025",
+                reviewLink: "https://share.google/W0aSfJxa4lkOQGcof",
                 accent: "gold" as const,
                 border: "border-neon-gold/25 hover:border-neon-gold/50",
                 glow: "0 0 40px rgba(241,201,50,0.08)",
@@ -1105,9 +1106,10 @@ export default function Home() {
               },
               {
                 quote:
-                  "They serve fast and gently and they have a good music and the dance floor it was really cool that was a good thing in neon and also the billiards table we really enjoy it!",
-                name: "Jade A.",
-                tag: "Guest · Mar 2026",
+                  `Our New Go-To Bar! Awesome music, super friendly staff, and plenty of space to chill or dance. Everyone in our group loved it!`,
+                name: "Ethan E.",
+                tag: "Guest · Sep 2025",
+                reviewLink: "https://share.google/v9NnIBlFMspRWuQ4q",
                 accent: "magenta" as const,
                 border: "border-neon-magenta/25 hover:border-neon-magenta/50",
                 glow: "0 0 40px rgba(191,3,251,0.1)",
@@ -1118,54 +1120,64 @@ export default function Home() {
                   `It's great to celebrate occasions at this bar. It's enjoyable to watch the amazing performances. Their servers/waiters are also impressive because of their good service. Especially their marshals, I really feel very safe. They make us feel very welcome in their club because of their care and attention to us. That's where I also met marshal decs, he is very kind and humble.`,
                 name: "Russel D.",
                 tag: "Regular · Jan 2026",
+                reviewLink: "https://share.google/AWV8Xs8sFrktoybVU",
                 accent: "cyan" as const,
                 border: "border-neon-cyan/25 hover:border-neon-cyan/50",
                 glow: "0 0 40px rgba(13,242,197,0.09)",
                 star: "rgba(13,242,197,0.95)",
               },
             ].map((t) => (
-              <blockquote
+              <a
                 key={t.name}
-                className={`relative flex flex-col bg-card/85 backdrop-blur-sm border p-8 md:p-9 transition-all ${t.border}`}
-                style={{ boxShadow: t.glow }}
+                href={t.reviewLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${t.name}'s Google review in a new tab`}
+                title="Open Google review"
+                className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
               >
-                <div
-                  className="absolute top-0 left-8 right-8 h-px opacity-70"
-                  style={{
-                    background:
-                      t.accent === "gold"
-                        ? "linear-gradient(90deg, transparent, rgba(241,201,50,0.7), transparent)"
-                        : t.accent === "magenta"
-                          ? "linear-gradient(90deg, transparent, rgba(191,3,251,0.65), transparent)"
-                          : "linear-gradient(90deg, transparent, rgba(13,242,197,0.65), transparent)",
-                  }}
-                />
-                <div className="mb-5 flex gap-1" aria-hidden>
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <span
-                      key={i}
-                      className="text-[15px] leading-none"
-                      style={{
-                        color: t.star,
-                        textShadow: `0 0 12px ${t.star}`,
-                      }}
-                    >
-                      ★
-                    </span>
-                  ))}
-                </div>
-                <p className="text-[15px] md:text-base text-card-foreground leading-relaxed mb-8 grow font-sans">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <footer className="border-t border-white/10 pt-6">
-                  <cite className="not-italic block text-sm font-semibold text-white font-sans tracking-tight">
-                    {t.name}
-                  </cite>
-                  <p className="mt-1 text-[11px] tracking-[2px] uppercase text-muted font-sans">
-                    {t.tag}
+                <blockquote
+                  className={`relative flex h-full flex-col bg-card/85 backdrop-blur-sm border p-8 md:p-9 transition-all ${t.border}`}
+                  style={{ boxShadow: t.glow }}
+                >
+                  <div
+                    className="absolute top-0 left-8 right-8 h-px opacity-70"
+                    style={{
+                      background:
+                        t.accent === "gold"
+                          ? "linear-gradient(90deg, transparent, rgba(241,201,50,0.7), transparent)"
+                          : t.accent === "magenta"
+                            ? "linear-gradient(90deg, transparent, rgba(191,3,251,0.65), transparent)"
+                            : "linear-gradient(90deg, transparent, rgba(13,242,197,0.65), transparent)",
+                    }}
+                  />
+                  <div className="mb-5 flex gap-1" aria-hidden>
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <span
+                        key={i}
+                        className="text-[15px] leading-none"
+                        style={{
+                          color: t.star,
+                          textShadow: `0 0 12px ${t.star}`,
+                        }}
+                      >
+                        ★
+                      </span>
+                    ))}
+                  </div>
+                  <p className="text-[15px] md:text-base text-card-foreground leading-relaxed mb-8 grow font-sans">
+                    &ldquo;{t.quote}&rdquo;
                   </p>
-                </footer>
-              </blockquote>
+                  <footer className="border-t border-white/10 pt-6">
+                    <cite className="not-italic block text-sm font-semibold text-white font-sans tracking-tight">
+                      {t.name}
+                    </cite>
+                    <p className="mt-1 text-[11px] tracking-[2px] uppercase text-muted font-sans">
+                      {t.tag}
+                    </p>
+                  </footer>
+                </blockquote>
+              </a>
             ))}
           </div>
 
@@ -1213,35 +1225,43 @@ export default function Home() {
               {
                 date: "Fri, Apr 15",
                 name: "NeonChella",
-                detail: "DJ EJ",
+                detail: "",
                 time: "Doors 8PM",
                 tag: "Resident DJ",
+                link: "https://www.facebook.com/neonnightsbarclub/posts/pfbid0rEBLKaKYgsF5oG5M7ircmzn4nUv16wbspZf3Nz3oKTckMqjqoqVxBcyV51BbacLol?__cft__[0]=AZbkQIuxnOA8Z61tbsOk7_KPIIoWyfSg0XJdVzYorLqxp9oGAGC3adQtuyAwDP_FnqmFnvb6Hcrh_LZHvBJ4QFb1SaLtjTFJPFk16PnYZyZdof5e8tFkC9O6E5FEHdeQ1e5rYfCpndx5DtQQrc_-HhxAbGI9IR5fjtumZS4Ac_t6rnguuem63rdEuOYQd0WZQl4&__tn__=%2CO%2CP-R",
                 tagColor:
                   "bg-neon-magenta/15 text-neon-magenta border-neon-magenta/40",
               },
             ].map((event) => (
-              <div
+              <a
                 key={event.name}
-                className="bg-card/80 backdrop-blur-sm border border-neon-gold/10 p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-neon-gold/30 transition-all group"
+                href={event.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${event.name} Facebook post in a new tab`}
+                title="Open Facebook post"
+                className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
               >
-                <div>
-                  <p className="text-[11px] tracking-[3px] text-neon-gold uppercase mb-2 font-sans font-medium">
-                    {event.date}
-                  </p>
-                  <h4 className="text-xl font-bold text-white mb-2 font-sans group-hover:text-neon-gold transition-colors">
-                    {event.name}
-                  </h4>
-                  <p className="text-[13px] text-muted mb-1">{event.detail}</p>
-                  <p className="text-[12px] text-muted-foreground">
-                    {event.time}
-                  </p>
+                <div className="bg-card/80 backdrop-blur-sm border border-neon-gold/10 p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-neon-gold/30 transition-all group cursor-pointer">
+                  <div>
+                    <p className="text-[11px] tracking-[3px] text-neon-gold uppercase mb-2 font-sans font-medium">
+                      {event.date}
+                    </p>
+                    <h4 className="text-xl font-bold text-white mb-2 font-sans group-hover:text-neon-gold transition-colors">
+                      {event.name}
+                    </h4>
+                    <p className="text-[13px] text-muted mb-1">{event.detail}</p>
+                    <p className="text-[12px] text-muted-foreground">
+                      {event.time}
+                    </p>
+                  </div>
+                  <span
+                    className={`text-[10px] tracking-widest px-5 py-2 uppercase border font-sans font-medium whitespace-nowrap ${event.tagColor}`}
+                  >
+                    {event.tag}
+                  </span>
                 </div>
-                <span
-                  className={`text-[10px] tracking-widest px-5 py-2 uppercase border font-sans font-medium whitespace-nowrap ${event.tagColor}`}
-                >
-                  {event.tag}
-                </span>
-              </div>
+              </a>
             ))}
           </div>
 
@@ -1617,14 +1637,64 @@ export default function Home() {
             {
               name: "Instagram",
               link: "https://www.instagram.com/neonnightsbarclub",
+              icon: (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4.2" />
+                  <circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none" />
+                </svg>
+              ),
             },
             {
               name: "Facebook",
               link: "https://www.facebook.com/neonnightsbarclub",
+              icon: (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5"
+                  fill="currentColor"
+                >
+                  <path d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.6 1.6-1.6h1.6V4.8c-.8-.1-1.8-.2-3-.2-2.9 0-4.9 1.8-4.9 5V11H6v3h2.9v8h4.6z" />
+                </svg>
+              ),
             },
             {
               name: "Tiktok",
               link: "https://www.tiktok.com/@neonnightsbarclub",
+              icon: (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5"
+                  fill="currentColor"
+                >
+                  <path d="M16.6 3c.5 3 2.4 4.8 5.4 5.1v3c-1.8.1-3.7-.5-5.1-1.6V16c0 3.6-2.9 6-6.4 6-3.1 0-5.5-2.5-5.5-5.6 0-3.7 3.4-6.4 7.1-5.4v3.2c-.3-.1-.6-.1-.9-.1-1.5 0-2.8 1.3-2.8 2.9 0 1.6 1.2 2.9 2.8 2.9 1.8 0 3-.9 3-3.5V3h2.4z" />
+                </svg>
+              ),
+            },
+            {
+              name: "YouTube",
+              link: "https://www.youtube.com/@neonnightsbarclub4919",
+              icon: (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5"
+                  fill="currentColor"
+                >
+                  <path d="M21.6 7.3a3 3 0 0 0-2.1-2.1C17.6 4.7 12 4.7 12 4.7s-5.6 0-7.5.5A3 3 0 0 0 2.4 7.3 31.4 31.4 0 0 0 2 12a31.4 31.4 0 0 0 .4 4.7 3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 22 12a31.4 31.4 0 0 0-.4-4.7zM10.2 14.9V9.1L15.3 12l-5.1 2.9z" />
+                </svg>
+              ),
             },
           ].map((s) => (
             <a
@@ -1632,9 +1702,12 @@ export default function Home() {
               href={s.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[11px] tracking-widest uppercase text-muted hover:text-neon-gold transition-colors font-sans"
+              aria-label={s.name}
+              title={s.name}
+              className="text-muted hover:text-neon-gold transition-colors"
             >
-              {s.name}
+              <span className="sr-only">{s.name}</span>
+              {s.icon}
             </a>
           ))}
         </div>
