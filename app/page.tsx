@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Poppins } from "next/font/google";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -23,7 +23,33 @@ const googleMapsDirectionsUrl = "https://maps.app.goo.gl/qbPydKtMWJoRpadeA";
 const googleMapsEmbedUrl =
   "https://www.google.com/maps?q=5021%20P.%20Burgos%20St.%2C%20Poblacion%2C%20Makati&z=16&output=embed";
 
+const MUSIC_SOURCE_URLS = [
+  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/Drake%20feat.%20Kyla%20%26%20Wizkid%20-%20One%20Dance%20%28JM%20Remix%29%20%28TikTok%20Version%29.mp3",
+  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/Titi%20Me%20Pregunto%20-%20Bad%20Bunny%20%28Intro%20Edit%29%20-%20DJ%20Javier%20Rios.mp3",
+  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/We%20Found%20Love%20x%20I%20Gotta%20Feeling%20%28Mashup%29.mp3",
+] as const;
+
+function shuffleInPlace<T>(items: T[]) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
 export default function Home() {
+  const musicTracks = useMemo(() => {
+    const urls = [...MUSIC_SOURCE_URLS];
+    shuffleInPlace(urls);
+    return urls;
+  }, []);
+
+  const [musicOn, setMusicOn] = useState(true);
+  const musicOnRef = useRef(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const trackIndexRef = useRef(0);
+  const musicPlayDelayRef = useRef<number | null>(null);
+
   const menuImages = useMemo(() => {
     const base =
       "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-menu";
@@ -43,6 +69,70 @@ export default function Home() {
   }, []);
 
   const [menuIndex, setMenuIndex] = useState(0);
+
+  useEffect(() => {
+    musicOnRef.current = musicOn;
+  }, [musicOn]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const audio = new Audio();
+    audio.volume = 0.3;
+    audio.preload = "auto";
+
+    trackIndexRef.current = 0;
+    audio.src = musicTracks[0] ?? "";
+
+    const onEnded = () => {
+      const nextIndex =
+        (trackIndexRef.current + 1) % Math.max(1, musicTracks.length);
+      trackIndexRef.current = nextIndex;
+      audio.src = musicTracks[nextIndex] ?? "";
+      if (musicOnRef.current) {
+        void audio.play().catch(() => {
+          setMusicOn(false);
+        });
+      }
+    };
+
+    audio.addEventListener("ended", onEnded);
+    audioRef.current = audio;
+
+    return () => {
+      audio.removeEventListener("ended", onEnded);
+      audio.pause();
+      audioRef.current = null;
+    };
+  }, [musicTracks]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (!musicOn) {
+      if (musicPlayDelayRef.current) {
+        clearTimeout(musicPlayDelayRef.current);
+        musicPlayDelayRef.current = null;
+      }
+      audio.pause();
+      return;
+    }
+
+    musicPlayDelayRef.current = window.setTimeout(() => {
+      musicPlayDelayRef.current = null;
+      void audio.play().catch(() => {
+        setMusicOn(false);
+      });
+    }, 3000);
+
+    return () => {
+      if (musicPlayDelayRef.current) {
+        clearTimeout(musicPlayDelayRef.current);
+        musicPlayDelayRef.current = null;
+      }
+    };
+  }, [musicOn]);
 
   useEffect(() => {
     const hash = window.location.hash;
@@ -1862,6 +1952,64 @@ export default function Home() {
       `}</style>
 
       {/* Chat/Support Button - Fixed Bottom Right */}
+      <button
+        type="button"
+        onClick={() => setMusicOn((v) => !v)}
+        className={`fixed bottom-24 right-6 z-50 w-8 h-8 rounded-full flex items-center justify-center group transition-all duration-300 hover:scale-110 bg-transparent backdrop-blur-sm ${
+          musicOn
+            ? "border-2 border-neon-gold/80"
+            : "border border-white/25 hover:border-white/40"
+        }`}
+        aria-label={musicOn ? "Turn music off" : "Turn music on"}
+      >
+        {/* Speaker icon */}
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          className={
+            musicOn ? "text-neon-gold" : "text-foreground/80"
+          }
+          aria-hidden="true"
+        >
+          <path
+            d="M11 5L6 9H3V15H6L11 19V5Z"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
+            fill="none"
+          />
+          {musicOn ? (
+            <>
+              <path
+                d="M15.5 8.5C16.9 9.9 16.9 14.1 15.5 15.5"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M18 6C20.5 8.5 20.5 15.5 18 18"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </>
+          ) : (
+            <path
+              d="M20 4L4 20"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          )}
+        </svg>
+
+        <span className="absolute right-full mr-3 px-3 py-2 bg-card text-foreground text-xs font-sans rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-neon-gold/20">
+          {musicOn ? "Music: On" : "Music: Off"}
+        </span>
+      </button>
+
       <button
         type="button"
         onClick={() => {
