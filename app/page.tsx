@@ -472,7 +472,7 @@ export default function Home() {
               href={reservationFormUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative flex w-full items-center justify-center overflow-hidden border-2 px-7 py-6 text-center text-[13px] font-extrabold uppercase tracking-[0.2em] transition-all duration-300 md:py-7 md:text-sm"
+              className="group relative flex w-full items-center justify-center overflow-hidden border-2 px-7 py-6 text-center text-[18px] font-extrabold uppercase tracking-[0.2em] transition-all duration-300 md:py-7 md:text-sm"
               style={{
                 fontFamily: "var(--font-poppins), sans-serif",
                 borderColor: "#f1c932",
@@ -496,7 +496,7 @@ export default function Home() {
                   .getElementById("events")
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="group relative w-full overflow-hidden border-2 px-6 py-6 text-[12px] font-bold uppercase tracking-[0.2em] transition-all duration-300 md:h-full md:py-7 md:text-sm"
+              className="group relative w-full overflow-hidden border-2 px-6 py-6 text-[20px] font-bold uppercase tracking-[0.2em] transition-all duration-300 md:h-full md:py-7 md:text-sm"
               style={{
                 fontFamily: "var(--font-poppins), sans-serif",
                 borderColor: "#bf03fb",
@@ -513,7 +513,7 @@ export default function Home() {
 
             {/* Reserve for Events */}
             <button
-              className="group relative border-2 overflow-hidden w-full h-full px-6 py-6 md:py-7 text-[12px] md:text-sm tracking-[0.2em] uppercase font-bold transition-all duration-300"
+              className="group relative border-2 overflow-hidden w-full h-full px-6 py-6 md:py-7 text-[17px] md:text-sm tracking-[0.2em] uppercase font-bold transition-all duration-300"
               style={{
                 fontFamily: "var(--font-poppins), sans-serif",
                 borderColor: "#0df2c5",
@@ -530,7 +530,7 @@ export default function Home() {
 
             {/* Sponsorships */}
             <button
-              className="group relative border-2 overflow-hidden w-full h-full px-6 py-6 md:py-7 text-[12px] md:text-sm tracking-[0.2em] uppercase font-bold transition-all duration-300"
+              className="group relative border-2 overflow-hidden w-full h-full px-6 py-6 md:py-7 text-[20px] md:text-sm tracking-[0.2em] uppercase font-bold transition-all duration-300"
               style={{
                 fontFamily: "var(--font-poppins), sans-serif",
                 borderColor: "#ff5400",
