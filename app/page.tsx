@@ -1319,33 +1319,48 @@ export default function Home() {
             Our events sell out fast. Get on the list early and secure your spot
             for the hottest nights in Poblacion.
           </p>
-          <div className="grid grid-cols-3 gap-3">
-  <a
-    href="https://www.facebook.com/share/p/1NVoMvCMbR/"
-    target="_blank"
-    className="block group ..."
-  >
-    <div
-      className="relative w-full overflow-hidden border border-neon-magenta/30 group-hover:border-neon-magenta/70 transition-all"
-      style={{ aspectRatio: "3 / 4" }}
-    >
-      {/* Poster */}
-        <Image src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neonchella-poster.jpg" alt="NeonChella Poster" fill className="object-cover ... group-hover:scale-105 group-hover:transition-transform duration-300" />
-
-      {/* Dark overlay — fades in on hover */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{ background: "rgba(5,5,20,0.72)" }} />
-
-      {/* Event info — revealed on hover */}
-      <div className="absolute inset-0 z-10 flex flex-col justify-end p-4 opacity-0 group-hover:opacity-100 ...">
-        <p>Fri, Apr 17</p>
-        <h4>NeonChella</h4>
-        <p>Doors 8PM</p>
-        <span>Resident DJ</span>
-      </div>
-    </div>
-  </a>
-</div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <a
+              href="https://www.facebook.com/share/p/1NVoMvCMbR/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open NeonChella Facebook post in a new tab"
+              className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-magenta/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background group"
+            >
+              <div
+                className="relative w-full overflow-hidden border border-neon-magenta/30 group-hover:border-neon-magenta/70 transition-all"
+                style={{ aspectRatio: "3 / 4" }}
+              >
+                {/* Poster */}
+                <Image
+                  src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neonchella-poster.jpg"
+                  alt="NeonChella Poster"
+                  fill
+                  unoptimized
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                />
+                {/* Overlay — always on on mobile (no hover), hover-only on desktop */}
+                <div
+                  className="absolute inset-0 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300"
+                  style={{ background: "rgba(5,5,20,0.60)" }}
+                />
+                {/* Event info — always visible on mobile, hover-only on desktop */}
+                <div className="absolute inset-0 z-10 flex flex-col justify-end p-5 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                  <p className="text-[10px] tracking-[3px] text-neon-gold uppercase mb-1 font-sans font-medium">
+                    Fri, Apr 17
+                  </p>
+                  <h4 className="text-lg font-black text-white font-sans leading-tight">
+                    NeonChella
+                  </h4>
+                  <p className="text-[11px] text-white/60 font-sans mt-0.5">Doors 8PM</p>
+                  <span className="mt-2 self-start text-[9px] tracking-widest px-3 py-1 uppercase border font-sans font-medium bg-neon-magenta/15 text-neon-magenta border-neon-magenta/40">
+                    Resident DJ
+                  </span>
+                </div>
+              </div>
+            </a>
+          </div>
 
           {/* View all events link */}
           <div className="mt-10 text-center">
