@@ -1313,56 +1313,39 @@ export default function Home() {
             What&apos;s on
           </p>
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 font-sans">
-            Upcoming events
+            Events
           </h2>
           <p className="text-muted text-sm md:text-lg leading-relaxed max-w-xl mb-14">
             Our events sell out fast. Get on the list early and secure your spot
             for the hottest nights in Poblacion.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {[
-              {
-                date: "Fri, Apr 15",
-                name: "NeonChella",
-                detail: "",
-                time: "Doors 8PM",
-                tag: "Resident DJ",
-                link: "https://www.facebook.com/neonnightsbarclub/posts/pfbid0rEBLKaKYgsF5oG5M7ircmzn4nUv16wbspZf3Nz3oKTckMqjqoqVxBcyV51BbacLol?__cft__[0]=AZbkQIuxnOA8Z61tbsOk7_KPIIoWyfSg0XJdVzYorLqxp9oGAGC3adQtuyAwDP_FnqmFnvb6Hcrh_LZHvBJ4QFb1SaLtjTFJPFk16PnYZyZdof5e8tFkC9O6E5FEHdeQ1e5rYfCpndx5DtQQrc_-HhxAbGI9IR5fjtumZS4Ac_t6rnguuem63rdEuOYQd0WZQl4&__tn__=%2CO%2CP-R",
-                tagColor:
-                  "bg-neon-magenta/15 text-neon-magenta border-neon-magenta/40",
-              },
-            ].map((event) => (
-              <a
-                key={event.name}
-                href={event.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Open ${event.name} Facebook post in a new tab`}
-                title="Open Facebook post"
-                className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
-              >
-                <div className="bg-card/80 backdrop-blur-sm border border-neon-gold/10 p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-neon-gold/30 transition-all group cursor-pointer">
-                  <div>
-                    <p className="text-[11px] tracking-[3px] text-neon-gold uppercase mb-2 font-sans font-medium">
-                      {event.date}
-                    </p>
-                    <h4 className="text-xl font-bold text-white mb-2 font-sans group-hover:text-neon-gold transition-colors">
-                      {event.name}
-                    </h4>
-                    <p className="text-[13px] text-muted mb-1">{event.detail}</p>
-                    <p className="text-[12px] text-muted-foreground">
-                      {event.time}
-                    </p>
-                  </div>
-                  <span
-                    className={`text-[10px] tracking-widest px-5 py-2 uppercase border font-sans font-medium whitespace-nowrap ${event.tagColor}`}
-                  >
-                    {event.tag}
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
+          <div className="grid grid-cols-3 gap-3">
+  <a
+    href="https://www.facebook.com/share/p/1NVoMvCMbR/"
+    target="_blank"
+    className="block group ..."
+  >
+    <div
+      className="relative w-full overflow-hidden border border-neon-magenta/30 group-hover:border-neon-magenta/70 transition-all"
+      style={{ aspectRatio: "3 / 4" }}
+    >
+      {/* Poster */}
+        <Image src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neonchella-poster.jpg" alt="NeonChella Poster" fill className="object-cover ... group-hover:scale-105 group-hover:transition-transform duration-300" />
+
+      {/* Dark overlay — fades in on hover */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{ background: "rgba(5,5,20,0.72)" }} />
+
+      {/* Event info — revealed on hover */}
+      <div className="absolute inset-0 z-10 flex flex-col justify-end p-4 opacity-0 group-hover:opacity-100 ...">
+        <p>Fri, Apr 15</p>
+        <h4>NeonChella</h4>
+        <p>Doors 8PM</p>
+        <span>Resident DJ</span>
+      </div>
+    </div>
+  </a>
+</div>
 
           {/* View all events link */}
           <div className="mt-10 text-center">
