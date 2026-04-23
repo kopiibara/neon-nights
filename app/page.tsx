@@ -689,7 +689,7 @@ export default function Home() {
           },
           {
             label: "Reservations",
-            value: "+639 566 186 896",
+            value: "+639 566 186 896 (Whatsapp)",
             sub: "Contact us",
             accent: "neon-magenta",
           },
@@ -1050,10 +1050,12 @@ export default function Home() {
                 Bookings &amp; inquiries
               </p>
               <a
-                href="tel:+639566186896"
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-sans text-lg font-semibold text-neon-gold transition-colors hover:text-neon-orange"
               >
-                +639 566 186 896
+                +639 566 186 896 (WhatsApp)
               </a>
               <p className="mt-2 max-w-md text-[12px] text-muted-foreground">
                 5021 P. Burgos St., Brgy. Poblacion, Makati City — same number for
@@ -1684,7 +1686,7 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-r from-neon-orange to-neon-magenta opacity-0 transition-opacity group-hover:opacity-100" />
             </a>
             <a
-              href="tel:+639566186896"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="border-2 border-neon-gold/50 text-neon-gold px-12 py-5 text-[13px] tracking-widest uppercase hover:bg-neon-gold/10 hover:border-neon-gold transition-all font-sans font-medium"
@@ -1696,7 +1698,9 @@ export default function Home() {
           {/* Contact info */}
           <div className="mt-16 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 text-[13px] text-muted">
             <a
-              href="tel:+639566186896"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="hover:text-neon-gold transition-colors"
             >
               +639 566 186 896
