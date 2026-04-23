@@ -1338,7 +1338,7 @@ export default function Home() {
 
       {/* Event info — revealed on hover */}
       <div className="absolute inset-0 z-10 flex flex-col justify-end p-4 opacity-0 group-hover:opacity-100 ...">
-        <p>Fri, Apr 15</p>
+        <p>Fri, Apr 17</p>
         <h4>NeonChella</h4>
         <p>Doors 8PM</p>
         <span>Resident DJ</span>
