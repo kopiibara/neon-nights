@@ -18,6 +18,7 @@ const floorPlanReservationUrl =
 
 const reservationFormUrl =
   "https://forms.gle/L2HAnfeNrXTKkHJn9";
+const whatsappUrl = "https://wa.me/639566186896";
 
 const googleMapsDirectionsUrl = "https://maps.app.goo.gl/qbPydKtMWJoRpadeA";
 const googleMapsEmbedUrl =
@@ -512,8 +513,11 @@ export default function Home() {
             </button>
 
             {/* Reserve for Events */}
-            <button
-              className="group relative border-2 overflow-hidden w-full h-full px-6 py-6 md:py-7 text-[17px] md:text-sm tracking-[0.2em] uppercase font-bold transition-all duration-300"
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative flex w-full items-center justify-center overflow-hidden border-2 px-7 py-6 text-center text-[18px] font-extrabold uppercase tracking-[0.2em] transition-all duration-300 md:py-7 md:text-sm"
               style={{
                 fontFamily: "var(--font-poppins), sans-serif",
                 borderColor: "#0df2c5",
@@ -526,11 +530,14 @@ export default function Home() {
                 Reserve for Events
               </span>
               <div className="absolute inset-0 bg-[#0df2c5] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out" />
-            </button>
+            </a>
 
             {/* Sponsorships */}
-            <button
-              className="group relative border-2 overflow-hidden w-full h-full px-6 py-6 md:py-7 text-[20px] md:text-sm tracking-[0.2em] uppercase font-bold transition-all duration-300"
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative flex w-full items-center justify-center overflow-hidden border-2 px-7 py-6 text-center text-[18px] font-extrabold uppercase tracking-[0.2em] transition-all duration-300 md:py-7 md:text-sm"
               style={{
                 fontFamily: "var(--font-poppins), sans-serif",
                 borderColor: "#ff5400",
@@ -543,7 +550,7 @@ export default function Home() {
                 Sponsorships
               </span>
               <div className="absolute inset-0 bg-[#ff5400] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out" />
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -1677,7 +1684,7 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-r from-neon-orange to-neon-magenta opacity-0 transition-opacity group-hover:opacity-100" />
             </a>
             <a
-              href="https://wa.me/message/6BZOPGTKH55YA1"
+              href="tel:+639566186896"
               target="_blank"
               rel="noopener noreferrer"
               className="border-2 border-neon-gold/50 text-neon-gold px-12 py-5 text-[13px] tracking-widest uppercase hover:bg-neon-gold/10 hover:border-neon-gold transition-all font-sans font-medium"
@@ -2010,11 +2017,10 @@ export default function Home() {
         </span>
       </button>
 
-      <button
+      <a
         type="button"
-        onClick={() => {
-          window.open("https://wa.me/message/6BZOPGTKH55YA1");
-        }}
+        href={whatsappUrl}
+        target="_blank"
         className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center group transition-all duration-300 hover:scale-110"
         style={{
           background: "linear-gradient(135deg, #f1c932 0%, #bf03fb 100%)",
@@ -2049,7 +2055,7 @@ export default function Home() {
         <span className="absolute right-full mr-3 px-3 py-2 bg-card text-foreground text-xs font-sans rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-neon-gold/20">
           Chat with us
         </span>
-      </button>
+      </a>
 
     </main>
   );
