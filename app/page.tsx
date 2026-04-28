@@ -16,8 +16,7 @@ const brandLogoUrl =
 const floorPlanReservationUrl =
   "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/Neon%20Nights%20Floor%20Plan%202026.jpg";
 
-const reservationFormUrl =
-  "https://forms.gle/L2HAnfeNrXTKkHJn9";
+const reservationFormUrl = "https://forms.gle/L2HAnfeNrXTKkHJn9";
 const whatsappUrl = "https://wa.me/639566186896";
 
 const googleMapsDirectionsUrl = "https://maps.app.goo.gl/qbPydKtMWJoRpadeA";
@@ -150,8 +149,10 @@ export default function Home() {
   const nextMenu = () =>
     setMenuIndex((i) => (i + 1) % Math.max(1, menuImages.length));
   const prevMenu = () =>
-    setMenuIndex((i) =>
-      (i - 1 + Math.max(1, menuImages.length)) % Math.max(1, menuImages.length),
+    setMenuIndex(
+      (i) =>
+        (i - 1 + Math.max(1, menuImages.length)) %
+        Math.max(1, menuImages.length),
     );
 
   return (
@@ -898,7 +899,6 @@ export default function Home() {
                   })}
                 </div>
               </div>
-
             </div>
           </div>
         </div>
@@ -929,7 +929,9 @@ export default function Home() {
             Explore the layout of Neon Nights — dance floor, DJ booth, lounge
             couches, games, and bar — then match your crew size to the right
             spot. All minimums and capacities on the chart are in{" "}
-            <strong className="text-card-foreground">Philippine Pesos (PHP)</strong>
+            <strong className="text-card-foreground">
+              Philippine Pesos (PHP)
+            </strong>
             ; confirm the latest rates when you book.
           </p>
 
@@ -957,11 +959,13 @@ export default function Home() {
                     style={{ boxShadow: "0 0 10px rgba(13,242,197,0.7)" }}
                   />
                   <span>
-                    <strong className="text-card-foreground">Dance floor &amp; DJ booth</strong>{" "}
+                    <strong className="text-card-foreground">
+                      Dance floor &amp; DJ booth
+                    </strong>{" "}
                     sit at the heart of the room — lounge tables{" "}
-                    <strong className="text-card-foreground">T1–T26</strong> curve around
-                    them and continue along the perimeter walls for a full view of
-                    the night.
+                    <strong className="text-card-foreground">T1–T26</strong>{" "}
+                    curve around them and continue along the perimeter walls for
+                    a full view of the night.
                   </span>
                 </li>
                 <li className="flex gap-3">
@@ -970,10 +974,13 @@ export default function Home() {
                     style={{ boxShadow: "0 0 10px rgba(241,201,50,0.7)" }}
                   />
                   <span>
-                    <strong className="text-card-foreground">Bar &amp; cocktail seating</strong>{" "}
+                    <strong className="text-card-foreground">
+                      Bar &amp; cocktail seating
+                    </strong>{" "}
                     uses stool codes like{" "}
-                    <strong className="text-card-foreground">B1–B13</strong> along the bar
-                    rails — ideal for walk-up drinks and lighter stays.
+                    <strong className="text-card-foreground">B1–B13</strong>{" "}
+                    along the bar rails — ideal for walk-up drinks and lighter
+                    stays.
                   </span>
                 </li>
                 <li className="flex gap-3">
@@ -982,17 +989,21 @@ export default function Home() {
                     style={{ boxShadow: "0 0 10px rgba(191,3,251,0.7)" }}
                   />
                   <span>
-                    <strong className="text-card-foreground">Billiard, beer pong &amp; shisha</strong>{" "}
-                    zones are marked on the left and lower plan — perfect add-ons
-                    before you hit the floor or between DJ sets.
+                    <strong className="text-card-foreground">
+                      Billiard, beer pong &amp; shisha
+                    </strong>{" "}
+                    zones are marked on the left and lower plan — perfect
+                    add-ons before you hit the floor or between DJ sets.
                   </span>
                 </li>
                 <li className="flex gap-3">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white/40" />
                   <span>
-                    <strong className="text-card-foreground">Entrance, stairs, restrooms &amp; storage</strong>{" "}
-                    are labeled for orientation; staff can help you pick the best
-                    route for bottle service and large groups.
+                    <strong className="text-card-foreground">
+                      Entrance, stairs, restrooms &amp; storage
+                    </strong>{" "}
+                    are labeled for orientation; staff can help you pick the
+                    best route for bottle service and large groups.
                   </span>
                 </li>
               </ul>
@@ -1006,38 +1017,52 @@ export default function Home() {
                 <li className="flex gap-3">
                   <span className="font-sans text-neon-gold">●</span>
                   <span>
-                    <strong className="text-card-foreground">Table couches:</strong>{" "}
+                    <strong className="text-card-foreground">
+                      Table couches:
+                    </strong>{" "}
                     mix of 5–7 guest booths and linked{" "}
-                    <strong className="text-card-foreground">12 PAX</strong> combinations
-                    (e.g. paired tables) with tiered minimums from PHP 5,000 up to
-                    PHP 15,000 on the chart — match the code on the map to the list.
+                    <strong className="text-card-foreground">12 PAX</strong>{" "}
+                    combinations (e.g. paired tables) with tiered minimums from
+                    PHP 5,000 up to PHP 15,000 on the chart — match the code on
+                    the map to the list.
                   </span>
                 </li>
                 <li className="flex gap-3">
                   <span className="font-sans text-neon-gold">●</span>
                   <span>
-                    <strong className="text-card-foreground">Billiard &amp; beer pong:</strong>{" "}
+                    <strong className="text-card-foreground">
+                      Billiard &amp; beer pong:
+                    </strong>{" "}
                     smaller 2 PAX billiard slots, mid-size groups, and large
-                    combined beer-pong blocks — each block shows PAX and minimum on
-                    the graphic.
+                    combined beer-pong blocks — each block shows PAX and minimum
+                    on the graphic.
                   </span>
                 </li>
                 <li className="flex gap-3">
                   <span className="font-sans text-neon-gold">●</span>
                   <span>
-                    <strong className="text-card-foreground">Cocktail tables &amp; bar chairs:</strong>{" "}
+                    <strong className="text-card-foreground">
+                      Cocktail tables &amp; bar chairs:
+                    </strong>{" "}
                     cocktail tables for up to ~4 guests (per-chart minimum); bar
                     chairs as marked with{" "}
-                    <strong className="text-card-foreground">no consumable minimum</strong>{" "}
+                    <strong className="text-card-foreground">
+                      no consumable minimum
+                    </strong>{" "}
                     on the plan.
                   </span>
                 </li>
                 <li className="flex gap-3">
                   <span className="font-sans text-neon-gold">●</span>
                   <span>
-                    <strong className="text-card-foreground">Hours on plan:</strong> Monday–Sunday,{" "}
-                    <strong className="text-card-foreground">8:00 PM – 6:00 AM</strong> next
-                    day — same night-owl window as the rest of the site.
+                    <strong className="text-card-foreground">
+                      Hours on plan:
+                    </strong>{" "}
+                    Monday–Sunday,{" "}
+                    <strong className="text-card-foreground">
+                      8:00 PM – 6:00 AM
+                    </strong>{" "}
+                    next day — same night-owl window as the rest of the site.
                   </span>
                 </li>
               </ul>
@@ -1058,8 +1083,8 @@ export default function Home() {
                 +639 566 186 896 (WhatsApp)
               </a>
               <p className="mt-2 max-w-md text-[12px] text-muted-foreground">
-                5021 P. Burgos St., Brgy. Poblacion, Makati City — same number for
-                table holds, packages, and general questions.
+                5021 P. Burgos St., Brgy. Poblacion, Makati City — same number
+                for table holds, packages, and general questions.
               </p>
             </div>
             <a
@@ -1204,8 +1229,7 @@ export default function Home() {
                 star: "rgba(241,201,50,0.95)",
               },
               {
-                quote:
-                  `Our New Go-To Bar! Awesome music, super friendly staff, and plenty of space to chill or dance. Everyone in our group loved it!`,
+                quote: `Our New Go-To Bar! Awesome music, super friendly staff, and plenty of space to chill or dance. Everyone in our group loved it!`,
                 name: "Ethan E.",
                 tag: "Guest · Sep 2025",
                 reviewLink: "https://share.google/v9NnIBlFMspRWuQ4q",
@@ -1215,8 +1239,7 @@ export default function Home() {
                 star: "rgba(191,3,251,0.95)",
               },
               {
-                quote:
-                  `It's great to celebrate occasions at this bar. It's enjoyable to watch the amazing performances. Their servers/waiters are also impressive because of their good service. Especially their marshals, I really feel very safe. They make us feel very welcome in their club because of their care and attention to us. That's where I also met marshal decs, he is very kind and humble.`,
+                quote: `It's great to celebrate occasions at this bar. It's enjoyable to watch the amazing performances. Their servers/waiters are also impressive because of their good service. Especially their marshals, I really feel very safe. They make us feel very welcome in their club because of their care and attention to us. That's where I also met marshal decs, he is very kind and humble.`,
                 name: "Russel D.",
                 tag: "Regular · Jan 2026",
                 reviewLink: "https://share.google/AWV8Xs8sFrktoybVU",
@@ -1321,6 +1344,48 @@ export default function Home() {
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <a
+              href="https://www.facebook.com/share/p/18jYhUdW4J/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Aloha Nights Facebook post in a new tab"
+              className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-magenta/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background group"
+            >
+              <div
+                className="relative w-full overflow-hidden border border-neon-magenta/30 group-hover:border-neon-magenta/70 transition-all"
+                style={{ aspectRatio: "3 / 4" }}
+              >
+                {/* Poster */}
+                <Image
+                  src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-aloha-nights-poster.jpg"
+                  alt="Aloha Nights Poster"
+                  fill
+                  unoptimized
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                />
+                {/* Overlay — always on on mobile (no hover), hover-only on desktop */}
+                <div
+                  className="absolute inset-0 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300"
+                  style={{ background: "rgba(5,5,20,0.60)" }}
+                />
+                {/* Event info — always visible on mobile, hover-only on desktop */}
+                <div className="absolute inset-0 z-10 flex flex-col justify-end p-5 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                  <p className="text-[10px] tracking-[3px] text-neon-gold uppercase mb-1 font-sans font-medium">
+                    Fri, Mar 13
+                  </p>
+                  <h4 className="text-lg font-black text-white font-sans leading-tight">
+                    Aloha Nights
+                  </h4>
+                  <p className="text-[11px] text-white/60 font-sans mt-0.5">
+                    Doors 8PM
+                  </p>
+                  <span className="mt-2 self-start text-[9px] tracking-widest px-3 py-1 uppercase border font-sans font-medium bg-neon-magenta/15 text-neon-magenta border-neon-magenta/40">
+                    Resident DJ
+                  </span>
+                </div>
+              </div>
+            </a>
+            <a
               href="https://www.facebook.com/share/p/1NVoMvCMbR/"
               target="_blank"
               rel="noopener noreferrer"
@@ -1333,7 +1398,7 @@ export default function Home() {
               >
                 {/* Poster */}
                 <Image
-                  src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neonchella-poster.jpg"
+                  src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neonchella-poster-2.jpg"
                   alt="NeonChella Poster"
                   fill
                   unoptimized
@@ -1353,7 +1418,9 @@ export default function Home() {
                   <h4 className="text-lg font-black text-white font-sans leading-tight">
                     NeonChella
                   </h4>
-                  <p className="text-[11px] text-white/60 font-sans mt-0.5">Doors 8PM</p>
+                  <p className="text-[11px] text-white/60 font-sans mt-0.5">
+                    Doors 8PM
+                  </p>
                   <span className="mt-2 self-start text-[9px] tracking-widest px-3 py-1 uppercase border font-sans font-medium bg-neon-magenta/15 text-neon-magenta border-neon-magenta/40">
                     Resident DJ
                   </span>
@@ -1361,7 +1428,6 @@ export default function Home() {
               </div>
             </a>
           </div>
-
           {/* View all events link */}
           <div className="mt-10 text-center">
             <a
@@ -1479,8 +1545,8 @@ export default function Home() {
           </h2>
           <p className="text-muted text-sm md:text-base leading-relaxed max-w-2xl mx-auto mb-10">
             A quick snapshot of how the night runs, how to lock in a table, and
-            what helps you get through the door without a hitch — so you can spend
-            less time wondering and more time on the floor.
+            what helps you get through the door without a hitch — so you can
+            spend less time wondering and more time on the floor.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
@@ -1492,16 +1558,17 @@ export default function Home() {
                 <li className="flex items-start gap-3">
                   <span className="text-neon-gold mt-1">✓</span>
                   <span>
-                    Doors are <strong className="text-card-foreground">8PM — 6AM</strong>{" "}
+                    Doors are{" "}
+                    <strong className="text-card-foreground">8PM — 6AM</strong>{" "}
                     — we keep the lights low and the energy high until sunrise.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-neon-gold mt-1">✓</span>
                   <span>
-                    DJs and the dance floor usually pick up as the night goes on.
-                    Drop in early for cocktails and conversation, or arrive later
-                    when the room is full tilt.
+                    DJs and the dance floor usually pick up as the night goes
+                    on. Drop in early for cocktails and conversation, or arrive
+                    later when the room is full tilt.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
@@ -1532,22 +1599,23 @@ export default function Home() {
                     >
                       Reserve a table
                     </a>{" "}
-                    via our form (opens in a new tab) so you have a home base — or
-                    message us and we&apos;ll help you choose the right spot.
+                    via our form (opens in a new tab) so you have a home base —
+                    or message us and we&apos;ll help you choose the right spot.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-neon-magenta mt-1">✓</span>
                   <span>
-                    Corporate nights, brand launches, or private blocks — tell us
-                    your headcount and vibe; we&apos;ll walk you through packages
-                    and timing.
+                    Corporate nights, brand launches, or private blocks — tell
+                    us your headcount and vibe; we&apos;ll walk you through
+                    packages and timing.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-neon-magenta mt-1">✓</span>
                   <span>
-                    Neon Nights is <strong className="text-card-foreground">21+</strong>.
+                    Neon Nights is{" "}
+                    <strong className="text-card-foreground">21+</strong>.
                     Please bring a valid government ID so we can check you in at
                     the door.
                   </span>
@@ -1562,7 +1630,8 @@ export default function Home() {
               5021 P. Burgos St., Poblacion, Makati
             </strong>
             . If anything about your visit is unclear, tap{" "}
-            <strong className="text-card-foreground">Contact us</strong> — we&apos;re here to help you.
+            <strong className="text-card-foreground">Contact us</strong> —
+            we&apos;re here to help you.
           </p>
         </div>
       </section>
@@ -1586,8 +1655,9 @@ export default function Home() {
             Find Neon Nights in Poblacion
           </h2>
           <p className="text-muted text-sm md:text-lg leading-relaxed max-w-2xl mb-12">
-            We&apos;re near <span className="text-card-foreground">Kalayaan Avenue</span>{" "}
-            and <span className="text-card-foreground">Makati Avenue</span>. Tap
+            We&apos;re near{" "}
+            <span className="text-card-foreground">Kalayaan Avenue</span> and{" "}
+            <span className="text-card-foreground">Makati Avenue</span>. Tap
             below for turn-by-turn directions.
           </p>
 
@@ -1749,7 +1819,13 @@ export default function Home() {
                 >
                   <rect x="3" y="3" width="18" height="18" rx="5" />
                   <circle cx="12" cy="12" r="4.2" />
-                  <circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none" />
+                  <circle
+                    cx="17.3"
+                    cy="6.7"
+                    r="0.9"
+                    fill="currentColor"
+                    stroke="none"
+                  />
                 </svg>
               ),
             },
@@ -1977,9 +2053,7 @@ export default function Home() {
           height="16"
           viewBox="0 0 24 24"
           fill="none"
-          className={
-            musicOn ? "text-neon-gold" : "text-foreground/80"
-          }
+          className={musicOn ? "text-neon-gold" : "text-foreground/80"}
           aria-hidden="true"
         >
           <path
@@ -2058,7 +2132,6 @@ export default function Home() {
           Chat with us
         </span>
       </a>
-
     </main>
   );
 }
