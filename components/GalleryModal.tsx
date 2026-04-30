@@ -115,6 +115,85 @@ export default function GalleryModal({
                   <div className="absolute bottom-0 right-0 h-8 w-px bg-neon-gold/30 group-hover:bg-neon-gold transition-colors" />
                 </div>
               ))}
+
+              {/* View More on Facebook - Final Frame */}
+              <a
+                href="https://www.facebook.com/neonnightsbarclub/photos"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative group aspect-[4/3] overflow-hidden border border-neon-magenta/30 hover:border-neon-magenta transition-all cursor-pointer flex flex-col items-center justify-center text-center p-6"
+                style={{
+                  background: "radial-gradient(ellipse at center, rgba(255,0,230,0.08) 0%, rgba(0,0,0,0.6) 70%)",
+                }}
+              >
+                {/* Animated glow background */}
+                <div 
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                  style={{
+                    background: "radial-gradient(ellipse at center, rgba(255,0,230,0.15) 0%, transparent 60%)",
+                  }}
+                />
+                
+                {/* Camera/Gallery Icon */}
+                <div className="relative z-10 mb-4 w-16 h-16 flex items-center justify-center border border-neon-magenta/30 group-hover:border-neon-magenta/60 rounded-full transition-all group-hover:scale-110">
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className="text-neon-magenta/70 group-hover:text-neon-magenta transition-colors"
+                  >
+                    <path
+                      d="M23 19C23 19.5304 22.7893 20.0391 22.4142 20.4142C22.0391 20.7893 21.5304 21 21 21H3C2.46957 21 1.96086 20.7893 1.58579 20.4142C1.21071 20.0391 1 19.5304 1 19V8C1 7.46957 1.21071 6.96086 1.58579 6.58579C1.96086 6.21071 2.46957 6 3 6H7L9 3H15L17 6H21C21.5304 6 22.0391 6.21071 22.4142 6.58579C22.7893 6.96086 23 7.46957 23 8V19Z"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <circle
+                      cx="12"
+                      cy="13"
+                      r="4"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                    />
+                  </svg>
+                </div>
+
+                {/* Text */}
+                <h4 className="relative z-10 text-white font-semibold text-base md:text-lg mb-2 font-sans group-hover:text-neon-magenta transition-colors">
+                  Want More Captures?
+                </h4>
+                <p className="relative z-10 text-muted text-xs md:text-sm mb-4 max-w-[200px]">
+                  See all the nightlife magic on our Facebook
+                </p>
+
+                {/* CTA Button Style */}
+                <div className="relative z-10 flex items-center gap-2 text-neon-cyan text-xs md:text-sm font-semibold tracking-wider uppercase group-hover:gap-3 transition-all">
+                  <span>View Gallery</span>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className="group-hover:translate-x-1 transition-transform"
+                  >
+                    <path
+                      d="M5 12H19M19 12L12 5M19 12L12 19"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+
+                {/* Corner accents */}
+                <div className="absolute top-0 left-0 w-8 h-px bg-neon-magenta/30 group-hover:bg-neon-magenta transition-colors" />
+                <div className="absolute top-0 left-0 h-8 w-px bg-neon-magenta/30 group-hover:bg-neon-magenta transition-colors" />
+                <div className="absolute bottom-0 right-0 w-8 h-px bg-neon-magenta/30 group-hover:bg-neon-magenta transition-colors" />
+                <div className="absolute bottom-0 right-0 h-8 w-px bg-neon-magenta/30 group-hover:bg-neon-magenta transition-colors" />
+              </a>
             </div>
           ) : (
             /* Empty State */
