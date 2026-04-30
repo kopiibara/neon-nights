@@ -74,9 +74,27 @@ export default function Home() {
   const [menuIndex, setMenuIndex] = useState(0);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
 
-  // Gallery images - add photos here when ready
+  // Gallery images
   const galleryImages = useMemo(() => {
-    return [] as { src: string; alt: string }[];
+    return [
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%281%29.jpg", alt: "Neon Nights Gallery 1" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%282%29.jpg", alt: "Neon Nights Gallery 2" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%283%29.jpg", alt: "Neon Nights Gallery 3" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%284%29.jpg", alt: "Neon Nights Gallery 4" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%285%29.jpg", alt: "Neon Nights Gallery 5" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%286%29.jpg", alt: "Neon Nights Gallery 6" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%287%29.jpg", alt: "Neon Nights Gallery 7" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%288%29.jpg", alt: "Neon Nights Gallery 8" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%289%29.jpg", alt: "Neon Nights Gallery 9" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2810%29.jpg", alt: "Neon Nights Gallery 10" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2811%29.jpg", alt: "Neon Nights Gallery 11" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2812%29.jpg", alt: "Neon Nights Gallery 12" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2813%29.jpg", alt: "Neon Nights Gallery 13" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2814%29.jpg", alt: "Neon Nights Gallery 14" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2815%29.jpg", alt: "Neon Nights Gallery 15" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2816%29.jpg", alt: "Neon Nights Gallery 16" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2817%29.jpg", alt: "Neon Nights Gallery 17" },
+    ];
   }, []);
 
   useEffect(() => {
