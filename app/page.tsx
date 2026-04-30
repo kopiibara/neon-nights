@@ -1534,7 +1534,7 @@ export default function Home() {
             {/* Dance Floor */}
             <div className="relative border border-neon-magenta/20 hover:border-neon-magenta/50 flex items-end justify-start p-8 transition-all group cursor-pointer overflow-hidden min-h-[320px] md:min-h-full">
               <Image
-                src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/dance-floor.jpg"
+                src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/dance-floor-2.jpg"
                 alt="Dance Floor"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
