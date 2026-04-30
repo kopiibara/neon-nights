@@ -181,6 +181,14 @@ export default function Home() {
           <div className="hero-neon-layer hero-neon-layer-b" />
         </div>
 
+        {/* Club lighting overlay (beams + subtle strobe) */}
+        <div className="hero-club pointer-events-none absolute inset-0" aria-hidden="true">
+          <div className="club-strobe" />
+          <div className="club-beam club-beam-a" />
+          <div className="club-beam club-beam-b" />
+          <div className="club-beam club-beam-c" />
+        </div>
+
         {/* Soft static wash (replaces multiple animated side orbs for lighter paint) */}
         <div
           className="absolute w-[min(90vw,720px)] aspect-square pointer-events-none rounded-full left-1/2 top-[18%] -translate-x-1/2"
@@ -1971,6 +1979,12 @@ export default function Home() {
             opacity: 0.18 !important;
             transform: none !important;
           }
+          .club-strobe,
+          .club-beam {
+            animation: none !important;
+            opacity: 0.12 !important;
+            transform: none !important;
+          }
           .hero-neon-layer {
             animation: none !important;
             opacity: 0.18 !important;
@@ -1980,6 +1994,170 @@ export default function Home() {
             animation: none !important;
             opacity: 0.22 !important;
             transform: none !important;
+          }
+        }
+
+        /* ── CLUB LIGHTING OVERLAY (disco vibe, still optimized) ── */
+        .hero-club {
+          z-index: 0;
+          opacity: 1;
+        }
+
+        .club-strobe {
+          position: absolute;
+          inset: 0;
+          mix-blend-mode: screen;
+          opacity: 0.18;
+          will-change: opacity;
+          background:
+            radial-gradient(circle at 18% 28%, rgba(191, 3, 251, 0.12) 0%, transparent 38%),
+            radial-gradient(circle at 82% 22%, rgba(0, 242, 197, 0.12) 0%, transparent 40%),
+            radial-gradient(circle at 50% 46%, rgba(241, 201, 50, 0.1) 0%, transparent 44%),
+            repeating-linear-gradient(
+              90deg,
+              rgba(255, 255, 255, 0.05) 0px,
+              rgba(255, 255, 255, 0.05) 1px,
+              transparent 1px,
+              transparent 18px
+            );
+          animation: club-strobe 6.4s ease-in-out infinite;
+        }
+
+        .club-beam {
+          position: absolute;
+          top: -10%;
+          left: 50%;
+          height: 120%;
+          width: min(56vw, 340px);
+          transform-origin: 50% 0%;
+          mix-blend-mode: screen;
+          opacity: 0.22;
+          filter: blur(10px);
+          will-change: transform, opacity;
+          clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+          background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.0) 0%,
+            rgba(255, 255, 255, 0.08) 18%,
+            rgba(255, 255, 255, 0.0) 52%,
+            rgba(255, 255, 255, 0.0) 100%
+          );
+        }
+
+        .club-beam-a {
+          left: 18%;
+          width: min(64vw, 420px);
+          opacity: 0.24;
+          background: linear-gradient(
+            180deg,
+            rgba(0, 242, 197, 0.0) 0%,
+            rgba(0, 242, 197, 0.28) 22%,
+            rgba(0, 242, 197, 0.06) 58%,
+            rgba(0, 242, 197, 0.0) 100%
+          );
+          animation: club-beam-sweep-a 4.8s ease-in-out infinite,
+            club-beam-flash 2.8s ease-in-out infinite;
+        }
+
+        .club-beam-b {
+          left: 56%;
+          opacity: 0.18;
+          filter: blur(12px);
+          background: linear-gradient(
+            180deg,
+            rgba(191, 3, 251, 0.0) 0%,
+            rgba(191, 3, 251, 0.28) 20%,
+            rgba(191, 3, 251, 0.06) 60%,
+            rgba(191, 3, 251, 0.0) 100%
+          );
+          animation: club-beam-sweep-b 5.4s ease-in-out infinite,
+            club-beam-flash 3.1s ease-in-out infinite 0.6s;
+        }
+
+        .club-beam-c {
+          left: 78%;
+          width: min(50vw, 320px);
+          opacity: 0.16;
+          filter: blur(14px);
+          background: linear-gradient(
+            180deg,
+            rgba(241, 201, 50, 0.0) 0%,
+            rgba(241, 201, 50, 0.26) 22%,
+            rgba(241, 201, 50, 0.06) 62%,
+            rgba(241, 201, 50, 0.0) 100%
+          );
+          animation: club-beam-sweep-c 6.1s ease-in-out infinite,
+            club-beam-flash 3.4s ease-in-out infinite 1.1s;
+        }
+
+        @keyframes club-strobe {
+          0%,
+          100% {
+            opacity: 0.08;
+          }
+          9% {
+            opacity: 0.22;
+          }
+          14% {
+            opacity: 0.1;
+          }
+          38% {
+            opacity: 0.28;
+          }
+          44% {
+            opacity: 0.12;
+          }
+          67% {
+            opacity: 0.3;
+          }
+          72% {
+            opacity: 0.1;
+          }
+        }
+
+        @keyframes club-beam-flash {
+          0%,
+          100% {
+            opacity: 0.12;
+          }
+          40% {
+            opacity: 0.28;
+          }
+          55% {
+            opacity: 0.16;
+          }
+          75% {
+            opacity: 0.32;
+          }
+        }
+
+        @keyframes club-beam-sweep-a {
+          0%,
+          100% {
+            transform: translate3d(-50%, 0, 0) rotate(-18deg);
+          }
+          50% {
+            transform: translate3d(-50%, 0, 0) rotate(10deg);
+          }
+        }
+
+        @keyframes club-beam-sweep-b {
+          0%,
+          100% {
+            transform: translate3d(-50%, 0, 0) rotate(14deg);
+          }
+          50% {
+            transform: translate3d(-50%, 0, 0) rotate(-14deg);
+          }
+        }
+
+        @keyframes club-beam-sweep-c {
+          0%,
+          100% {
+            transform: translate3d(-50%, 0, 0) rotate(-8deg);
+          }
+          50% {
+            transform: translate3d(-50%, 0, 0) rotate(18deg);
           }
         }
 
