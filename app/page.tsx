@@ -18,6 +18,8 @@ const floorPlanReservationUrl =
 
 const reservationFormUrl = "https://forms.gle/L2HAnfeNrXTKkHJn9";
 const whatsappUrl = "https://wa.me/639566186896";
+const astronautUrl =
+  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/astronaut.png";
 
 const googleMapsDirectionsUrl = "https://maps.app.goo.gl/qbPydKtMWJoRpadeA";
 const googleMapsEmbedUrl =
@@ -166,9 +168,18 @@ export default function Home() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 80% 50% at 50% 30%, rgba(241,201,50,0.1) 0%, transparent 50%), #050510",
+              "radial-gradient(ellipse 85% 55% at 50% 22%, rgba(241,201,50,0.12) 0%, transparent 52%), radial-gradient(ellipse 60% 45% at 12% 36%, rgba(0,242,197,0.1) 0%, transparent 58%), radial-gradient(ellipse 60% 45% at 88% 38%, rgba(191,3,251,0.09) 0%, transparent 58%), #050510",
           }}
         />
+
+        {/* Neon gradient background accents (flashy but optimized) */}
+        <div
+          className="hero-neon-bg pointer-events-none absolute inset-0"
+          aria-hidden="true"
+        >
+          <div className="hero-neon-layer hero-neon-layer-a" />
+          <div className="hero-neon-layer hero-neon-layer-b" />
+        </div>
 
         {/* Soft static wash (replaces multiple animated side orbs for lighter paint) */}
         <div
@@ -192,6 +203,29 @@ export default function Home() {
             transformOrigin: "top center",
           }}
         />
+
+        {/* Disco lights (mobile-first) */}
+        <div className="hero-disco pointer-events-none absolute inset-0" aria-hidden="true">
+          <div className="disco-spot disco-spot-a" />
+          <div className="disco-spot disco-spot-b" />
+          <div className="disco-spot disco-spot-c" />
+        </div>
+
+        {/* Floating astronaut (decorative) */}
+        <div
+          className="hero-astronaut pointer-events-none absolute z-[5]"
+          aria-hidden="true"
+        >
+          <Image
+            src={astronautUrl}
+            alt=""
+            width={520}
+            height={520}
+            priority={false}
+            sizes="(max-width: 640px) 46vw, 320px"
+            className="h-auto w-[min(46vw,220px)] sm:w-[240px] md:w-[280px] select-none"
+          />
+        </div>
 
         {/* Hero content */}
         <div className="relative z-10 max-w-4xl flex flex-col items-center">
@@ -1931,6 +1965,255 @@ export default function Home() {
         @media (prefers-reduced-motion: reduce) {
           .hero-beam {
             opacity: 0.35 !important;
+          }
+          .hero-astronaut {
+            animation: none !important;
+            opacity: 0.18 !important;
+            transform: none !important;
+          }
+          .hero-neon-layer {
+            animation: none !important;
+            opacity: 0.18 !important;
+            transform: none !important;
+          }
+          .disco-spot {
+            animation: none !important;
+            opacity: 0.22 !important;
+            transform: none !important;
+          }
+        }
+
+        /* ── HERO NEON BACKGROUND LAYERS (low-memory) ── */
+        .hero-neon-bg {
+          z-index: 0;
+          opacity: 1;
+        }
+
+        /* ── HERO ASTRONAUT ── */
+        .hero-astronaut {
+          right: -10%;
+          top: 10%;
+          opacity: 0.34;
+          filter: drop-shadow(0 0 18px rgba(191, 3, 251, 0.22))
+            drop-shadow(0 0 26px rgba(0, 242, 197, 0.16));
+          transform-origin: 50% 50%;
+          will-change: transform, opacity;
+          animation: astronaut-float 6.5s ease-in-out infinite,
+            astronaut-fade-loop 8.8s ease-in-out infinite;
+        }
+
+        @media (min-width: 768px) {
+          .hero-astronaut {
+            right: -2%;
+            top: 8%;
+            opacity: 0.4;
+          }
+        }
+
+        @keyframes astronaut-float {
+          0%,
+          100% {
+            transform: translate3d(0, 0, 0) rotate(-4deg) scale(1);
+          }
+          50% {
+            transform: translate3d(-10px, -18px, 0) rotate(4deg) scale(1.03);
+          }
+        }
+
+        /* Fade out → snap back invisible → fade in */
+        @keyframes astronaut-fade-loop {
+          0% {
+            opacity: 0;
+          }
+          12% {
+            opacity: 0.34;
+          }
+          70% {
+            opacity: 0.34;
+          }
+          88% {
+            opacity: 0;
+          }
+          100% {
+            opacity: 0;
+          }
+        }
+
+        .hero-neon-layer {
+          position: absolute;
+          inset: -35%;
+          border-radius: 9999px;
+          mix-blend-mode: screen;
+          filter: blur(34px);
+          opacity: 0.22;
+          transform-origin: 50% 20%;
+          will-change: transform, opacity;
+        }
+
+        /* Big rotating conic “disco” wash */
+        .hero-neon-layer-a {
+          background: conic-gradient(
+            from 190deg at 50% 20%,
+            rgba(0, 242, 197, 0.22),
+            transparent 40deg,
+            rgba(191, 3, 251, 0.2),
+            transparent 120deg,
+            rgba(241, 201, 50, 0.2),
+            transparent 210deg,
+            rgba(255, 84, 0, 0.16),
+            transparent 360deg
+          );
+          animation: hero-neon-rotate 14s linear infinite,
+            hero-neon-flash 5.2s ease-in-out infinite;
+        }
+
+        /* Secondary radial “hot spots” to add depth */
+        .hero-neon-layer-b {
+          inset: -25%;
+          opacity: 0.16;
+          filter: blur(38px);
+          background: radial-gradient(
+              closest-side at 28% 22%,
+              rgba(191, 3, 251, 0.22) 0%,
+              transparent 62%
+            ),
+            radial-gradient(
+              closest-side at 72% 18%,
+              rgba(0, 242, 197, 0.18) 0%,
+              transparent 60%
+            ),
+            radial-gradient(
+              closest-side at 50% 44%,
+              rgba(241, 201, 50, 0.16) 0%,
+              transparent 64%
+            );
+          animation: hero-neon-drift 10.5s ease-in-out infinite,
+            hero-neon-flash 6.3s ease-in-out infinite 0.8s;
+        }
+
+        @keyframes hero-neon-rotate {
+          0% {
+            transform: rotate(0deg) scale(1);
+          }
+          100% {
+            transform: rotate(360deg) scale(1);
+          }
+        }
+
+        @keyframes hero-neon-drift {
+          0%,
+          100% {
+            transform: rotate(-6deg) translate3d(0, 0, 0) scale(1);
+          }
+          50% {
+            transform: rotate(8deg) translate3d(22px, 16px, 0) scale(1.03);
+          }
+        }
+
+        /* “Flash” is an opacity pulse (no strobe) */
+        @keyframes hero-neon-flash {
+          0%,
+          100% {
+            opacity: 0.16;
+          }
+          42% {
+            opacity: 0.32;
+          }
+          55% {
+            opacity: 0.2;
+          }
+          72% {
+            opacity: 0.36;
+          }
+        }
+
+        /* ── HERO DISCO LIGHTS (mobile-first, GPU-friendly) ── */
+        .hero-disco {
+          z-index: 0;
+          opacity: 0.9;
+        }
+
+        .disco-spot {
+          position: absolute;
+          width: min(120vw, 520px);
+          aspect-ratio: 1 / 1;
+          border-radius: 9999px;
+          mix-blend-mode: screen;
+          filter: blur(22px);
+          opacity: 0.48;
+          will-change: transform;
+          background:
+            radial-gradient(
+              closest-side at 50% 12%,
+              rgba(241, 201, 50, 0.28) 0%,
+              rgba(191, 3, 251, 0.2) 28%,
+              rgba(0, 242, 197, 0.14) 48%,
+              transparent 70%
+            ),
+            conic-gradient(
+              from 210deg at 50% 10%,
+              rgba(0, 242, 197, 0.22),
+              transparent 52deg,
+              rgba(191, 3, 251, 0.22),
+              transparent 140deg,
+              rgba(241, 201, 50, 0.2),
+              transparent 220deg,
+              rgba(255, 84, 0, 0.18),
+              transparent 360deg
+            );
+        }
+
+        .disco-spot-a {
+          left: -36%;
+          top: -34%;
+          animation: disco-sweep-a 7.5s ease-in-out infinite;
+        }
+
+        .disco-spot-b {
+          right: -38%;
+          top: -30%;
+          opacity: 0.42;
+          filter: blur(24px);
+          animation: disco-sweep-b 8.4s ease-in-out infinite;
+        }
+
+        .disco-spot-c {
+          left: 50%;
+          top: -22%;
+          width: min(130vw, 620px);
+          opacity: 0.26;
+          filter: blur(28px);
+          transform: translateX(-50%);
+          animation: disco-sweep-c 10.2s ease-in-out infinite;
+        }
+
+        @keyframes disco-sweep-a {
+          0%,
+          100% {
+            transform: rotate(-10deg) translate3d(0, 0, 0) scale(1);
+          }
+          50% {
+            transform: rotate(16deg) translate3d(26px, 18px, 0) scale(1.06);
+          }
+        }
+
+        @keyframes disco-sweep-b {
+          0%,
+          100% {
+            transform: rotate(14deg) translate3d(0, 0, 0) scale(1);
+          }
+          50% {
+            transform: rotate(-18deg) translate3d(-22px, 20px, 0) scale(1.05);
+          }
+        }
+
+        @keyframes disco-sweep-c {
+          0%,
+          100% {
+            transform: translateX(-50%) rotate(0deg) scale(1);
+          }
+          50% {
+            transform: translateX(-50%) rotate(10deg) scale(1.04);
           }
         }
 
