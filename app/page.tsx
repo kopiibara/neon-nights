@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Poppins } from "next/font/google";
 import { useEffect, useMemo, useRef, useState } from "react";
+import GalleryModal from "@/components/GalleryModal";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -71,6 +72,30 @@ export default function Home() {
   }, []);
 
   const [menuIndex, setMenuIndex] = useState(0);
+  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
+
+  // Gallery images
+  const galleryImages = useMemo(() => {
+    return [
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%281%29.jpg", alt: "Neon Nights Gallery 1" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%282%29.jpg", alt: "Neon Nights Gallery 2" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%283%29.jpg", alt: "Neon Nights Gallery 3" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%284%29.jpg", alt: "Neon Nights Gallery 4" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%285%29.jpg", alt: "Neon Nights Gallery 5" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%286%29.jpg", alt: "Neon Nights Gallery 6" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%287%29.jpg", alt: "Neon Nights Gallery 7" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%288%29.jpg", alt: "Neon Nights Gallery 8" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%289%29.jpg", alt: "Neon Nights Gallery 9" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2810%29.jpg", alt: "Neon Nights Gallery 10" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2811%29.jpg", alt: "Neon Nights Gallery 11" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2812%29.jpg", alt: "Neon Nights Gallery 12" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2813%29.jpg", alt: "Neon Nights Gallery 13" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2814%29.jpg", alt: "Neon Nights Gallery 14" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2815%29.jpg", alt: "Neon Nights Gallery 15" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2816%29.jpg", alt: "Neon Nights Gallery 16" },
+      { src: "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-gallery/nn-gallery%20%2817%29.jpg", alt: "Neon Nights Gallery 17" },
+    ];
+  }, []);
 
   useEffect(() => {
     musicOnRef.current = musicOn;
@@ -1569,8 +1594,53 @@ export default function Home() {
               </span>
             </div>
           </div>
+
+          {/* View Full Gallery Button */}
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setIsGalleryOpen(true)}
+              className="group relative inline-flex items-center gap-3 px-8 py-4 border border-neon-gold/40 hover:border-neon-gold/80 bg-transparent transition-all duration-300 overflow-hidden"
+              style={{
+                boxShadow: "0 0 20px rgba(241,201,50,0.1)",
+              }}
+            >
+              <span className="relative z-10 text-[12px] tracking-[3px] uppercase font-sans font-semibold text-neon-gold/80 group-hover:text-neon-gold transition-colors">
+                View Full Gallery
+              </span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="relative z-10 text-neon-gold/60 group-hover:text-neon-gold group-hover:translate-x-1 transition-all"
+              >
+                <path
+                  d="M5 12H19M19 12L12 5M19 12L12 19"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              {/* Hover background fill */}
+              <div className="absolute inset-0 bg-neon-gold/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+              {/* Corner accents */}
+              <div className="absolute top-0 left-0 w-6 h-px bg-neon-gold/40 group-hover:bg-neon-gold transition-colors" />
+              <div className="absolute top-0 left-0 h-6 w-px bg-neon-gold/40 group-hover:bg-neon-gold transition-colors" />
+              <div className="absolute bottom-0 right-0 w-6 h-px bg-neon-gold/40 group-hover:bg-neon-gold transition-colors" />
+              <div className="absolute bottom-0 right-0 h-6 w-px bg-neon-gold/40 group-hover:bg-neon-gold transition-colors" />
+            </button>
+          </div>
         </div>
       </section>
+
+      {/* Gallery Modal */}
+      <GalleryModal
+        isOpen={isGalleryOpen}
+        onClose={() => setIsGalleryOpen(false)}
+        images={galleryImages}
+      />
 
       {/* Night logistics — hours, tables & entry */}
       <section className="px-6 md:px-10 py-24 border-b border-neon-gold/10 relative overflow-hidden bg-card/30">
