@@ -1489,7 +1489,49 @@ export default function Home() {
                     Doors 8PM
                   </p>
                   <span className="mt-2 self-start text-[9px] tracking-widest px-3 py-1 uppercase border font-sans font-medium bg-neon-magenta/15 text-neon-magenta border-neon-magenta/40">
-                    Resident DJ
+                    Guest DJ
+                  </span>
+                </div>
+              </div>
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Neon Loco Facebook post in a new tab"
+              className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-magenta/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background group"
+            >
+              <div
+                className="relative w-full overflow-hidden border border-neon-magenta/30 group-hover:border-neon-magenta/70 transition-all"
+                style={{ aspectRatio: "3 / 4" }}
+              >
+                {/* Poster */}
+                <Image
+                  src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neon_loco.jpg"
+                  alt="Neon Loco Poster"
+                  fill
+                  unoptimized
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                />
+                {/* Overlay — always on on mobile (no hover), hover-only on desktop */}
+                <div
+                  className="absolute inset-0 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300"
+                  style={{ background: "rgba(5,5,20,0.60)" }}
+                />
+                {/* Event info — always visible on mobile, hover-only on desktop */}
+                <div className="absolute inset-0 z-10 flex flex-col justify-end p-5 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                  <p className="text-[10px] tracking-[3px] text-neon-gold uppercase mb-1 font-sans font-medium">
+                    Tue, May 12
+                  </p>
+                  <h4 className="text-lg font-black text-white font-sans leading-tight">
+                    Neon Loco
+                  </h4>
+                  <p className="text-[11px] text-white/60 font-sans mt-0.5">
+                    Doors 8PM
+                  </p>
+                  <span className="mt-2 self-start text-[9px] tracking-widest px-3 py-1 uppercase border font-sans font-medium bg-neon-magenta/15 text-neon-magenta border-neon-magenta/40">
+                    Guest DJ
                   </span>
                 </div>
               </div>
