@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from "react";
+import React, { useMemo, useRef, useEffect } from "react";
 import * as THREE from "three";
 
 interface LightPillarProps {
@@ -42,15 +42,15 @@ const LightPillar: React.FC<LightPillarProps> = ({
   const mouseRef = useRef<THREE.Vector2>(new THREE.Vector2(0, 0));
   const timeRef = useRef(0);
   const rotationSpeedRef = useRef(rotationSpeed);
-  const [webGLSupported, setWebGLSupported] = useState<boolean>(true);
-
-  // Check WebGL support
-  useEffect(() => {
-    const canvas = document.createElement("canvas");
-    const gl =
-      canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-    if (!gl) {
-      setWebGLSupported(false);
+  const webGLSupported = useMemo(() => {
+    if (typeof window === "undefined") return true;
+    try {
+      const canvas = document.createElement("canvas");
+      const gl =
+        canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+      return Boolean(gl);
+    } catch {
+      return false;
     }
   }, []);
 
@@ -119,7 +119,6 @@ const LightPillar: React.FC<LightPillarProps> = ({
       });
     } catch (error) {
       console.error("Failed to create WebGL renderer:", error);
-      setWebGLSupported(false);
       return;
     }
 

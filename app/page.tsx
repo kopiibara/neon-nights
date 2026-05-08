@@ -47,7 +47,16 @@ export default function Home() {
     return urls;
   }, []);
 
-  const [musicOn, setMusicOn] = useState(true);
+  const [musicOn, setMusicOn] = useState(() => {
+    if (typeof window === "undefined") return true;
+    try {
+      const saved = window.localStorage.getItem("nn_music_enabled");
+      if (saved === "0") return false;
+      if (saved === "1") return true;
+    } catch {}
+    return true;
+  });
+  const [needsAudioGesture, setNeedsAudioGesture] = useState(false);
   const musicOnRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const trackIndexRef = useRef(0);
@@ -143,21 +152,50 @@ export default function Home() {
         musicPlayDelayRef.current = null;
       }
       audio.pause();
+      try {
+        window.localStorage.setItem("nn_music_enabled", "0");
+      } catch {}
       return;
     }
 
-    musicPlayDelayRef.current = window.setTimeout(() => {
+    try {
+      window.localStorage.setItem("nn_music_enabled", "1");
+    } catch {}
+
+    const attemptPlay = () =>
+      audio.play().then(
+        () => {
+          setNeedsAudioGesture(false);
+        },
+        () => {
+          setNeedsAudioGesture(true);
+        },
+      );
+
+    if (musicPlayDelayRef.current) {
+      clearTimeout(musicPlayDelayRef.current);
       musicPlayDelayRef.current = null;
-      void audio.play().catch(() => {
-        setMusicOn(false);
-      });
-    }, 3000);
+    }
+
+    // Try immediately (may be blocked by autoplay policies).
+    void attemptPlay();
+
+    // If blocked, retry on the first user gesture.
+    const unlock = () => {
+      void attemptPlay();
+    };
+    window.addEventListener("pointerdown", unlock, { once: true, passive: true });
+    window.addEventListener("keydown", unlock, { once: true });
+    window.addEventListener("touchstart", unlock, { once: true, passive: true });
 
     return () => {
       if (musicPlayDelayRef.current) {
         clearTimeout(musicPlayDelayRef.current);
         musicPlayDelayRef.current = null;
       }
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+      window.removeEventListener("touchstart", unlock);
     };
   }, [musicOn]);
 
@@ -2495,7 +2533,16 @@ export default function Home() {
       {/* Chat/Support Button - Fixed Bottom Right */}
       <button
         type="button"
-        onClick={() => setMusicOn((v) => !v)}
+        onClick={() => {
+          setMusicOn((v) => {
+            const next = !v;
+            if (!next) setNeedsAudioGesture(false);
+            try {
+              window.localStorage.setItem("nn_music_enabled", next ? "1" : "0");
+            } catch {}
+            return next;
+          });
+        }}
         className={`fixed bottom-24 right-6 z-50 w-8 h-8 rounded-full flex items-center justify-center group transition-all duration-300 hover:scale-110 bg-transparent backdrop-blur-sm ${
           musicOn
             ? "border-2 border-neon-gold/80"
@@ -2548,6 +2595,19 @@ export default function Home() {
           {musicOn ? "Music: On" : "Music: Off"}
         </span>
       </button>
+
+      {musicOn && needsAudioGesture ? (
+        <button
+          type="button"
+          onClick={() => {
+            // Any click counts as a gesture; the effect listener will retry play.
+          }}
+          className="fixed bottom-24 right-16 z-[60] rounded-full border border-neon-gold/35 bg-card/90 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-neon-gold shadow-[0_0_24px_rgba(241,201,50,0.18)] backdrop-blur-sm"
+          aria-label="Tap to enable sound"
+        >
+          Tap to enable sound
+        </button>
+      ) : null}
 
       <a
         type="button"
