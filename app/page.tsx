@@ -48,13 +48,13 @@ export default function Home() {
   }, []);
 
   const [musicOn, setMusicOn] = useState(() => {
-    if (typeof window === "undefined") return true;
+    if (typeof window === "undefined") return false;
     try {
       const saved = window.localStorage.getItem("nn_music_enabled");
       if (saved === "0") return false;
       if (saved === "1") return true;
     } catch {}
-    return true;
+    return false;
   });
   const [needsAudioGesture, setNeedsAudioGesture] = useState(false);
   const musicOnRef = useRef(false);
@@ -2596,11 +2596,11 @@ export default function Home() {
         </span>
       </button>
 
-      {musicOn && needsAudioGesture ? (
+      {!musicOn || needsAudioGesture ? (
         <button
           type="button"
           onClick={() => {
-            // Any click counts as a gesture; the effect listener will retry play.
+            setMusicOn(true);
           }}
           className="fixed bottom-24 right-16 z-[60] rounded-full border border-neon-gold/35 bg-card/90 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-neon-gold shadow-[0_0_24px_rgba(241,201,50,0.18)] backdrop-blur-sm"
           aria-label="Tap to enable sound"
