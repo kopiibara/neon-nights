@@ -40,6 +40,73 @@ function shuffleInPlace<T>(items: T[]) {
   return items;
 }
 
+type CountUpProps = {
+  to: number;
+  duration?: number;
+  prefix?: string;
+  suffix?: string;
+};
+
+function CountUp({ to, duration = 1800, prefix = "", suffix = "" }: CountUpProps) {
+  const [value, setValue] = useState(0);
+  const [hasStarted, setHasStarted] = useState(false);
+  const ref = useRef<HTMLSpanElement | null>(null);
+
+  useEffect(() => {
+    if (hasStarted) return;
+    const node = ref.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setHasStarted(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setHasStarted(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.4 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasStarted]);
+
+  useEffect(() => {
+    if (!hasStarted) return;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setValue(to);
+      return;
+    }
+    const start = performance.now();
+    let rafId = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      // easeOutQuart for a snappy-then-settle feel
+      const eased = 1 - Math.pow(1 - t, 4);
+      setValue(Math.round(to * eased));
+      if (t < 1) rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [hasStarted, to, duration]);
+
+  return (
+    <span ref={ref}>
+      {prefix}
+      {value}
+      {suffix}
+    </span>
+  );
+}
+
 export default function Home() {
   const musicTracks = useMemo(() => {
     const urls = [...MUSIC_SOURCE_URLS];
@@ -737,8 +804,8 @@ export default function Home() {
           </p>
           <div className="flex items-center justify-center gap-8 flex-wrap">
             <div className="text-center">
-              <p className="text-4xl md:text-5xl font-bold text-neon-gold font-sans neon-glow-gold">
-                400+
+              <p className="text-4xl md:text-5xl font-bold text-neon-gold font-sans neon-glow-gold tabular-nums">
+                <CountUp to={400} suffix="+" />
               </p>
               <p className="text-[11px] tracking-widest uppercase text-muted mt-2 font-sans">
                 Capacity
@@ -746,8 +813,8 @@ export default function Home() {
             </div>
             <div className="w-px h-12 bg-neon-gold/20 hidden md:block" />
             <div className="text-center">
-              <p className="text-4xl md:text-5xl font-bold text-neon-magenta font-sans neon-glow-magenta">
-                7
+              <p className="text-4xl md:text-5xl font-bold text-neon-magenta font-sans neon-glow-magenta tabular-nums">
+                <CountUp to={7} duration={1200} />
               </p>
               <p className="text-[11px] tracking-widest uppercase text-muted mt-2 font-sans">
                 Nights
@@ -755,8 +822,8 @@ export default function Home() {
             </div>
             <div className="w-px h-12 bg-neon-gold/20 hidden md:block" />
             <div className="text-center">
-              <p className="text-4xl md:text-5xl font-bold text-neon-cyan font-sans neon-glow-cyan">
-                100%
+              <p className="text-4xl md:text-5xl font-bold text-neon-cyan font-sans neon-glow-cyan tabular-nums">
+                <CountUp to={100} suffix="%" />
               </p>
               <p className="text-[11px] tracking-widest uppercase text-muted mt-2 font-sans">
                 Vibes
@@ -2610,42 +2677,24 @@ export default function Home() {
       ) : null}
 
       <a
-        type="button"
         href={whatsappUrl}
         target="_blank"
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center group transition-all duration-300 hover:scale-110"
-        style={{
-          background: "linear-gradient(135deg, #f1c932 0%, #bf03fb 100%)",
-          boxShadow:
-            "0 0 20px rgba(241,201,50,0.3), 0 0 40px rgba(191,3,251,0.2)",
-        }}
-        aria-label="Chat with us"
+        rel="noopener noreferrer"
+        className="group fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full border border-neon-gold/35 bg-card/90 text-neon-gold shadow-[0_0_24px_rgba(241,201,50,0.18)] backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-neon-gold/60 hover:shadow-[0_0_28px_rgba(241,201,50,0.28)]"
+        aria-label="Chat with us on WhatsApp"
       >
         <svg
-          width="24"
-          height="24"
+          width="28"
+          height="28"
           viewBox="0 0 24 24"
-          fill="none"
-          className="text-background"
+          fill="currentColor"
+          aria-hidden="true"
         >
-          <path
-            d="M21 11.5C21 16.75 16.75 21 11.5 21C10.15 21 8.85 20.75 7.7 20.25L3 21L3.75 16.3C3.25 15.15 3 13.85 3 12.5C3 7.25 7.25 3 12.5 3C17.75 3 21 6.25 21 11.5Z"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            fill="currentColor"
-          />
-          <path
-            d="M8 10.5H16M8 14H13"
-            stroke="var(--neon-gold)"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
+          <path d="M19.05 4.91A9.816 9.816 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.73 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01ZM12.04 20.15h-.01a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.98-.15.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42-.15-.01-.31-.01-.48-.01-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1.01 2.55.12.16 1.74 2.66 4.22 3.73.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z" />
         </svg>
 
-        <span className="absolute right-full mr-3 px-3 py-2 bg-card text-foreground text-xs font-sans rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-neon-gold/20">
-          Chat with us
+        <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded border border-neon-gold/20 bg-card px-3 py-2 font-sans text-xs text-foreground opacity-0 transition-opacity group-hover:opacity-100">
+          Chat on WhatsApp
         </span>
       </a>
     </main>
