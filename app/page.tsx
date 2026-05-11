@@ -17,7 +17,7 @@ const brandLogoUrl =
 const floorPlanReservationUrl =
   "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/Neon%20Nights%20Floor%20Plan%202026.jpg";
 
-const reservationFormUrl = "https://forms.gle/L2HAnfeNrXTKkHJn9";
+const reservationFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLScd-sjnQ_GSXYnC3D_EnzpVWGIhAx7NXzVls8_P3CY1UosLAg/viewform";
 const whatsappUrl = "https://wa.me/639566186896";
 const astronautUrl =
   "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/astronaut.png";
