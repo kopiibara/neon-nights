@@ -422,7 +422,19 @@ const LightPillar: React.FC<LightPillarProps> = ({
       geometryRef.current = null;
       rafRef.current = null;
     };
-  }, [webGLSupported, quality]);
+  }, [
+    webGLSupported,
+    quality,
+    topColor,
+    bottomColor,
+    intensity,
+    interactive,
+    glowAmount,
+    pillarWidth,
+    pillarHeight,
+    noiseIntensity,
+    pillarRotation,
+  ]);
 
   useEffect(() => {
     rotationSpeedRef.current = rotationSpeed;

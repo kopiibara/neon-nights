@@ -13,7 +13,7 @@ const brandLogoUrl =
   "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/N%20logo.png";
 
 const floorPlanReservationUrl =
-  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/Neon%20Nights%20Floor%20Plan%202026.jpg";
+  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neon-nights-table-reservation.jpg";
 
 const reservationFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLScd-sjnQ_GSXYnC3D_EnzpVWGIhAx7NXzVls8_P3CY1UosLAg/viewform";
 const whatsappUrl = "https://wa.me/639566186896";
