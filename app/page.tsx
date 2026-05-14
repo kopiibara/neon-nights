@@ -1,14 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { Poppins } from "next/font/google";
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
-import GalleryModal from "@/components/GalleryModal";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-poppins",
+const GalleryModal = dynamic(() => import("@/components/GalleryModal"), {
+  ssr: false,
+  loading: () => null,
 });
 
 const brandLogoUrl =
@@ -21,6 +19,16 @@ const reservationFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLScd-sjnQ_GS
 const whatsappUrl = "https://wa.me/639566186896";
 const astronautUrl =
   "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/astronaut.png";
+
+const experienceVideoUrl =
+  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-video.mp4";
+
+/** Tiny SVG poster so the video slot has dimensions before the MP4 loads (no extra network). */
+const experienceVideoPosterUrl =
+  "data:image/svg+xml;charset=utf-8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050510"/><stop offset="1" stop-color="#120828"/></linearGradient></defs><rect width="1920" height="1080" fill="url(%23p)"/><text x="50%" y="52%" text-anchor="middle" fill="rgba(241,201,50,0.35)" font-family="system-ui,sans-serif" font-size="42" font-weight="700">NEON NIGHTS</text></svg>',
+  );
 
 const googleMapsDirectionsUrl = "https://maps.app.goo.gl/qbPydKtMWJoRpadeA";
 const googleMapsEmbedUrl =
@@ -57,8 +65,8 @@ function CountUp({ to, duration = 1800, prefix = "", suffix = "" }: CountUpProps
     const node = ref.current;
     if (!node) return;
     if (typeof IntersectionObserver === "undefined") {
-      setHasStarted(true);
-      return;
+      const rafId = requestAnimationFrame(() => setHasStarted(true));
+      return () => cancelAnimationFrame(rafId);
     }
     const observer = new IntersectionObserver(
       (entries) => {
@@ -82,8 +90,8 @@ function CountUp({ to, duration = 1800, prefix = "", suffix = "" }: CountUpProps
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
-      setValue(to);
-      return;
+      const rafId = requestAnimationFrame(() => setValue(to));
+      return () => cancelAnimationFrame(rafId);
     }
     const start = performance.now();
     let rafId = 0;
@@ -114,20 +122,17 @@ export default function Home() {
     return urls;
   }, []);
 
-  const [musicOn, setMusicOn] = useState(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      const saved = window.localStorage.getItem("nn_music_enabled");
-      if (saved === "0") return false;
-      if (saved === "1") return true;
-    } catch {}
-    return false;
-  });
+  const [musicOn, setMusicOn] = useState(false);
   const [needsAudioGesture, setNeedsAudioGesture] = useState(false);
   const musicOnRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const trackIndexRef = useRef(0);
   const musicPlayDelayRef = useRef<number | null>(null);
+  const experienceVideoRef = useRef<HTMLElement | null>(null);
+  const experienceVideoElementRef = useRef<HTMLVideoElement | null>(null);
+  const [experienceVideoActive, setExperienceVideoActive] = useState(false);
+  const mapsSectionRef = useRef<HTMLElement | null>(null);
+  const [mapsEmbedReady, setMapsEmbedReady] = useState(false);
 
   const menuImages = useMemo(() => {
     const base =
@@ -182,21 +187,19 @@ export default function Home() {
 
     const audio = new Audio();
     audio.volume = 0.3;
-    audio.preload = "auto";
+    audio.preload = "none";
 
     trackIndexRef.current = 0;
-    audio.src = musicTracks[0] ?? "";
 
     const onEnded = () => {
+      if (!musicOnRef.current) return;
       const nextIndex =
         (trackIndexRef.current + 1) % Math.max(1, musicTracks.length);
       trackIndexRef.current = nextIndex;
       audio.src = musicTracks[nextIndex] ?? "";
-      if (musicOnRef.current) {
-        void audio.play().catch(() => {
-          setMusicOn(false);
-        });
-      }
+      void audio.play().catch(() => {
+        setMusicOn(false);
+      });
     };
 
     audio.addEventListener("ended", onEnded);
@@ -220,17 +223,26 @@ export default function Home() {
       }
       audio.pause();
       try {
+        audio.removeAttribute("src");
+      } catch {
+        /* ignore */
+      }
+      try {
         window.localStorage.setItem("nn_music_enabled", "0");
-      } catch {}
+      } catch { }
       return;
     }
 
     try {
       window.localStorage.setItem("nn_music_enabled", "1");
-    } catch {}
+    } catch { }
 
-    const attemptPlay = () =>
-      audio.play().then(
+    const attemptPlay = () => {
+      if (!audio.src) {
+        audio.src = musicTracks[trackIndexRef.current] ?? "";
+      }
+
+      return audio.play().then(
         () => {
           setNeedsAudioGesture(false);
         },
@@ -238,6 +250,7 @@ export default function Home() {
           setNeedsAudioGesture(true);
         },
       );
+    };
 
     if (musicPlayDelayRef.current) {
       clearTimeout(musicPlayDelayRef.current);
@@ -264,7 +277,60 @@ export default function Home() {
       window.removeEventListener("keydown", unlock);
       window.removeEventListener("touchstart", unlock);
     };
-  }, [musicOn]);
+  }, [musicOn, musicTracks]);
+
+  useEffect(() => {
+    const node = experienceVideoRef.current;
+    if (!node || experienceVideoActive) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      const rafId = requestAnimationFrame(() =>
+        setExperienceVideoActive(true),
+      );
+      return () => cancelAnimationFrame(rafId);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setExperienceVideoActive(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "180px 0px", threshold: 0.08 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [experienceVideoActive]);
+
+  useEffect(() => {
+    const node = mapsSectionRef.current;
+    if (!node || mapsEmbedReady) return;
+    if (typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setMapsEmbedReady(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px 0px", threshold: 0.01 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [mapsEmbedReady]);
+
+  useEffect(() => {
+    if (!experienceVideoActive) return;
+
+    const video = experienceVideoElementRef.current;
+    if (!video) return;
+
+    video.load();
+    void video.play().catch(() => { });
+  }, [experienceVideoActive]);
 
   useEffect(() => {
     const hash = window.location.hash;
@@ -289,7 +355,7 @@ export default function Home() {
 
   return (
     <main
-      className={`bg-background text-foreground min-h-screen ${poppins.variable} font-[var(--font-poppins),sans-serif]`}
+      className="bg-background text-foreground min-h-screen font-[var(--font-poppins),sans-serif]"
     >
       {/* Hero - Full Viewport */}
       <section className="relative flex flex-col items-center justify-center text-center min-h-screen px-6 py-24 overflow-hidden">
@@ -356,8 +422,8 @@ export default function Home() {
             alt=""
             width={520}
             height={520}
-            priority={false}
             sizes="(max-width: 640px) 46vw, 320px"
+            fetchPriority="low"
             className="h-auto w-[min(46vw,220px)] sm:w-[240px] md:w-[280px] select-none"
           />
         </div>
@@ -370,9 +436,10 @@ export default function Home() {
             alt="Neon Nights"
             width={800}
             height={200}
-            className="mx-auto mb-8 h-auto w-[min(64vw,200px)] max-w-full sm:w-[min(58vw,240px)] md:w-[280px]"
-            sizes="(max-width: 640px) 64vw, (max-width: 768px) 58vw, 280px"
             priority
+            fetchPriority="high"
+            className="mx-auto mb-8 h-auto w-[min(64vw,200px)] max-w-full sm:w-[min(58vw,240px)] md:w-70"
+            sizes="(max-width: 640px) 64vw, (max-width: 768px) 58vw, 280px"
           />
 
           {/* Open Tonight Badge */}
@@ -401,7 +468,7 @@ export default function Home() {
             style={{ fontFamily: "var(--font-poppins), sans-serif" }}
           >
             <span
-              className=""
+              className="hero-flicker"
               style={{
                 color: "#0df2c5",
                 textShadow:
@@ -413,7 +480,7 @@ export default function Home() {
             </span>
             &nbsp;
             <span
-              className=""
+              className="hero-flicker"
               style={{
                 color: "#bf03fb",
                 textShadow:
@@ -425,7 +492,7 @@ export default function Home() {
             </span>
             &nbsp;
             <span
-              className=""
+              className="hero-flicker"
               style={{
                 color: "#f1c932",
                 textShadow:
@@ -437,7 +504,7 @@ export default function Home() {
             </span>
             &nbsp;
             <span
-              className=""
+              className="hero-flicker"
               style={{
                 color: "#ff5400",
                 textShadow:
@@ -513,7 +580,7 @@ export default function Home() {
         {/* Animated party orbs */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div
-            className="absolute w-[500px] h-[500px] rounded-full"
+            className="party-orb party-orb-a absolute w-[500px] h-[500px] rounded-full"
             style={{
               left: "-10%",
               top: "-20%",
@@ -524,7 +591,7 @@ export default function Home() {
             }}
           />
           <div
-            className="absolute w-[400px] h-[400px] rounded-full"
+            className="party-orb party-orb-b absolute w-[400px] h-[400px] rounded-full"
             style={{
               right: "-5%",
               top: "-10%",
@@ -535,7 +602,7 @@ export default function Home() {
             }}
           />
           <div
-            className="absolute w-[600px] h-[600px] rounded-full"
+            className="party-orb party-orb-c absolute w-[600px] h-[600px] rounded-full"
             style={{
               left: "30%",
               bottom: "-30%",
@@ -546,7 +613,7 @@ export default function Home() {
             }}
           />
           <div
-            className="absolute w-[350px] h-[350px] rounded-full"
+            className="party-orb party-orb-d absolute w-[350px] h-[350px] rounded-full"
             style={{
               right: "20%",
               bottom: "-5%",
@@ -579,7 +646,7 @@ export default function Home() {
 
         {/* Top border neon line */}
         <div
-          className="absolute top-0 left-0 right-0 h-px"
+          className="border-chase-line absolute top-0 left-0 right-0 h-px"
           style={{
             background:
               "linear-gradient(90deg, transparent, #bf03fb, #f1c932, #0df2c5, #ff5400, transparent)",
@@ -587,7 +654,7 @@ export default function Home() {
           }}
         />
         <div
-          className="absolute bottom-0 left-0 right-0 h-px"
+          className="border-chase-line border-chase-line-rev absolute bottom-0 left-0 right-0 h-px"
           style={{
             background:
               "linear-gradient(90deg, transparent, #ff5400, #0df2c5, #f1c932, #bf03fb, transparent)",
@@ -616,6 +683,7 @@ export default function Home() {
           >
             The night doesn&apos;t wait —{" "}
             <span
+              className="shine-scroll relative inline-block"
               style={{
                 background:
                   "linear-gradient(90deg,#f1c932,#ff5400,#bf03fb,#0df2c5)",
@@ -726,20 +794,23 @@ export default function Home() {
       </section>
       <section
         id="experience-section"
+        ref={experienceVideoRef}
         className="relative min-h-[80vh] flex items-center justify-center overflow-hidden"
       >
         {/* Video Background */}
         <video
+          ref={experienceVideoElementRef}
           autoPlay
           loop
           muted
           playsInline
+          preload="none"
+          poster={experienceVideoPosterUrl}
           className="absolute inset-0 w-full h-full object-cover"
         >
-          <source
-            src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-video.mp4"
-            type="video/mp4"
-          />
+          {experienceVideoActive ? (
+            <source src={experienceVideoUrl} type="video/mp4" />
+          ) : null}
         </video>
 
         {/* VIDEO OVERLAY - Creates the subtle darkened effect over the video */}
@@ -752,7 +823,7 @@ export default function Home() {
         {/* Animated neon accents */}
         <div className="absolute inset-0 pointer-events-none">
           <div
-            className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-[100px]"
+            className="experience-float-orb absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-[100px]"
             style={{
               background:
                 "radial-gradient(circle, rgba(241,201,50,0.2) 0%, transparent 70%)",
@@ -760,7 +831,7 @@ export default function Home() {
             }}
           />
           <div
-            className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-[80px]"
+            className="experience-float-orb absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-[80px]"
             style={{
               background:
                 "radial-gradient(circle, rgba(191,3,251,0.15) 0%, transparent 70%)",
@@ -785,7 +856,7 @@ export default function Home() {
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 font-sans leading-tight">
             Where every night is <br className="hidden md:block" />
             <span
-              className="relative inline-block"
+              className="shine-scroll relative inline-block"
               style={{
                 background:
                   "linear-gradient(90deg, #f1c932 0%, #ff5400 25%, #bf03fb 50%, #0df2c5 75%, #f1c932 100%)",
@@ -869,13 +940,12 @@ export default function Home() {
             className="px-8 md:px-10 py-8 border-b md:border-b-0 md:border-r border-neon-gold/10 last:border-r-0 last:border-b-0 group hover:bg-neon-gold/5 transition-colors"
           >
             <p
-              className={`text-[11px] tracking-[3px] uppercase mb-2 font-sans font-medium ${
-                item.accent === "neon-gold"
-                  ? "text-neon-gold/60"
-                  : item.accent === "neon-cyan"
-                    ? "text-neon-cyan/60"
-                    : "text-neon-magenta/60"
-              }`}
+              className={`text-[11px] tracking-[3px] uppercase mb-2 font-sans font-medium ${item.accent === "neon-gold"
+                ? "text-neon-gold/60"
+                : item.accent === "neon-cyan"
+                  ? "text-neon-cyan/60"
+                  : "text-neon-magenta/60"
+                }`}
             >
               {item.label}
             </p>
@@ -969,14 +1039,15 @@ export default function Home() {
                     <Image
                       src={
                         menuImages[
-                          (menuIndex - 1 + menuImages.length) %
-                            menuImages.length
+                        (menuIndex - 1 + menuImages.length) %
+                        menuImages.length
                         ]
                       }
                       alt="Menu preview previous"
                       fill
-                      unoptimized
                       className="object-cover"
+                      sizes="(min-width: 768px) 360px, 1px"
+                      loading="lazy"
                     />
                     <div className="absolute inset-0 bg-black/20" />
                   </div>
@@ -995,8 +1066,9 @@ export default function Home() {
                       src={menuImages[(menuIndex + 1) % menuImages.length]}
                       alt="Menu preview next"
                       fill
-                      unoptimized
                       className="object-cover"
+                      sizes="(min-width: 768px) 360px, 1px"
+                      loading="lazy"
                     />
                     <div className="absolute inset-0 bg-black/20" />
                   </div>
@@ -1015,9 +1087,9 @@ export default function Home() {
                       src={menuImages[menuIndex]}
                       alt={`Menu image ${menuIndex + 1}`}
                       fill
-                      unoptimized
                       className="object-contain bg-black/25"
                       sizes="(max-width: 1024px) 90vw, 520px"
+                      loading="lazy"
                     />
                     <div className="absolute inset-0 pointer-events-none bg-linear-to-b from-white/0 via-white/0 to-black/30" />
                   </div>
@@ -1112,6 +1184,8 @@ export default function Home() {
               height={1350}
               className="h-auto w-full"
               sizes="(max-width: 768px) 100vw, 1152px"
+              loading="lazy"
+              fetchPriority="low"
             />
             <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/5" />
           </div>
@@ -1320,22 +1394,20 @@ export default function Home() {
                 className={`bg-card/80 backdrop-blur-sm p-10 border ${card.accent} transition-all group hover:bg-card`}
               >
                 <div
-                  className={`w-14 h-14 rounded-full mb-8 flex items-center justify-center ${
-                    card.icon === "magenta"
-                      ? "bg-neon-magenta/10 border border-neon-magenta/40"
-                      : card.icon === "gold"
-                        ? "bg-neon-gold/10 border border-neon-gold/40"
-                        : "bg-neon-cyan/10 border border-neon-cyan/40"
-                  }`}
+                  className={`w-14 h-14 rounded-full mb-8 flex items-center justify-center ${card.icon === "magenta"
+                    ? "bg-neon-magenta/10 border border-neon-magenta/40"
+                    : card.icon === "gold"
+                      ? "bg-neon-gold/10 border border-neon-gold/40"
+                      : "bg-neon-cyan/10 border border-neon-cyan/40"
+                    }`}
                 >
                   <div
-                    className={`w-4 h-4 rounded-full ${
-                      card.icon === "magenta"
-                        ? "bg-neon-magenta"
-                        : card.icon === "gold"
-                          ? "bg-neon-gold"
-                          : "bg-neon-cyan"
-                    }`}
+                    className={`w-4 h-4 rounded-full ${card.icon === "magenta"
+                      ? "bg-neon-magenta"
+                      : card.icon === "gold"
+                        ? "bg-neon-gold"
+                        : "bg-neon-cyan"
+                      }`}
                     style={{
                       boxShadow:
                         card.icon === "magenta"
@@ -1528,9 +1600,10 @@ export default function Home() {
                   src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-aloha-nights-poster.jpg"
                   alt="Aloha Nights Poster"
                   fill
-                  unoptimized
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                  loading="lazy"
+                  fetchPriority="low"
                 />
                 {/* Overlay — always on on mobile (no hover), hover-only on desktop */}
                 <div
@@ -1570,9 +1643,10 @@ export default function Home() {
                   src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neonchella-poster-2.jpg"
                   alt="NeonChella Poster"
                   fill
-                  unoptimized
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                  loading="lazy"
+                  fetchPriority="low"
                 />
                 {/* Overlay — always on on mobile (no hover), hover-only on desktop */}
                 <div
@@ -1612,9 +1686,10 @@ export default function Home() {
                   src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neon_loco.jpg"
                   alt="Neon Loco Poster"
                   fill
-                  unoptimized
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                  loading="lazy"
+                  fetchPriority="low"
                 />
                 {/* Overlay — always on on mobile (no hover), hover-only on desktop */}
                 <div
@@ -1688,6 +1763,9 @@ export default function Home() {
                 alt="Bar Lounge"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                loading="lazy"
+                fetchPriority="low"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-neon-gold/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -1707,6 +1785,9 @@ export default function Home() {
                 alt="Dance Floor"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                loading="lazy"
+                fetchPriority="low"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-neon-magenta/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -1726,6 +1807,9 @@ export default function Home() {
                 alt="Beer Pong"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                loading="lazy"
+                fetchPriority="low"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-neon-cyan/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -1779,12 +1863,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Gallery Modal */}
-      <GalleryModal
-        isOpen={isGalleryOpen}
-        onClose={() => setIsGalleryOpen(false)}
-        images={galleryImages}
-      />
+      {isGalleryOpen && (
+        <GalleryModal
+          isOpen={isGalleryOpen}
+          onClose={() => setIsGalleryOpen(false)}
+          images={galleryImages}
+        />
+      )}
 
       {/* Night logistics — hours, tables & entry */}
       <section className="px-6 md:px-10 py-24 border-b border-neon-gold/10 relative overflow-hidden bg-card/30">
@@ -1893,7 +1978,10 @@ export default function Home() {
       </section>
 
       {/* Directions (Google Maps) */}
-      <section className="px-6 md:px-10 py-24 border-b border-neon-gold/10 relative overflow-hidden">
+      <section
+        ref={mapsSectionRef}
+        className="px-6 md:px-10 py-24 border-b border-neon-gold/10 relative overflow-hidden"
+      >
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
@@ -1949,13 +2037,37 @@ export default function Home() {
             </div>
 
             <div className="overflow-hidden rounded-2xl border border-neon-gold/15 bg-black/35">
-              <iframe
-                title="Neon Nights location on Google Maps"
-                src={googleMapsEmbedUrl}
-                loading="lazy"
-                className="w-full h-[360px] md:h-[420px]"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+              {mapsEmbedReady ? (
+                <iframe
+                  title="Neon Nights location on Google Maps"
+                  src={googleMapsEmbedUrl}
+                  loading="lazy"
+                  className="w-full h-[360px] md:h-[420px]"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              ) : (
+                <div className="flex min-h-[360px] flex-col items-center justify-center gap-5 bg-gradient-to-b from-black/60 to-black/80 px-6 py-12 md:min-h-[420px]">
+                  <p className="max-w-sm text-center text-sm text-muted">
+                    The interactive map loads only when you need it — saving
+                    data and avoiding extra third-party requests on first paint.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setMapsEmbedReady(true)}
+                    className="inline-flex items-center justify-center border border-neon-gold/45 bg-neon-gold/10 px-8 py-3 font-sans text-[12px] font-semibold uppercase tracking-[0.2em] text-neon-gold transition-colors hover:border-neon-gold/80 hover:bg-neon-gold/20"
+                  >
+                    View interactive map
+                  </button>
+                  <a
+                    href={googleMapsDirectionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[12px] text-neon-cyan/90 underline decoration-neon-cyan/30 underline-offset-4 transition-colors hover:text-neon-cyan"
+                  >
+                    Open in Google Maps instead
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -2052,6 +2164,7 @@ export default function Home() {
             height={200}
             className="h-10 w-auto shrink-0 sm:h-11"
             sizes="120px"
+            loading="lazy"
           />
           <p className="text-[12px] text-muted-foreground">
             © 2024 Neon Nights. All rights reserved.
@@ -2169,10 +2282,10 @@ export default function Home() {
         @keyframes float {
           0%,
           100% {
-            transform: translateY(0) scale(1);
+            transform: translateY(0);
           }
           50% {
-            transform: translateY(-20px) scale(1.05);
+            transform: translateY(-20px);
           }
         }
         @keyframes shine {
@@ -2207,6 +2320,28 @@ export default function Home() {
             animation: none !important;
             opacity: 0.22 !important;
             transform: none !important;
+          }
+          .hero-flicker {
+            animation: none !important;
+            opacity: 1 !important;
+          }
+          .shine-scroll {
+            animation: none !important;
+            background-position: 50% center !important;
+          }
+          .party-orb {
+            animation: none !important;
+            transform: none !important;
+            opacity: 0.45 !important;
+          }
+          .border-chase-line {
+            animation: none !important;
+            background-position: 0 0 !important;
+          }
+          .experience-float-orb {
+            animation: none !important;
+            transform: none !important;
+            opacity: 0.35 !important;
           }
         }
 
@@ -2606,15 +2741,14 @@ export default function Home() {
             if (!next) setNeedsAudioGesture(false);
             try {
               window.localStorage.setItem("nn_music_enabled", next ? "1" : "0");
-            } catch {}
+            } catch { }
             return next;
           });
         }}
-        className={`fixed bottom-24 right-6 z-50 w-8 h-8 rounded-full flex items-center justify-center group transition-all duration-300 hover:scale-110 bg-transparent backdrop-blur-sm ${
-          musicOn
-            ? "border-2 border-neon-gold/80"
-            : "border border-white/25 hover:border-white/40"
-        }`}
+        className={`fixed bottom-24 right-6 z-50 w-8 h-8 rounded-full flex items-center justify-center group transition-all duration-300 hover:scale-110 bg-transparent backdrop-blur-sm ${musicOn
+          ? "border-2 border-neon-gold/80"
+          : "border border-white/25 hover:border-white/40"
+          }`}
         aria-label={musicOn ? "Turn music off" : "Turn music on"}
       >
         {/* Speaker icon */}
