@@ -53,7 +53,7 @@ export default function GalleryModal({
     >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/90 backdrop-blur-sm"
+        className="gallery-modal-backdrop absolute inset-0 bg-black/90 backdrop-blur-sm motion-reduce:backdrop-blur-none"
         onClick={onClose}
       />
 
@@ -105,6 +105,7 @@ export default function GalleryModal({
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    loading="lazy"
                   />
                   {/* Overlay on hover */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
