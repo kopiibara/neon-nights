@@ -53,7 +53,7 @@ export default function GalleryModal({
     >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/90 backdrop-blur-sm"
+        className="gallery-modal-backdrop absolute inset-0 bg-black/90 backdrop-blur-sm motion-reduce:backdrop-blur-none"
         onClick={onClose}
       />
 

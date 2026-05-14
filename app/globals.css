@@ -47,6 +47,14 @@ body {
   font-family: var(--font-body);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .neon-glow-gold,
+  .neon-glow-magenta,
+  .neon-glow-cyan {
+    text-shadow: 0 0 6px currentcolor;
+  }
+}
+
 /* Neon glow effects */
 .neon-glow-gold {
   text-shadow: 0 0 10px rgba(241, 201, 50, 0.5), 0 0 20px rgba(241, 201, 50, 0.3), 0 0 40px rgba(241, 201, 50, 0.2);

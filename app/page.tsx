@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 const GalleryModal = dynamic(() => import("@/components/GalleryModal"), {
   ssr: false,
+  loading: () => null,
 });
 
 const brandLogoUrl =
@@ -21,6 +22,13 @@ const astronautUrl =
 
 const experienceVideoUrl =
   "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-video.mp4";
+
+/** Tiny SVG poster so the video slot has dimensions before the MP4 loads (no extra network). */
+const experienceVideoPosterUrl =
+  "data:image/svg+xml;charset=utf-8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050510"/><stop offset="1" stop-color="#120828"/></linearGradient></defs><rect width="1920" height="1080" fill="url(%23p)"/><text x="50%" y="52%" text-anchor="middle" fill="rgba(241,201,50,0.35)" font-family="system-ui,sans-serif" font-size="42" font-weight="700">NEON NIGHTS</text></svg>',
+  );
 
 const googleMapsDirectionsUrl = "https://maps.app.goo.gl/qbPydKtMWJoRpadeA";
 const googleMapsEmbedUrl =
@@ -114,15 +122,7 @@ export default function Home() {
     return urls;
   }, []);
 
-  const [musicOn, setMusicOn] = useState(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      const saved = window.localStorage.getItem("nn_music_enabled");
-      if (saved === "0") return false;
-      if (saved === "1") return true;
-    } catch { }
-    return false;
-  });
+  const [musicOn, setMusicOn] = useState(false);
   const [needsAudioGesture, setNeedsAudioGesture] = useState(false);
   const musicOnRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -131,6 +131,8 @@ export default function Home() {
   const experienceVideoRef = useRef<HTMLElement | null>(null);
   const experienceVideoElementRef = useRef<HTMLVideoElement | null>(null);
   const [experienceVideoActive, setExperienceVideoActive] = useState(false);
+  const mapsSectionRef = useRef<HTMLElement | null>(null);
+  const [mapsEmbedReady, setMapsEmbedReady] = useState(false);
 
   const menuImages = useMemo(() => {
     const base =
@@ -190,15 +192,14 @@ export default function Home() {
     trackIndexRef.current = 0;
 
     const onEnded = () => {
+      if (!musicOnRef.current) return;
       const nextIndex =
         (trackIndexRef.current + 1) % Math.max(1, musicTracks.length);
       trackIndexRef.current = nextIndex;
       audio.src = musicTracks[nextIndex] ?? "";
-      if (musicOnRef.current) {
-        void audio.play().catch(() => {
-          setMusicOn(false);
-        });
-      }
+      void audio.play().catch(() => {
+        setMusicOn(false);
+      });
     };
 
     audio.addEventListener("ended", onEnded);
@@ -221,6 +222,11 @@ export default function Home() {
         musicPlayDelayRef.current = null;
       }
       audio.pause();
+      try {
+        audio.removeAttribute("src");
+      } catch {
+        /* ignore */
+      }
       try {
         window.localStorage.setItem("nn_music_enabled", "0");
       } catch { }
@@ -291,12 +297,30 @@ export default function Home() {
           observer.disconnect();
         }
       },
-      { rootMargin: "700px 0px" },
+      { rootMargin: "180px 0px", threshold: 0.08 },
     );
 
     observer.observe(node);
     return () => observer.disconnect();
   }, [experienceVideoActive]);
+
+  useEffect(() => {
+    const node = mapsSectionRef.current;
+    if (!node || mapsEmbedReady) return;
+    if (typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setMapsEmbedReady(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px 0px", threshold: 0.01 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [mapsEmbedReady]);
 
   useEffect(() => {
     if (!experienceVideoActive) return;
@@ -399,6 +423,7 @@ export default function Home() {
             width={520}
             height={520}
             sizes="(max-width: 640px) 46vw, 320px"
+            fetchPriority="low"
             className="h-auto w-[min(46vw,220px)] sm:w-[240px] md:w-[280px] select-none"
           />
         </div>
@@ -411,9 +436,10 @@ export default function Home() {
             alt="Neon Nights"
             width={800}
             height={200}
-            className="mx-auto mb-8 h-auto w-[min(64vw,200px)] max-w-full sm:w-[min(58vw,240px)] md:w-[280px]"
+            priority
+            fetchPriority="high"
+            className="mx-auto mb-8 h-auto w-[min(64vw,200px)] max-w-full sm:w-[min(58vw,240px)] md:w-70"
             sizes="(max-width: 640px) 64vw, (max-width: 768px) 58vw, 280px"
-            preload
           />
 
           {/* Open Tonight Badge */}
@@ -442,7 +468,7 @@ export default function Home() {
             style={{ fontFamily: "var(--font-poppins), sans-serif" }}
           >
             <span
-              className=""
+              className="hero-flicker"
               style={{
                 color: "#0df2c5",
                 textShadow:
@@ -454,7 +480,7 @@ export default function Home() {
             </span>
             &nbsp;
             <span
-              className=""
+              className="hero-flicker"
               style={{
                 color: "#bf03fb",
                 textShadow:
@@ -466,7 +492,7 @@ export default function Home() {
             </span>
             &nbsp;
             <span
-              className=""
+              className="hero-flicker"
               style={{
                 color: "#f1c932",
                 textShadow:
@@ -478,7 +504,7 @@ export default function Home() {
             </span>
             &nbsp;
             <span
-              className=""
+              className="hero-flicker"
               style={{
                 color: "#ff5400",
                 textShadow:
@@ -554,7 +580,7 @@ export default function Home() {
         {/* Animated party orbs */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div
-            className="absolute w-[500px] h-[500px] rounded-full"
+            className="party-orb party-orb-a absolute w-[500px] h-[500px] rounded-full"
             style={{
               left: "-10%",
               top: "-20%",
@@ -565,7 +591,7 @@ export default function Home() {
             }}
           />
           <div
-            className="absolute w-[400px] h-[400px] rounded-full"
+            className="party-orb party-orb-b absolute w-[400px] h-[400px] rounded-full"
             style={{
               right: "-5%",
               top: "-10%",
@@ -576,7 +602,7 @@ export default function Home() {
             }}
           />
           <div
-            className="absolute w-[600px] h-[600px] rounded-full"
+            className="party-orb party-orb-c absolute w-[600px] h-[600px] rounded-full"
             style={{
               left: "30%",
               bottom: "-30%",
@@ -587,7 +613,7 @@ export default function Home() {
             }}
           />
           <div
-            className="absolute w-[350px] h-[350px] rounded-full"
+            className="party-orb party-orb-d absolute w-[350px] h-[350px] rounded-full"
             style={{
               right: "20%",
               bottom: "-5%",
@@ -620,7 +646,7 @@ export default function Home() {
 
         {/* Top border neon line */}
         <div
-          className="absolute top-0 left-0 right-0 h-px"
+          className="border-chase-line absolute top-0 left-0 right-0 h-px"
           style={{
             background:
               "linear-gradient(90deg, transparent, #bf03fb, #f1c932, #0df2c5, #ff5400, transparent)",
@@ -628,7 +654,7 @@ export default function Home() {
           }}
         />
         <div
-          className="absolute bottom-0 left-0 right-0 h-px"
+          className="border-chase-line border-chase-line-rev absolute bottom-0 left-0 right-0 h-px"
           style={{
             background:
               "linear-gradient(90deg, transparent, #ff5400, #0df2c5, #f1c932, #bf03fb, transparent)",
@@ -657,6 +683,7 @@ export default function Home() {
           >
             The night doesn&apos;t wait —{" "}
             <span
+              className="shine-scroll relative inline-block"
               style={{
                 background:
                   "linear-gradient(90deg,#f1c932,#ff5400,#bf03fb,#0df2c5)",
@@ -778,6 +805,7 @@ export default function Home() {
           muted
           playsInline
           preload="none"
+          poster={experienceVideoPosterUrl}
           className="absolute inset-0 w-full h-full object-cover"
         >
           {experienceVideoActive ? (
@@ -795,7 +823,7 @@ export default function Home() {
         {/* Animated neon accents */}
         <div className="absolute inset-0 pointer-events-none">
           <div
-            className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-[100px]"
+            className="experience-float-orb absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-[100px]"
             style={{
               background:
                 "radial-gradient(circle, rgba(241,201,50,0.2) 0%, transparent 70%)",
@@ -803,7 +831,7 @@ export default function Home() {
             }}
           />
           <div
-            className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-[80px]"
+            className="experience-float-orb absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-[80px]"
             style={{
               background:
                 "radial-gradient(circle, rgba(191,3,251,0.15) 0%, transparent 70%)",
@@ -828,7 +856,7 @@ export default function Home() {
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 font-sans leading-tight">
             Where every night is <br className="hidden md:block" />
             <span
-              className="relative inline-block"
+              className="shine-scroll relative inline-block"
               style={{
                 background:
                   "linear-gradient(90deg, #f1c932 0%, #ff5400 25%, #bf03fb 50%, #0df2c5 75%, #f1c932 100%)",
@@ -1157,6 +1185,7 @@ export default function Home() {
               className="h-auto w-full"
               sizes="(max-width: 768px) 100vw, 1152px"
               loading="lazy"
+              fetchPriority="low"
             />
             <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/5" />
           </div>
@@ -1574,6 +1603,7 @@ export default function Home() {
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
                   loading="lazy"
+                  fetchPriority="low"
                 />
                 {/* Overlay — always on on mobile (no hover), hover-only on desktop */}
                 <div
@@ -1616,6 +1646,7 @@ export default function Home() {
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
                   loading="lazy"
+                  fetchPriority="low"
                 />
                 {/* Overlay — always on on mobile (no hover), hover-only on desktop */}
                 <div
@@ -1658,6 +1689,7 @@ export default function Home() {
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
                   loading="lazy"
+                  fetchPriority="low"
                 />
                 {/* Overlay — always on on mobile (no hover), hover-only on desktop */}
                 <div
@@ -1733,6 +1765,7 @@ export default function Home() {
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
                 loading="lazy"
+                fetchPriority="low"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-neon-gold/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -1754,6 +1787,7 @@ export default function Home() {
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
                 loading="lazy"
+                fetchPriority="low"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-neon-magenta/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -1775,6 +1809,7 @@ export default function Home() {
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
                 loading="lazy"
+                fetchPriority="low"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-neon-cyan/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -1943,7 +1978,10 @@ export default function Home() {
       </section>
 
       {/* Directions (Google Maps) */}
-      <section className="px-6 md:px-10 py-24 border-b border-neon-gold/10 relative overflow-hidden">
+      <section
+        ref={mapsSectionRef}
+        className="px-6 md:px-10 py-24 border-b border-neon-gold/10 relative overflow-hidden"
+      >
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
@@ -1999,13 +2037,37 @@ export default function Home() {
             </div>
 
             <div className="overflow-hidden rounded-2xl border border-neon-gold/15 bg-black/35">
-              <iframe
-                title="Neon Nights location on Google Maps"
-                src={googleMapsEmbedUrl}
-                loading="lazy"
-                className="w-full h-[360px] md:h-[420px]"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+              {mapsEmbedReady ? (
+                <iframe
+                  title="Neon Nights location on Google Maps"
+                  src={googleMapsEmbedUrl}
+                  loading="lazy"
+                  className="w-full h-[360px] md:h-[420px]"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              ) : (
+                <div className="flex min-h-[360px] flex-col items-center justify-center gap-5 bg-gradient-to-b from-black/60 to-black/80 px-6 py-12 md:min-h-[420px]">
+                  <p className="max-w-sm text-center text-sm text-muted">
+                    The interactive map loads only when you need it — saving
+                    data and avoiding extra third-party requests on first paint.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setMapsEmbedReady(true)}
+                    className="inline-flex items-center justify-center border border-neon-gold/45 bg-neon-gold/10 px-8 py-3 font-sans text-[12px] font-semibold uppercase tracking-[0.2em] text-neon-gold transition-colors hover:border-neon-gold/80 hover:bg-neon-gold/20"
+                  >
+                    View interactive map
+                  </button>
+                  <a
+                    href={googleMapsDirectionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[12px] text-neon-cyan/90 underline decoration-neon-cyan/30 underline-offset-4 transition-colors hover:text-neon-cyan"
+                  >
+                    Open in Google Maps instead
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -2220,10 +2282,10 @@ export default function Home() {
         @keyframes float {
           0%,
           100% {
-            transform: translateY(0) scale(1);
+            transform: translateY(0);
           }
           50% {
-            transform: translateY(-20px) scale(1.05);
+            transform: translateY(-20px);
           }
         }
         @keyframes shine {
@@ -2258,6 +2320,28 @@ export default function Home() {
             animation: none !important;
             opacity: 0.22 !important;
             transform: none !important;
+          }
+          .hero-flicker {
+            animation: none !important;
+            opacity: 1 !important;
+          }
+          .shine-scroll {
+            animation: none !important;
+            background-position: 50% center !important;
+          }
+          .party-orb {
+            animation: none !important;
+            transform: none !important;
+            opacity: 0.45 !important;
+          }
+          .border-chase-line {
+            animation: none !important;
+            background-position: 0 0 !important;
+          }
+          .experience-float-orb {
+            animation: none !important;
+            transform: none !important;
+            opacity: 0.35 !important;
           }
         }
 
