@@ -1,14 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { Poppins } from "next/font/google";
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
-import GalleryModal from "@/components/GalleryModal";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-poppins",
+const GalleryModal = dynamic(() => import("@/components/GalleryModal"), {
+  ssr: false,
 });
 
 const brandLogoUrl =
@@ -21,6 +18,9 @@ const reservationFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLScd-sjnQ_GS
 const whatsappUrl = "https://wa.me/639566186896";
 const astronautUrl =
   "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/astronaut.png";
+
+const experienceVideoUrl =
+  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-video.mp4";
 
 const googleMapsDirectionsUrl = "https://maps.app.goo.gl/qbPydKtMWJoRpadeA";
 const googleMapsEmbedUrl =
@@ -57,8 +57,8 @@ function CountUp({ to, duration = 1800, prefix = "", suffix = "" }: CountUpProps
     const node = ref.current;
     if (!node) return;
     if (typeof IntersectionObserver === "undefined") {
-      setHasStarted(true);
-      return;
+      const rafId = requestAnimationFrame(() => setHasStarted(true));
+      return () => cancelAnimationFrame(rafId);
     }
     const observer = new IntersectionObserver(
       (entries) => {
@@ -82,8 +82,8 @@ function CountUp({ to, duration = 1800, prefix = "", suffix = "" }: CountUpProps
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
-      setValue(to);
-      return;
+      const rafId = requestAnimationFrame(() => setValue(to));
+      return () => cancelAnimationFrame(rafId);
     }
     const start = performance.now();
     let rafId = 0;
@@ -120,7 +120,7 @@ export default function Home() {
       const saved = window.localStorage.getItem("nn_music_enabled");
       if (saved === "0") return false;
       if (saved === "1") return true;
-    } catch {}
+    } catch { }
     return false;
   });
   const [needsAudioGesture, setNeedsAudioGesture] = useState(false);
@@ -128,6 +128,9 @@ export default function Home() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const trackIndexRef = useRef(0);
   const musicPlayDelayRef = useRef<number | null>(null);
+  const experienceVideoRef = useRef<HTMLElement | null>(null);
+  const experienceVideoElementRef = useRef<HTMLVideoElement | null>(null);
+  const [experienceVideoActive, setExperienceVideoActive] = useState(false);
 
   const menuImages = useMemo(() => {
     const base =
@@ -182,10 +185,9 @@ export default function Home() {
 
     const audio = new Audio();
     audio.volume = 0.3;
-    audio.preload = "auto";
+    audio.preload = "none";
 
     trackIndexRef.current = 0;
-    audio.src = musicTracks[0] ?? "";
 
     const onEnded = () => {
       const nextIndex =
@@ -221,16 +223,20 @@ export default function Home() {
       audio.pause();
       try {
         window.localStorage.setItem("nn_music_enabled", "0");
-      } catch {}
+      } catch { }
       return;
     }
 
     try {
       window.localStorage.setItem("nn_music_enabled", "1");
-    } catch {}
+    } catch { }
 
-    const attemptPlay = () =>
-      audio.play().then(
+    const attemptPlay = () => {
+      if (!audio.src) {
+        audio.src = musicTracks[trackIndexRef.current] ?? "";
+      }
+
+      return audio.play().then(
         () => {
           setNeedsAudioGesture(false);
         },
@@ -238,6 +244,7 @@ export default function Home() {
           setNeedsAudioGesture(true);
         },
       );
+    };
 
     if (musicPlayDelayRef.current) {
       clearTimeout(musicPlayDelayRef.current);
@@ -264,7 +271,42 @@ export default function Home() {
       window.removeEventListener("keydown", unlock);
       window.removeEventListener("touchstart", unlock);
     };
-  }, [musicOn]);
+  }, [musicOn, musicTracks]);
+
+  useEffect(() => {
+    const node = experienceVideoRef.current;
+    if (!node || experienceVideoActive) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      const rafId = requestAnimationFrame(() =>
+        setExperienceVideoActive(true),
+      );
+      return () => cancelAnimationFrame(rafId);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setExperienceVideoActive(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "700px 0px" },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [experienceVideoActive]);
+
+  useEffect(() => {
+    if (!experienceVideoActive) return;
+
+    const video = experienceVideoElementRef.current;
+    if (!video) return;
+
+    video.load();
+    void video.play().catch(() => { });
+  }, [experienceVideoActive]);
 
   useEffect(() => {
     const hash = window.location.hash;
@@ -289,7 +331,7 @@ export default function Home() {
 
   return (
     <main
-      className={`bg-background text-foreground min-h-screen ${poppins.variable} font-[var(--font-poppins),sans-serif]`}
+      className="bg-background text-foreground min-h-screen font-[var(--font-poppins),sans-serif]"
     >
       {/* Hero - Full Viewport */}
       <section className="relative flex flex-col items-center justify-center text-center min-h-screen px-6 py-24 overflow-hidden">
@@ -356,7 +398,6 @@ export default function Home() {
             alt=""
             width={520}
             height={520}
-            priority={false}
             sizes="(max-width: 640px) 46vw, 320px"
             className="h-auto w-[min(46vw,220px)] sm:w-[240px] md:w-[280px] select-none"
           />
@@ -372,7 +413,7 @@ export default function Home() {
             height={200}
             className="mx-auto mb-8 h-auto w-[min(64vw,200px)] max-w-full sm:w-[min(58vw,240px)] md:w-[280px]"
             sizes="(max-width: 640px) 64vw, (max-width: 768px) 58vw, 280px"
-            priority
+            preload
           />
 
           {/* Open Tonight Badge */}
@@ -726,20 +767,22 @@ export default function Home() {
       </section>
       <section
         id="experience-section"
+        ref={experienceVideoRef}
         className="relative min-h-[80vh] flex items-center justify-center overflow-hidden"
       >
         {/* Video Background */}
         <video
+          ref={experienceVideoElementRef}
           autoPlay
           loop
           muted
           playsInline
+          preload="none"
           className="absolute inset-0 w-full h-full object-cover"
         >
-          <source
-            src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-video.mp4"
-            type="video/mp4"
-          />
+          {experienceVideoActive ? (
+            <source src={experienceVideoUrl} type="video/mp4" />
+          ) : null}
         </video>
 
         {/* VIDEO OVERLAY - Creates the subtle darkened effect over the video */}
@@ -869,13 +912,12 @@ export default function Home() {
             className="px-8 md:px-10 py-8 border-b md:border-b-0 md:border-r border-neon-gold/10 last:border-r-0 last:border-b-0 group hover:bg-neon-gold/5 transition-colors"
           >
             <p
-              className={`text-[11px] tracking-[3px] uppercase mb-2 font-sans font-medium ${
-                item.accent === "neon-gold"
-                  ? "text-neon-gold/60"
-                  : item.accent === "neon-cyan"
-                    ? "text-neon-cyan/60"
-                    : "text-neon-magenta/60"
-              }`}
+              className={`text-[11px] tracking-[3px] uppercase mb-2 font-sans font-medium ${item.accent === "neon-gold"
+                ? "text-neon-gold/60"
+                : item.accent === "neon-cyan"
+                  ? "text-neon-cyan/60"
+                  : "text-neon-magenta/60"
+                }`}
             >
               {item.label}
             </p>
@@ -969,14 +1011,15 @@ export default function Home() {
                     <Image
                       src={
                         menuImages[
-                          (menuIndex - 1 + menuImages.length) %
-                            menuImages.length
+                        (menuIndex - 1 + menuImages.length) %
+                        menuImages.length
                         ]
                       }
                       alt="Menu preview previous"
                       fill
-                      unoptimized
                       className="object-cover"
+                      sizes="(min-width: 768px) 360px, 1px"
+                      loading="lazy"
                     />
                     <div className="absolute inset-0 bg-black/20" />
                   </div>
@@ -995,8 +1038,9 @@ export default function Home() {
                       src={menuImages[(menuIndex + 1) % menuImages.length]}
                       alt="Menu preview next"
                       fill
-                      unoptimized
                       className="object-cover"
+                      sizes="(min-width: 768px) 360px, 1px"
+                      loading="lazy"
                     />
                     <div className="absolute inset-0 bg-black/20" />
                   </div>
@@ -1015,9 +1059,9 @@ export default function Home() {
                       src={menuImages[menuIndex]}
                       alt={`Menu image ${menuIndex + 1}`}
                       fill
-                      unoptimized
                       className="object-contain bg-black/25"
                       sizes="(max-width: 1024px) 90vw, 520px"
+                      loading="lazy"
                     />
                     <div className="absolute inset-0 pointer-events-none bg-linear-to-b from-white/0 via-white/0 to-black/30" />
                   </div>
@@ -1112,6 +1156,7 @@ export default function Home() {
               height={1350}
               className="h-auto w-full"
               sizes="(max-width: 768px) 100vw, 1152px"
+              loading="lazy"
             />
             <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/5" />
           </div>
@@ -1320,22 +1365,20 @@ export default function Home() {
                 className={`bg-card/80 backdrop-blur-sm p-10 border ${card.accent} transition-all group hover:bg-card`}
               >
                 <div
-                  className={`w-14 h-14 rounded-full mb-8 flex items-center justify-center ${
-                    card.icon === "magenta"
-                      ? "bg-neon-magenta/10 border border-neon-magenta/40"
-                      : card.icon === "gold"
-                        ? "bg-neon-gold/10 border border-neon-gold/40"
-                        : "bg-neon-cyan/10 border border-neon-cyan/40"
-                  }`}
+                  className={`w-14 h-14 rounded-full mb-8 flex items-center justify-center ${card.icon === "magenta"
+                    ? "bg-neon-magenta/10 border border-neon-magenta/40"
+                    : card.icon === "gold"
+                      ? "bg-neon-gold/10 border border-neon-gold/40"
+                      : "bg-neon-cyan/10 border border-neon-cyan/40"
+                    }`}
                 >
                   <div
-                    className={`w-4 h-4 rounded-full ${
-                      card.icon === "magenta"
-                        ? "bg-neon-magenta"
-                        : card.icon === "gold"
-                          ? "bg-neon-gold"
-                          : "bg-neon-cyan"
-                    }`}
+                    className={`w-4 h-4 rounded-full ${card.icon === "magenta"
+                      ? "bg-neon-magenta"
+                      : card.icon === "gold"
+                        ? "bg-neon-gold"
+                        : "bg-neon-cyan"
+                      }`}
                     style={{
                       boxShadow:
                         card.icon === "magenta"
@@ -1528,9 +1571,9 @@ export default function Home() {
                   src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/nn-aloha-nights-poster.jpg"
                   alt="Aloha Nights Poster"
                   fill
-                  unoptimized
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                  loading="lazy"
                 />
                 {/* Overlay — always on on mobile (no hover), hover-only on desktop */}
                 <div
@@ -1570,9 +1613,9 @@ export default function Home() {
                   src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neonchella-poster-2.jpg"
                   alt="NeonChella Poster"
                   fill
-                  unoptimized
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                  loading="lazy"
                 />
                 {/* Overlay — always on on mobile (no hover), hover-only on desktop */}
                 <div
@@ -1612,9 +1655,9 @@ export default function Home() {
                   src="https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neon_loco.jpg"
                   alt="Neon Loco Poster"
                   fill
-                  unoptimized
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                  loading="lazy"
                 />
                 {/* Overlay — always on on mobile (no hover), hover-only on desktop */}
                 <div
@@ -1688,6 +1731,8 @@ export default function Home() {
                 alt="Bar Lounge"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-neon-gold/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -1707,6 +1752,8 @@ export default function Home() {
                 alt="Dance Floor"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-neon-magenta/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -1726,6 +1773,8 @@ export default function Home() {
                 alt="Beer Pong"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-neon-cyan/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -1779,12 +1828,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Gallery Modal */}
-      <GalleryModal
-        isOpen={isGalleryOpen}
-        onClose={() => setIsGalleryOpen(false)}
-        images={galleryImages}
-      />
+      {isGalleryOpen && (
+        <GalleryModal
+          isOpen={isGalleryOpen}
+          onClose={() => setIsGalleryOpen(false)}
+          images={galleryImages}
+        />
+      )}
 
       {/* Night logistics — hours, tables & entry */}
       <section className="px-6 md:px-10 py-24 border-b border-neon-gold/10 relative overflow-hidden bg-card/30">
@@ -2052,6 +2102,7 @@ export default function Home() {
             height={200}
             className="h-10 w-auto shrink-0 sm:h-11"
             sizes="120px"
+            loading="lazy"
           />
           <p className="text-[12px] text-muted-foreground">
             © 2024 Neon Nights. All rights reserved.
@@ -2606,15 +2657,14 @@ export default function Home() {
             if (!next) setNeedsAudioGesture(false);
             try {
               window.localStorage.setItem("nn_music_enabled", next ? "1" : "0");
-            } catch {}
+            } catch { }
             return next;
           });
         }}
-        className={`fixed bottom-24 right-6 z-50 w-8 h-8 rounded-full flex items-center justify-center group transition-all duration-300 hover:scale-110 bg-transparent backdrop-blur-sm ${
-          musicOn
-            ? "border-2 border-neon-gold/80"
-            : "border border-white/25 hover:border-white/40"
-        }`}
+        className={`fixed bottom-24 right-6 z-50 w-8 h-8 rounded-full flex items-center justify-center group transition-all duration-300 hover:scale-110 bg-transparent backdrop-blur-sm ${musicOn
+          ? "border-2 border-neon-gold/80"
+          : "border border-white/25 hover:border-white/40"
+          }`}
         aria-label={musicOn ? "Turn music off" : "Turn music on"}
       >
         {/* Speaker icon */}
