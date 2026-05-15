@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { blogPosts, getBlogPostImage } from "@/lib/blogPosts";
 
 const GalleryModal = dynamic(() => import("@/components/GalleryModal"), {
   ssr: false,
@@ -154,6 +156,7 @@ export default function Home() {
 
   const [menuIndex, setMenuIndex] = useState(0);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   // Gallery images
   const galleryImages = useMemo(() => {
@@ -357,6 +360,51 @@ export default function Home() {
     <main
       className="bg-background text-foreground min-h-screen font-[var(--font-poppins),sans-serif]"
     >
+      {/* Floating Menu Button - Fixed Top Left */}
+      <button
+        type="button"
+        onClick={() => setIsMenuOpen(!isMenuOpen)}
+        className={`fixed left-6 top-6 z-[9999] flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border bg-black/80 text-neon-gold backdrop-blur-md transition-all duration-300 hover:scale-110 hover:border-neon-gold hover:shadow-[0_0_30px_rgba(241,201,50,0.35)] ${isMenuOpen
+          ? "border-neon-gold shadow-[0_0_32px_rgba(241,201,50,0.38)]"
+          : "border-neon-gold/40 shadow-[0_0_25px_rgba(241,201,50,0.25)]"
+          }`}
+        aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isMenuOpen}
+        aria-controls="floating-menu"
+      >
+        <span className="relative flex h-5 w-6 flex-col justify-center gap-1">
+          <span className="block h-0.5 w-full bg-current" />
+          <span className="block h-0.5 w-full bg-current" />
+        </span>
+      </button>
+
+      {isMenuOpen ? (
+        <nav
+          id="floating-menu"
+          className="fixed left-6 top-20 z-9999 w-56 overflow-hidden border border-neon-gold/35 bg-black/85 p-2 text-sm text-foreground shadow-[0_0_34px_rgba(241,201,50,0.22)] backdrop-blur-xl"
+          aria-label="Floating menu"
+        >
+          {[
+
+            { label: "Blog", href: "#blog" },
+
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setIsMenuOpen(false)}
+              className="group flex items-center justify-between rounded-md px-4 py-3 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-foreground/80 transition-all duration-200 hover:bg-neon-gold/10 hover:text-neon-gold hover:shadow-[inset_0_0_18px_rgba(241,201,50,0.08)]"
+            >
+              <span>{item.label}</span>
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-neon-gold/45 shadow-[0_0_10  px_rgba(241,201,50,0.45)] transition-all duration-200 group-hover:bg-neon-gold group-hover:shadow-[0_0_14px_rgba(241,201,50,0.8)]"
+                aria-hidden="true"
+              />
+            </a>
+          ))}
+        </nav>
+      ) : null}
+
       {/* Hero - Full Viewport */}
       <section className="relative flex flex-col items-center justify-center text-center min-h-screen px-6 py-24 overflow-hidden">
         {/* Dark base */}
@@ -1727,6 +1775,85 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Blog preview */}
+      <section
+        id="blog"
+        className="px-6 md:px-10 py-24 border-b border-neon-gold/10 relative overflow-hidden bg-card/20"
+      >
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 52% 60% at 0% 20%, rgba(13,242,197,0.06) 0%, transparent 54%), radial-gradient(ellipse 45% 50% at 100% 75%, rgba(241,201,50,0.06) 0%, transparent 50%)",
+          }}
+        />
+
+        <div className="relative z-10">
+          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between mb-12">
+            <div>
+              <div className="w-20 h-px bg-gradient-to-r from-neon-gold via-neon-cyan to-neon-magenta mb-6" />
+              <p className="text-[11px] tracking-[5px] text-neon-gold uppercase mb-3 font-sans font-semibold">
+                Blog
+              </p>
+              <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 font-sans">
+                Latest from the night
+              </h2>
+              <p className="text-muted text-sm md:text-lg leading-relaxed max-w-2xl">
+                Short reads for planning the table, reading the room, and
+                arriving ready for the kind of night Neon Nights is built for.
+              </p>
+            </div>
+
+            <Link
+              href="/blog"
+              className="inline-flex self-start md:self-auto items-center gap-3 border border-neon-gold/40 px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-neon-gold transition-all hover:scale-[1.02] hover:border-neon-gold hover:bg-neon-gold/10 hover:shadow-[0_0_26px_rgba(241,201,50,0.2)] font-sans"
+            >
+              View all posts
+              <span aria-hidden="true">-&gt;</span>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {blogPosts.slice(0, 3).map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="group block overflow-hidden border border-white/10 bg-black/35 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-neon-gold/55 hover:shadow-[0_0_30px_rgba(241,201,50,0.14)]"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <Image
+                    src={getBlogPostImage(post)}
+                    alt=""
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 768px) calc(100vw - 3rem), 33vw"
+                    loading="lazy"
+                    fetchPriority="low"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+
+                </div>
+
+                <div className="p-6">
+                  <div className="mb-3 flex items-center gap-3 text-[10px] uppercase tracking-[0.18em] text-muted font-sans">
+                    <span>{post.date}</span>
+                  </div>
+                  <h3 className="text-xl font-bold leading-tight text-white transition-colors group-hover:text-neon-gold font-sans">
+                    {post.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                    {post.excerpt}
+                  </p>
+                  <span className="mt-5 inline-flex text-[10px] font-semibold uppercase tracking-[0.2em] text-neon-gold font-sans">
+                    Read more -&gt;
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Gallery */}
       <section
         id="gallery"
@@ -2831,6 +2958,7 @@ export default function Home() {
           Chat on WhatsApp
         </span>
       </a>
+
     </main>
   );
 }
