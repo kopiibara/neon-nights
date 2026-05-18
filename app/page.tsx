@@ -5,6 +5,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { blogPosts, getBlogPostImage } from "@/lib/blogPosts";
+import HomePageClient from "@/components/home/HomePageClient";
 
 const GalleryModal = dynamic(() => import("@/components/GalleryModal"), {
   ssr: false,
