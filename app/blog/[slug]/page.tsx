@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { blogPosts, getBlogPost, getBlogPostImage } from "@/lib/blogPosts";
+import BlogImageCarousel from "@/components/blog/BlogImageCarousel";
+import {
+  blogPosts,
+  getBlogPost,
+  getBlogPostImage,
+  getBlogPostImages,
+} from "@/lib/blogPosts";
 
 type BlogPostPageProps = {
   params: Promise<{
@@ -64,6 +69,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const relatedPosts = blogPosts.filter((item) => item.slug !== post.slug);
+  const postImages = getBlogPostImages(post);
 
   return (
     <main className="min-h-screen bg-background text-foreground font-[var(--font-poppins),sans-serif]">
@@ -80,7 +86,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="relative z-10 mx-auto max-w-6xl">
             <Link
               href="/blog"
-              className="fixed left-6 md:left-8 lg:left-8 xl:left-94 top-6 z-50 inline-flex items-center gap-3 border border-neon-gold/30 bg-black/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-neon-gold shadow-[0_0_20px_rgba(0,0,0,0.35)] backdrop-blur-sm transition-all hover:border-neon-gold hover:bg-neon-gold/10 hover:shadow-[0_0_24px_rgba(241,201,50,0.16)]"
+              className="fixed left-6 top-6 z-50 inline-flex items-center gap-3 border border-neon-gold/30 bg-black/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-neon-gold shadow-[0_0_20px_rgba(0,0,0,0.35)] backdrop-blur-sm transition-all hover:border-neon-gold hover:bg-neon-gold/10 hover:shadow-[0_0_24px_rgba(241,201,50,0.16)]"
             >
               <span aria-hidden="true">&lt;-</span>
               All posts
@@ -101,17 +107,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </div>
               </div>
 
-              <div className="relative min-h-[320px] overflow-hidden border border-neon-gold/25 bg-black/40 md:min-h-[460px]">
-                <Image
-                  src={getBlogPostImage(post)}
-                  alt=""
-                  fill
-                  priority
-                  className="object-cover"
-                  sizes="(max-width: 1024px) calc(100vw - 4rem), 50vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent" />
-              </div>
+              <BlogImageCarousel
+                images={postImages}
+                title={post.title}
+                priority
+              />
             </div>
           </div>
         </section>
@@ -129,11 +129,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </p>
 
               <div className="mt-8 space-y-8 md:space-y-10">
-                {post.sections.map((section) => (
-                  <section key={section.heading}>
-                    <h2 className="text-lg font-bold leading-tight text-white md:text-xl">
-                      {section.heading}
-                    </h2>
+                {post.sections.map((section, index) => (
+                  <section key={index}>
+                    {section.heading ? (
+                      <h2 className="text-lg font-bold leading-tight text-white md:text-xl">
+                        {section.heading}
+                      </h2>
+                    ) : null}
                     <div className="mt-4 space-y-4 font-[var(--font-open-sans),sans-serif] text-base leading-8 text-muted md:text-lg md:leading-9">
                       {section.body.map((paragraph) => (
                         <p key={paragraph}>{renderRichText(paragraph)}</p>
@@ -145,7 +147,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
 
             {relatedPosts.length > 0 ? (
-              <aside className="border border-white/10 bg-black/35 p-6 backdrop-blur-sm lg:sticky lg:top-8">
+              <aside className="border border-white/10 bg-black/35 p-6 backdrop-blur-sm lg:sticky lg:top-8 ">
                 <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-neon-gold">
                   Keep reading
                 </p>
@@ -154,12 +156,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     <Link
                       key={item.slug}
                       href={`/blog/${item.slug}`}
-                      className="group block border-t border-white/10 pt-5 first:border-t-0 first:pt-0"
+                      className="group flex justify-between border-t border-white/10 pt-5 first:border-t-0 first:pt-0"
                     >
                       <span className="text-sm font-semibold leading-snug text-white transition-colors group-hover:text-neon-gold">
                         {item.title}
                       </span>
-
+                      <span className="text-sm font-semibold leading-snug text-gray-700 transition-colors group-hover:text-neon-gold">
+                        {item.date}
+                      </span>
                     </Link>
                   ))}
                 </div>

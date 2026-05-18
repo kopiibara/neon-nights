@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { blogPosts, getBlogPostImage } from "@/lib/blogPosts";
+import BlogPostMedia from "@/components/blog/BlogPostMedia";
+import { blogPosts } from "@/lib/blogPosts";
 
 export const metadata: Metadata = {
   title: "Blog | Neon Nights",
@@ -51,17 +51,14 @@ export default function BlogPage() {
               href={`/blog/${featuredPost.slug}`}
               className="group grid overflow-hidden border border-neon-gold/25 bg-black/40 backdrop-blur-sm transition-all duration-300 hover:border-neon-gold/50 hover:shadow-[0_0_34px_rgba(241,201,50,0.14)] md:grid-cols-[1.08fr_0.92fr]"
             >
-              <div className="relative min-h-[320px] md:min-h-[460px]">
-                <Image
-                  src={getBlogPostImage(featuredPost)}
-                  alt=""
-                  fill
-                  priority
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 768px) calc(100vw - 4rem), 55vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-              </div>
+              <BlogPostMedia
+                post={featuredPost}
+                variant="hero"
+                priority
+                sizes="(max-width: 768px) calc(100vw - 4rem), 55vw"
+                containerClassName="relative min-h-[320px] md:min-h-[460px]"
+                imageClassName="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
 
               <div className="flex flex-col justify-center p-7 md:p-10">
                 <div className="mb-5 flex flex-wrap items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
@@ -110,17 +107,12 @@ export default function BlogPage() {
                   href={`/blog/${post.slug}`}
                   className="group grid overflow-hidden border border-white/10 bg-black/35 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-neon-gold/45 hover:shadow-[0_0_28px_rgba(241,201,50,0.13)] sm:grid-cols-[0.9fr_1.1fr]"
                 >
-                  <div className="relative min-h-[230px] sm:min-h-full">
-                    <Image
-                      src={getBlogPostImage(post)}
-                      alt=""
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      sizes="(max-width: 768px) calc(100vw - 3rem), 28vw"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-                  </div>
+                  <BlogPostMedia
+                    post={post}
+                    sizes="(max-width: 768px) calc(100vw - 3rem), 28vw"
+                    containerClassName="relative min-h-[230px] sm:min-h-full"
+                    imageClassName="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
 
                   <div className="p-6">
 
