@@ -1,9 +1,17 @@
+export const NEON_LOCO_PHOTOS = [
+  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neonloco.jpg",
+  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neonloco_1.jpg",
+  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neonloco_2.jpg",
+  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neonloco_3.jpg",
+  "https://i2xi1xpfxnowntvo.public.blob.vercel-storage.com/neonloco_4.jpg",
+] as const;
+
 export type BlogPost = {
   slug: string;
   title: string;
   excerpt: string;
   date: string;
-  image?: string;
+  image?: string | readonly string[];
   intro: string;
   sections: {
     heading?: string;
@@ -20,7 +28,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Where Billiards, Dance Performances, and Drag Entertainment Took Over Poblacion, Makati.",
     date: "May 12, 2026",
-    image: "",
+    image: [...NEON_LOCO_PHOTOS],
     intro:
       "Among the many nightlife events happening across **Poblacion Makati**, Neon Loco at Neon Nights Bar & Club stood out for turning a typical club night into something far more interactive and experience-driven. While the event carried a Cinco de Mayo-inspired theme through its music, visuals, and atmosphere, the real highlight of the night came from the way the venue blended nightlife with social experiences, especially through its billiards setup, dance performances, drag entertainment, and crowd interaction.",
     sections: [
@@ -77,6 +85,18 @@ export function getBlogPost(slug: string) {
   return blogPosts.find((post) => post.slug === slug);
 }
 
+export function getBlogPostImages(post: BlogPost) {
+  const { image } = post;
+
+  if (typeof image === "string") {
+    const coverImage = image.trim();
+
+    return coverImage ? [coverImage] : [defaultBlogImage];
+  }
+
+  return image && image.length > 0 ? image : [defaultBlogImage];
+}
+
 export function getBlogPostImage(post: BlogPost) {
-  return post.image?.trim() || defaultBlogImage;
+  return getBlogPostImages(post)[0];
 }
