@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useMemo, useRef, useEffect } from "react";
 import * as THREE from "three";
 
@@ -422,6 +424,8 @@ const LightPillar: React.FC<LightPillarProps> = ({
       geometryRef.current = null;
       rafRef.current = null;
     };
+    // Renderer setup owns long-lived WebGL resources; prop changes update uniforms below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [webGLSupported, quality]);
 
   useEffect(() => {
