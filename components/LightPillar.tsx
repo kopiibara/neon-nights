@@ -424,9 +424,19 @@ const LightPillar: React.FC<LightPillarProps> = ({
       geometryRef.current = null;
       rafRef.current = null;
     };
-    // Renderer setup owns long-lived WebGL resources; prop changes update uniforms below.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [webGLSupported, quality]);
+  }, [
+    webGLSupported,
+    quality,
+    topColor,
+    bottomColor,
+    intensity,
+    interactive,
+    glowAmount,
+    pillarWidth,
+    pillarHeight,
+    noiseIntensity,
+    pillarRotation,
+  ]);
 
   useEffect(() => {
     rotationSpeedRef.current = rotationSpeed;
